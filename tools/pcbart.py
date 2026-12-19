@@ -15,7 +15,7 @@ import random
 import re
 import sys
 
-INK = '#111'
+INK = '#171B20'   # off-black, same as --ink
 TW = 1.7      # trace width (thin, like the reference)
 SILK = 1.4    # silkscreen line width
 PAD = 5.2     # header pad radius
@@ -273,6 +273,10 @@ def art1(seed=17):
     res(gx(14), gy(61), False, 'R2')     # (88, 370)
     res(gx(52), gy(46), True, 'R3')      # (316, 280)
     a.label(200, 418, 'HCG-01', 9, 'middle'); b.block_rect(176, 408, 224, 420)
+    # extra voltage marks scattered over the board (silk only; traces route around them)
+    for x, y, v, size in [(300, 132, '3V3', 9), (60, 200, '1V8', 8), (178, 200, '2V5', 8), (288, 240, '12V', 9),
+                          (98, 300, '24V', 9), (236, 404, '-5V', 8), (318, 418, '9V', 9), (150, 104, 'VIN', 8)]:
+        a.label(x, y, v, size)
 
     def quad(i, j):
         cx, cy = gx(i), gy(j)
