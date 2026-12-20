@@ -8,7 +8,7 @@
 <meta name="description" content="hot cold ground">
 <meta property="og:title" content="hot cold ground">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>/* open at the first scroll stop (whole board on screen, logo words above it); the About copy shows when you scroll up or tap ABOUT. No scroll restore on reload or back, no jump to a #section left in the address */(function(){if("scrollRestoration"in history)history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);var moved=false,first=function(){if(moved)return;var b=document.querySelector(".board");if(b)scrollTo(0,Math.max(0,Math.round(b.getBoundingClientRect().bottom+scrollY-innerHeight)))};["touchstart","wheel","keydown","mousedown"].forEach(function(t){addEventListener(t,function(){moved=true},{passive:true})});addEventListener("DOMContentLoaded",first);addEventListener("load",first);addEventListener("pageshow",function(e){if(e.persisted){moved=false;first()}})})()</script>
+<script>/* open at the first scroll stop (whole board on screen, logo words above it); the About copy shows when you scroll up or tap ABOUT. No scroll restore on reload or back, no jump to a #section left in the address */(function(){if("scrollRestoration"in history)history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);var moved=false,first=function(){if(moved)return;var b=document.querySelector(".snap1")||document.querySelector(".board");if(b)scrollTo(0,Math.max(0,Math.round(b.getBoundingClientRect().bottom+scrollY-innerHeight)))};["touchstart","wheel","keydown","mousedown"].forEach(function(t){addEventListener(t,function(){moved=true},{passive:true})});addEventListener("DOMContentLoaded",first);addEventListener("load",first);addEventListener("pageshow",function(e){if(e.persisted){moved=false;first()}})})()</script>
 <link rel="preload" href="assets/HCGSilk-Regular.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'HCG Silk';src:url(assets/HCGSilk-Regular.woff2?v=2) format('woff2'),url(assets/HCGSilk-Regular.ttf?v=2) format('truetype');font-weight:100 900;font-display:swap}
@@ -17,8 +17,9 @@
 html,body{margin:0}
 /* section scroll: start at the top; first stop has the whole board on screen with the logo words above it; then the work shots */
 html{scroll-snap-type:y mandatory;scroll-padding-top:env(safe-area-inset-top)}
-.top,.board,.shots{scroll-snap-align:start;scroll-snap-stop:always}
-.board{scroll-snap-align:end}
+.top,.shots{scroll-snap-align:start;scroll-snap-stop:always}
+/* first stop: the board ends at the bottom of the whole screen; on iPhone Safari that is below the address bar, so the stop sits higher by the bar height (100lvh - 100svh) */
+.snap1{display:block;position:relative;height:0;top:0;top:calc(100svh - 100lvh);scroll-snap-align:end;scroll-snap-stop:always;pointer-events:none}
 body{background:#1e1f21;color:var(--ink);font-family:var(--silk);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
 /* phones: the page is the board, so Safari tints its bars white instead of a dark band */
 @media (max-width:440px){html,body{background:var(--board)}}
@@ -89,6 +90,7 @@ footer .small{text-align:center;color:var(--txt);font-size:8px}
 <div class="small">WHITE PCB DESIGN · HOT COLD GROUND · © 2026</div>
 </footer>
 </div>
+<span class="snap1" aria-hidden="true"></span>
 <section class="shots" id="work">
 <img src="assets/shot-pcb-3d.jpg" width="1170" height="631" loading="lazy" alt="Round blue PCB in a 3D board viewer">
 <img src="assets/shot-schematic.jpg" width="1170" height="631" loading="lazy" alt="Schematic with switches, LEDs, diodes and a USB-C connector">
