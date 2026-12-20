@@ -33,7 +33,7 @@ a{color:inherit}
 /* top logo: tall block version, full width on mobile, cells touching */
 .top{display:block;max-width:440px;margin:0 auto;background:var(--board);text-decoration:none}
 .logo--block{display:flex;width:100%;gap:0;font-size:calc(min(100vw,440px) / 10.68)}
-.logo--block .cell{flex:1 1 0;flex-direction:column;justify-content:flex-start;align-items:flex-start;height:calc(100svh - env(safe-area-inset-top) - min(100vw,440px) * .3);padding:.45em .34em .4em}
+.logo--block .cell{flex:1 1 0;flex-direction:column;justify-content:flex-start;align-items:flex-start;height:var(--half,50svh);padding:.45em .34em .4em}
 .logo--block .ic{width:.55em;height:.55em}
 /* icon rides down its cell while the page scrolls, stopping just above the word */
 .logo--block .icw{flex:1 1 auto;display:block;width:100%;margin-bottom:.15em}
@@ -87,5 +87,6 @@ footer .small{text-align:center;color:#333;font-size:10px}
 </section>
 <!-- next design (scroll) goes below: #about #contact -->
 <section id="about"></section><section id="contact"></section>
+<script>/* logo = top half of the visible screen; measured once so it does not jump while the browser bars slide */(function(){var s=function(){document.documentElement.style.setProperty("--half",Math.round(innerHeight/2)+"px")};s();addEventListener("orientationchange",function(){setTimeout(s,300)})})()</script>
 </body>
 </html>
