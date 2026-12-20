@@ -36,7 +36,7 @@ a{color:inherit}
 .logo--block .cell{position:relative;flex:1 1 0;flex-direction:column;justify-content:flex-start;align-items:flex-start;height:var(--half,50svh);padding:.45em .34em .4em}
 .logo--block .ic{width:.38em;height:.38em;stroke-width:1.3px}
 /* icon rides down its cell while the page scrolls, stopping just above the word */
-.logo--block .about{flex:1 1 0;min-height:0;overflow:hidden;display:block;width:0;min-width:100%;hyphens:none;font-family:var(--silk);font-size:10px;line-height:1.2;letter-spacing:0;margin:.5em 0 .5em;text-transform:uppercase;opacity:.9;margin-bottom:1.6em}.logo--block .about b{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:500;font-size:2.4em;line-height:1;letter-spacing:-.01em;margin-bottom:1.1em;word-break:normal}
+.logo--block .about{flex:1 1 0;min-height:0;overflow:hidden;display:block;width:0;min-width:100%;hyphens:none;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;line-height:1.32;letter-spacing:-.01em;margin:.5em 0 .5em;text-transform:none;opacity:.92;margin-bottom:1.6em}.logo--block .about b{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:500;font-size:2.4em;line-height:1;letter-spacing:-.01em;margin-bottom:1.1em;word-break:normal}
 .logo--block .icw{position:absolute;top:.45em;right:.34em;display:block}
 .logo--block .icw .ic{display:block}
 /* header */
@@ -88,6 +88,6 @@ footer .small{text-align:center;color:var(--txt);font-size:8px}
 </section>
 <!-- next design (scroll) goes below: #about #contact -->
 <section id="about"></section><section id="contact"></section>
-<script>/* logo = top half of the visible screen; measured once so it does not jump while the browser bars slide */(function(){var fit=function(){document.querySelectorAll(".logo--block .about").forEach(function(e){var lo=8,hi=60;while(hi-lo>.5){var m=(lo+hi)/2;e.style.fontSize=m+"px";if(e.scrollHeight<=e.clientHeight&&e.scrollWidth<=e.clientWidth)lo=m;else hi=m}e.style.fontSize=lo+"px"});var es=document.querySelectorAll(".logo--block .about"),mn=99;es.forEach(function(e){mn=Math.min(mn,parseFloat(e.style.fontSize))});es.forEach(function(e){e.style.fontSize=mn+"px"})};var s=function(){document.documentElement.style.setProperty("--half",Math.round(innerHeight*.54)+"px");fit()};document.fonts&&document.fonts.ready.then(fit);s();addEventListener("orientationchange",function(){setTimeout(s,300)})})()</script>
+<script>/* logo = top half of the visible screen; measured once so it does not jump while the browser bars slide */(function(){var fit=function(){document.querySelectorAll(".logo--block .about").forEach(function(e){var lo=8,hi=60;while(hi-lo>.5){var m=(lo+hi)/2;e.style.fontSize=m+"px";if(e.scrollHeight<=e.clientHeight&&e.scrollWidth<=e.clientWidth)lo=m;else hi=m}e.style.fontSize=lo+"px"});var es=document.querySelectorAll(".logo--block .about"),mn=99;es.forEach(function(e){mn=Math.min(mn,parseFloat(e.style.fontSize))});mn=Math.round(mn*.78*10)/10;es.forEach(function(e){e.style.fontSize=mn+"px"})};var s=function(){document.documentElement.style.setProperty("--half",Math.round(innerHeight*.54)+"px");fit()};document.fonts&&document.fonts.ready.then(fit);s();addEventListener("orientationchange",function(){setTimeout(s,300)})})()</script>
 </body>
 </html>
