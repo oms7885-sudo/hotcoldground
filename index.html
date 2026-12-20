@@ -47,8 +47,8 @@ a{color:inherit}
 .logo--block .about{flex:1 1 0;min-height:0;overflow:hidden;display:block;width:0;min-width:100%;hyphens:none;font-family:var(--silk);font-size:10px;line-height:1.2;letter-spacing:0;margin:.5em 0 .5em;text-transform:uppercase;opacity:.9;margin-bottom:1.6em}.logo--block .about b{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300;font-size:2.4em;line-height:1;letter-spacing:-.01em;margin-bottom:1.1em;word-break:normal}
 .logo--block .icw{position:absolute;top:.45em;right:.34em;bottom:1.6em;display:block}
 .logo--block .icw .ic{display:block;position:sticky;top:calc(.45em + env(safe-area-inset-top))}
-/* cold icon striped like the wordmark: ink 70, gap 44 of every 114 font units (1100 = 1em) */
-.c-cold .icw .ic{stroke-width:1.8px;-webkit-mask-image:repeating-linear-gradient(#000 0 .0636em,transparent .0636em .1036em);mask-image:repeating-linear-gradient(#000 0 .0636em,transparent .0636em .1036em)}
+/* cold icon striped like the wordmark: same ink-to-gap ratio (70:44), at a finer pitch so the small icon still reads as a snowflake */
+.c-cold .icw .ic{stroke-width:1.8px;-webkit-mask-image:repeating-linear-gradient(#000 0 .026em,transparent .026em .042em);mask-image:repeating-linear-gradient(#000 0 .026em,transparent .026em .042em)}
 /* header */
 header{position:relative;padding:8px 13% 0;display:flex;flex-direction:column;align-items:center;gap:14px}
 nav{position:relative;display:flex;justify-content:center;gap:0;width:100%;font-family:var(--silk)}
