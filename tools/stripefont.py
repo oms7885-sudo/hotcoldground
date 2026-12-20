@@ -20,17 +20,18 @@ import silkfont as sf  # noqa: E402
 
 XS = 1.45            # horizontal stretch of the skeleton
 SW = 150             # stroke weight before slicing
-PERIOD, BAR = 114, 52  # scanline pitch and line thickness: 8 lines from -75 to 775
+PERIOD, BAR = 114, 68  # scanline pitch and line thickness: 8 lines from -75 up
 LSB = 60
 ADV = round(sf.W * XS + SW + 2 * LSB - 40)
 
 
-def outline(strokes):
+def outline(strokes, xs=XS, sw=SW):
     shapes = []
     for s in strokes:
-        pts = [(x * XS + LSB + SW / 2, y) for x, y in s]
+        pts = [(x * xs + LSB + sw / 2, y) for x, y in s]
         g = LineString(pts) if len(pts) > 1 and LineString(pts).length > 1 else Point(pts[0])
-        shapes.append(g.buffer(SW / 2, quad_segs=8, cap_style='square', join_style='mitre', mitre_limit=2))
+        shapes.append(g.buffer(sw / 2, quad_segs=8, cap_style='flat' if len(pts) > 1 else 'round',
+                               join_style='mitre', mitre_limit=3))
     solid = unary_union(shapes)
     y0 = -SW / 2       # first band starts at the bottom edge of the stroked letter
     bands = unary_union([box(-400, y0 + k * PERIOD, ADV + 400, y0 + k * PERIOD + BAR) for k in range(-3, 12)])
@@ -78,6 +79,43 @@ L['y'] = [[(0, XH), (200, 40)], [(400, XH), (120, DS)]]
 L['z'] = [[(0, XH), (400, XH), (0, 0), (400, 0)]]
 
 
+# ---------------------------------------------------------------- condensed capitals
+# Narrow, heavy grotesk capitals: straight-sided bowls (stadium ends), flat cuts.
+CSW = 150            # cap stroke weight
+CW = 320             # standard cap width (stroke centres)
+r = CW / 2
+_top = lambda a0, a1, cx=r: arc(cx, 700 - r, r, r, a0, a1)
+_bot = lambda a0, a1, cx=r: arc(cx, r, r, r, a0, a1)
+CAPS = {}
+CAPS['A'] = [[(0, -1), (0, 700 - r)] + _top(180, 0) + [(CW, -1)], [(0, 330), (CW, 330)]]
+CAPS['B'] = [[(0, -1), (0, 701)], [(0, 700), (140, 700)] + arc(140, 545, 150, 155, 90, -90) + [(0, 390)],
+             [(0, 390), (150, 390)] + arc(150, 195, 150, 195, 90, -90) + [(0, 0)]]
+CAPS['C'] = [_top(25, 180) + _bot(180, 335)]
+CAPS['D'] = [[(0, -1), (0, 701)], [(0, 700), (r, 700)] + _top(90, 0) + _bot(0, -90) + [(0, 0)]]
+CAPS['E'] = [[(0, -1), (0, 701)], [(0, 700), (CW - 10, 700)], [(0, 370), (CW - 40, 370)], [(0, 0), (CW - 10, 0)]]
+CAPS['F'] = [[(0, -1), (0, 701)], [(0, 700), (CW - 10, 700)], [(0, 360), (CW - 40, 360)]]
+CAPS['G'] = [_top(25, 180) + _bot(180, 360) + [(CW, 340), (170, 340)]]
+CAPS['H'] = [[(0, -1), (0, 701)], [(CW, -1), (CW, 701)], [(0, 370), (CW, 370)]]
+CAPS['I'] = [[(0, -1), (0, 701)]]
+CAPS['J'] = [[(CW, 701), (CW, r)] + _bot(0, -180)]
+CAPS['K'] = [[(0, -1), (0, 701)], [(CW + 10, 701), (60, 330)], [(110, 400), (CW + 20, -1)]]
+CAPS['L'] = [[(0, 701), (0, 0), (CW - 10, 0)]]
+CAPS['M'] = [[(0, -1), (0, 701), (200, 260), (400, 701), (400, -1)]]
+CAPS['N'] = [[(0, -1), (0, 701), (CW, -1), (CW, 701)]]
+CAPS['O'] = [sf.stadium(0, CW, 0, 700)]
+CAPS['P'] = [[(0, -1), (0, 701)], [(0, 700), (150, 700)] + arc(150, 530, 150, 170, 90, -90) + [(0, 360)]]
+CAPS['Q'] = [sf.stadium(0, CW, 0, 700), [(190, 120), (CW + 30, -60)]]
+CAPS['R'] = CAPS['P'] + [[(170, 360), (CW, -1)]]
+CAPS['S'] = [arc(r, 530, 140, 170, 20, 270) + arc(r, 190, r, 190, 90, -160)]
+CAPS['T'] = [[(-30, 700), (CW + 30, 700)], [(r, 700), (r, -1)]]
+CAPS['U'] = [[(0, 701), (0, r)] + _bot(180, 360) + [(CW, 701)]]
+CAPS['V'] = [[(0, 701), (r, 0), (CW, 701)]]
+CAPS['W'] = [[(0, 701), (90, 0), (200, 520), (310, 0), (400, 701)]]
+CAPS['X'] = [[(0, -1), (CW, 701)], [(0, 701), (CW, -1)]]
+CAPS['Y'] = [[(0, 701), (r, 360), (CW, 701)], [(r, 360), (r, -1)]]
+CAPS['Z'] = [[(0, 700), (CW, 700), (0, 0), (CW, 0)]]
+
+
 def build(out_dir):
     names = {'.notdef': None, 'space': None}
     cmap = {32: 'space', 0xA0: 'space'}
@@ -94,7 +132,7 @@ def build(out_dir):
         if ch is None:
             glyphs[gn] = TTGlyphPen(None).glyph()
         else:
-            glyphs[gn] = sf.draw(outline(L[ch] if ch in L else sf.G[ch]))
+            glyphs[gn] = sf.draw(outline(CAPS[ch], 1, CSW) if ch in CAPS else outline(L[ch] if ch in L else sf.G[ch]))
     fb = FontBuilder(sf.UPM, isTTF=True)
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap(cmap)
@@ -102,7 +140,7 @@ def build(out_dir):
     metrics = {}
     for gn in order:
         g = fb.font['glyf'][gn]
-        if names[gn] in L and g.numberOfContours:      # lowercase: proportional, so i / l don't float
+        if (names[gn] in L or names[gn] in CAPS) and g.numberOfContours:   # proportional letters
             g.recalcBounds(fb.font['glyf'])
             metrics[gn] = (g.xMax - g.xMin + 2 * LSB, LSB)
             for c in range(len(g.coordinates)):
@@ -130,17 +168,17 @@ def logo(html):
     """Swap the w-hot / w-cold / w-ground symbols in index.html for HCG Stripe lettering."""
     import re
     from shapely.affinity import translate
-    top, bottom = 790, 310                      # box: stroke top (775) .. descender stroke bottom (-303)
+    top, bottom = 790, 110                      # box: cap top (786) .. below baseline
     sizes = {}
     for name in ['hot', 'cold', 'ground']:
         parts, x = [], 0
-        for ch in name:
-            polys = outline(L[ch] if ch in L else sf.G[ch])
+        for ch in name.upper():
+            polys = outline(CAPS[ch], 1, CSW)
             g = unary_union(polys)
             x0, _, x1, _ = g.bounds
             parts.append(translate(g, x - x0, 0))
-            x += (x1 - x0) + 70                 # letter gap
-        w = x - 70
+            x += (x1 - x0) + 56                 # letter gap
+        w = x - 56
         geom = unary_union(parts)
         d = ''
         for p in (geom.geoms if hasattr(geom, 'geoms') else [geom]):
