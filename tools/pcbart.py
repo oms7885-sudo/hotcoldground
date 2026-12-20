@@ -16,12 +16,14 @@ import re
 import sys
 
 INK = '#171B20'   # off-black, same as --ink
-TW = 1.7      # trace width (thin, like the reference)
-SILK = 1.4    # silkscreen line width
-PAD = 5.2     # header pad radius
-EP = 3.8      # edge pin radius
-VIA = 2.9     # via radius
+TW = 0.75     # trace width (thin, like the reference)
+SILK = 0.9    # silkscreen line width
+PAD = 4.0     # header pad radius
+EP = 2.9      # edge pin radius
+VIA = 2.1     # via radius
 FONT = "HCG Silk, monospace"
+TEXT = '#8A9097'   # silkscreen lettering: lighter than the copper
+TXS = 0.78        # lettering scale
 W, H = 400, 470
 G, GX0, GY0 = 6, 4, 4          # routing grid: x = 4 + 6i, y = 4 + 6j
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]  # E SE S SW W NW N NE
@@ -62,7 +64,7 @@ class Art:
                 self.board.block_rect(x0 - 2, y - h - 2, x0 + w + 2, y + 2)
         t = f' transform="rotate({rot} {x:g} {y:g})"' if rot else ''
         a = '' if anchor == 'start' else f' text-anchor="{anchor}"'
-        self.text.append(f'<text x="{x:g}" y="{y:g}" font-size="{size:g}"{a}{t}>{s}</text>')
+        self.text.append(f'<text x="{x:g}" y="{y:g}" font-size="{size * TXS:.3g}"{a}{t}>{s}</text>')
 
     def svg(self):
         return ''.join([
@@ -71,7 +73,7 @@ class Art:
             f'<path d="{" ".join(self.traces)}"/></g>',
             f'<g fill="none" stroke="{INK}" stroke-width="{SILK}" stroke-linejoin="round"><path d="{" ".join(self.silk)}"/></g>',
             f'<g fill="{INK}">{"".join(self.copper)}</g>',
-            f'<g fill="{INK}" font-family="{FONT}">{"".join(self.text)}</g>',
+            f'<g fill="{TEXT}" font-family="{FONT}">{"".join(self.text)}</g>',
             '</svg>'])
 
 
