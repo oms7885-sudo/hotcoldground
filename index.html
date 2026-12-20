@@ -15,6 +15,8 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:#1e1f21;color:var(--ink);font-family:var(--silk);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
+/* phones: the page is the board, so Safari tints its bars white instead of a dark band */
+@media (max-width:440px){html,body{background:var(--board)}}
 a{color:inherit}
 .board{position:relative;max-width:440px;margin:0 auto;background:var(--board);border-radius:0 0 6px 6px;box-shadow:0 1px 0 #cfd3d2,0 20px 50px rgba(0,0,0,.5);overflow:hidden;container-type:inline-size}
 /* edge pin strips: pitch 3cqw = 12 board units, same grid as the SVG art */
@@ -37,7 +39,7 @@ a{color:inherit}
 .logo--block .ic{width:.38em;height:.38em;stroke-width:1.3px}
 /* icon rides down its cell while the page scrolls, stopping just above the word */
 .logo--block .about{flex:1 1 0;min-height:0;overflow:hidden;display:block;width:0;min-width:100%;hyphens:none;font-family:var(--silk);font-size:10px;line-height:1.2;letter-spacing:0;margin:.5em 0 .5em;text-transform:uppercase;opacity:.9;margin-bottom:1.6em}.logo--block .about b{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300;font-size:2.4em;line-height:1;letter-spacing:-.01em;margin-bottom:1.1em;word-break:normal}
-.logo--block .icw{position:absolute;top:.45em;right:.34em;display:block}
+.logo--block .icw{position:absolute;top:.45em;right:.34em;display:block;will-change:transform}
 .logo--block .icw .ic{display:block}
 /* header */
 header{position:relative;padding:8px 13% 0;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -89,5 +91,6 @@ footer .small{text-align:center;color:var(--txt);font-size:8px}
 <!-- next design (scroll) goes below: #about #contact -->
 <section id="about"></section><section id="contact"></section>
 <script>/* logo = top half of the visible screen; measured once so it does not jump while the browser bars slide */(function(){var fit=function(){document.querySelectorAll(".logo--block .about").forEach(function(e){var lo=8,hi=60;while(hi-lo>.5){var m=(lo+hi)/2;e.style.fontSize=m+"px";if(e.scrollHeight<=e.clientHeight&&e.scrollWidth<=e.clientWidth)lo=m;else hi=m}e.style.fontSize=lo+"px"});var es=document.querySelectorAll(".logo--block .about"),mn=99;es.forEach(function(e){mn=Math.min(mn,parseFloat(e.style.fontSize))});es.forEach(function(e){e.style.fontSize=mn+"px"})};var s=function(){document.documentElement.style.setProperty("--half",Math.round(innerHeight*.54)+"px");fit()};document.fonts&&document.fonts.ready.then(fit);s();addEventListener("orientationchange",function(){setTimeout(s,300)})})()</script>
+<script>/* on scroll: copy fades out and the icons ride down to the logo words, so only icon + word stay */(function(){var cells=document.querySelectorAll(".logo--block .cell"),tick=false;function upd(){tick=false;var y=Math.max(0,scrollY);cells.forEach(function(c){var a=c.querySelector(".about"),i=c.querySelector(".icw"),w=c.querySelector(".wd");if(!a||!i||!w)return;var cr=c.getBoundingClientRect(),max=(w.getBoundingClientRect().top-cr.top)-i.offsetTop-i.offsetHeight-8,d=Math.min(y,Math.max(0,max));i.style.transform="translateY("+d+"px)";a.style.opacity=Math.max(0,1-y/(c.offsetHeight*.45))})}addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd()})()</script>
 </body>
 </html>
