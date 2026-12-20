@@ -15,9 +15,10 @@
 :root{--ink:#171B20;--board:#FFFFFF;--hot:#DC5E3C;--cold:#4062BE;--gnd:#4E925E;--silk:'HCG Silk',ui-monospace,monospace;--tw:.6px;--txt:#8A9097}
 *{box-sizing:border-box}
 html,body{margin:0}
-/* section scroll: the page stops at the logo, the board and the work shots */
+/* section scroll: start at the top; first stop has the whole board on screen with the logo words above it; then the work shots */
 html{scroll-snap-type:y mandatory;scroll-padding-top:env(safe-area-inset-top)}
 .top,.board,.shots{scroll-snap-align:start;scroll-snap-stop:always}
+.board{scroll-snap-align:end}
 body{background:#1e1f21;color:var(--ink);font-family:var(--silk);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
 /* phones: the page is the board, so Safari tints its bars white instead of a dark band */
 @media (max-width:440px){html,body{background:var(--board)}}
