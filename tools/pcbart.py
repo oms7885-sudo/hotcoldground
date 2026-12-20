@@ -16,8 +16,8 @@ import re
 import sys
 
 INK = '#171B20'   # off-black, same as --ink
-TW = 0.75     # trace width (thin, like the reference)
-SILK = 0.9    # silkscreen line width
+TW = 0.5      # trace width (thin, like the reference)
+SILK = 0.5    # silkscreen line width
 PAD = 4.0     # header pad radius
 EP = 2.9      # edge pin radius
 VIA = 2.1     # via radius
