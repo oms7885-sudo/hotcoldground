@@ -21,7 +21,7 @@ import silkfont as sf  # noqa: E402
 
 XS = 1.45            # horizontal stretch of the skeleton
 SW = 150             # stroke weight before slicing
-PERIOD, BAR = 114, 68  # scanline pitch and line thickness: 8 lines from -75 up
+PERIOD, BAR = 114, 44  # scanline pitch and line thickness: 8 lines from -75 up
 LSB = 60
 ADV = round(sf.W * XS + SW + 2 * LSB - 40)
 

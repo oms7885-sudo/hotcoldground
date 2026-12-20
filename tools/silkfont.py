@@ -17,7 +17,7 @@ UPM = 1000
 ADV = 600          # monospaced advance
 LSB = 80           # left offset of the 440-wide drawing box
 W, H = 440, 700    # drawing box (cap height 700)
-SW = 108          # stroke weight
+SW = 76          # stroke weight
 
 
 def arc(cx, cy, rx, ry, a0, a1, n=None):
