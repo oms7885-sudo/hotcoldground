@@ -1,7 +1,8 @@
 """HCG Stripe: a wide display face sliced into horizontal scanlines.
 
     python tools/stripefont.py          -> assets/HCGStripe-Regular.woff2 (+ .ttf)
-    python tools/stripefont.py --logo   -> also redraws the logo words in index.html
+    python tools/stripefont.py --logo   -> also redraws the logo words in index.html (wide lowercase)
+    python tools/stripefont.py --logo --caps   -> logo in condensed capitals instead
 
 Reuses the HCG Silk skeletons (tools/silkfont.py), widens them, strokes them
 heavy and keeps only horizontal bands, so every letter reads as a stack of lines.
@@ -25,12 +26,12 @@ LSB = 60
 ADV = round(sf.W * XS + SW + 2 * LSB - 40)
 
 
-def outline(strokes, xs=XS, sw=SW):
+def outline(strokes, xs=XS, sw=SW, cap='flat'):
     shapes = []
     for s in strokes:
         pts = [(x * xs + LSB + sw / 2, y) for x, y in s]
         g = LineString(pts) if len(pts) > 1 and LineString(pts).length > 1 else Point(pts[0])
-        shapes.append(g.buffer(sw / 2, quad_segs=8, cap_style='flat' if len(pts) > 1 else 'round',
+        shapes.append(g.buffer(sw / 2, quad_segs=8, cap_style=cap if len(pts) > 1 else 'round',
                                join_style='mitre', mitre_limit=3))
     solid = unary_union(shapes)
     y0 = -SW / 2       # first band starts at the bottom edge of the stroked letter
@@ -164,21 +165,22 @@ def build(out_dir):
 
 
 # ---------------------------------------------------------------- logo words
-def logo(html):
+def logo(html, caps=False):
     """Swap the w-hot / w-cold / w-ground symbols in index.html for HCG Stripe lettering."""
     import re
     from shapely.affinity import translate
-    top, bottom = 790, 110                      # box: cap top (786) .. below baseline
+    # wide lowercase (default) or condensed capitals; box = stroke top .. descender / baseline
+    top, bottom, gap = (790, 110, 56) if caps else (790, 310, 70)
     sizes = {}
     for name in ['hot', 'cold', 'ground']:
         parts, x = [], 0
-        for ch in name.upper():
-            polys = outline(CAPS[ch], 1, CSW)
+        for ch in (name.upper() if caps else name):
+            polys = outline(CAPS[ch], 1, CSW) if caps else outline(L[ch], cap='square')
             g = unary_union(polys)
             x0, _, x1, _ = g.bounds
             parts.append(translate(g, x - x0, 0))
-            x += (x1 - x0) + 56                 # letter gap
-        w = x - 56
+            x += (x1 - x0) + gap                # letter gap
+        w = x - gap
         geom = unary_union(parts)
         d = ''
         for p in (geom.geoms if hasattr(geom, 'geoms') else [geom]):
@@ -206,6 +208,6 @@ if __name__ == '__main__':
     print(build(os.path.join(root, 'assets')), 'glyphs -> assets/HCGStripe-Regular.(ttf|woff2)')
     if "--logo" in sys.argv:
         p = os.path.join(root, "index.html")
-        html, _, _ = logo(open(p, encoding="utf-8").read())
+        html, _, _ = logo(open(p, encoding="utf-8").read(), caps="--caps" in sys.argv)
         open(p, "w", encoding="utf-8", newline="\n").write(html)
         print("logo words updated in index.html")
