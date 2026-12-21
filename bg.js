@@ -5,13 +5,19 @@
   // close in value on purpose: holes, pads and traces sit together as one quiet grey layer
   var FACE = '#DCDEE3', SHADE = '#B3B7BF', LINE = '#9BA0A7', WALL = '#B9B3A8', BORE = '#7E838B', RING = '#A9ADB4', PAD = '#9A9EA5';
   var G = 6, M = 3;                                   // grid pitch, cells kept outside the screen on every side
-  var SPEED = 26, HOLD = [.8, 4.5];                   // cells per second, seconds a finished trace stays
+  var SPEED = 12, HOLD = [3, 8];                   // cells per second, seconds a finished trace stays
   var DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], E = 0, S = 2, W = 4, N = 6;
   var box = document.querySelector('.bg'), ct = document.getElementById('traces'), cp = document.getElementById('parts');
   var t = ct.getContext('2d'), p = cp.getContext('2d');
   var still = matchMedia('(prefers-reduced-motion: reduce)');
   var vw, vh, u, cols, rows, wall, used, via, diag, nets, last = 0, raf = 0;
 
+  // Keep the same component layout at every density. Add free routes last.
+  var levels = { sparse: .28, medium: .6, original: 1, dense: 2.2 };
+  var level = new URLSearchParams(location.search).get('pcb');
+  if (!Object.prototype.hasOwnProperty.call(levels, level)) level = 'medium';
+  box.dataset.density = level;
+  if (level === 'original') { SPEED = 26; HOLD = [.8, 4.5]; }
   var rnd = Math.random, pick = function (a) { return a[Math.floor(rnd() * a.length)]; };
   var at = function (i, j) { return (j + M) * (cols + 2 * M) + i + M; };
   var px = function (i) { return i * G; };
@@ -165,11 +171,22 @@
     (tall ? TALL : WIDE).forEach(function (a) {
       parts[a[0]].apply(null, [Math.round(a[1] * cols), Math.round(a[2] * rows)].concat(a.slice(3)));
     });
-    for (var k = Math.round(cols * rows / 900); k > 0; k--) nets.push({});
+    var count = Math.round(cols * rows / 900);
+    var target = Math.round(count * levels[level]);
+    for (var k = 0; k < count; k++) nets.push({});
     // open on a finished picture: every trace somewhere in its life already
-    nets.sort(function () { return rnd() - .5; }).forEach(function (s) {
+    nets.sort(function () { return rnd() - .5; });
+    for (var extra = count; extra < target; extra++) nets.push({});
+    nets.forEach(function (s) {
       spawn(s);
       if (s.net) { s.net.head = rnd() < .75 ? s.net.len : rnd() * s.net.len; s.net.hold *= rnd(); }
+    });
+    // Keep component traces, releasing unused free routes after the common layout.
+    var visible = target;
+    nets = nets.filter(function (slot) {
+      if (slot.src || visible-- > 0) return true;
+      if (slot.net) drop(slot.net);
+      return false;
     });
   }
 
@@ -229,3 +246,4 @@
     wait = setTimeout(function () { if (box.clientWidth !== vw || Math.abs(box.clientHeight - vh) > 4) start(); }, 200);
   });
 })();
+
