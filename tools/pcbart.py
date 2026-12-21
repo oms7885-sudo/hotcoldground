@@ -21,7 +21,7 @@ FACE, SHADE = '#E7E7EC', '#B9BBC4'   # traces under white mask: pale raised band
 WALL, BORE = '#6F6656', '#17191D'    # drilled hole: board edge showing on the upper left, dark bore
 SMD = '#4A4D51'      # bare solder pads, speckled
 TW = 1.7             # trace width
-BOLD, SILK = 1.5, 0.85   # header outlines / pin 1 boxes and part outlines
+BOLD, SILK = 0.55, 0.55   # header and button outlines / part outlines: hairlines, like the menu line
 PAD, EP, VIA = 4.6, 3.45, 1.6   # hole radii: header, edge pin, via
 FONT = "HCG Board, monospace"
 TXS = 0.92           # lettering scale
@@ -207,11 +207,8 @@ def art1(seed=5):
         m = 10
         if box:
             a.box(xs[0] - m, ys[0] - m, xs[-1] - xs[0] + 2 * m, ys[-1] - ys[0] + 2 * m, bold=True)
-            if len(ys) == 1:                       # pin 1: thin box sticking out past the outline
-                a.box(xs[0] - 13.5, ys[0] - 13.5, 23.5, 27)
-            else:                                  # 2x3: pin 1 boxed, with a corner bracket outside
-                s, px = (1, xs[-1]) if xs[0] < W / 2 else (-1, xs[0])
-                a.silk.append(f'M{px - 9 * s:g} {ys[0] - m:g}v19h{19 * s:g}M{px - 9 * s:g} {ys[0] - 14:g}h{23 * s:g}v23')
+            if len(ys) == 1:                       # pin 1 divider
+                a.silk.append(f'M{xs[0] + 9:g} {ys[0] - m:g}v{2 * m}')
         b.block_rect(xs[0] - m, ys[0] - m, xs[-1] + m, ys[-1] + m)
 
     def edge(xs, y0, y1):
@@ -273,7 +270,6 @@ def art1(seed=5):
             a.rect(cx + o - 1.6, cy - 15, 3.2, 5); a.rect(cx + o - 1.6, cy + 10, 3.2, 5)
             a.rect(cx - 15, cy + o - 1.6, 5, 3.2); a.rect(cx + 10, cy + o - 1.6, 5, 3.2)
         a.box(cx - 18, cy - 18, 36, 36)
-        a.bold.append(f'M{cx - 22:g} {cy - 22:g}h.01')
         if label:
             a.label(cx + 18, cy - 22, label, 7, 'end')
         b.block_rect(cx - 22, cy - 26, cx + 22, cy + 22)
