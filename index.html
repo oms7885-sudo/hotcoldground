@@ -34,9 +34,9 @@ a{color:inherit}
 .logo .cell{display:flex}
 .logo .ic{display:block;stroke-width:1.5}
 .logo .wd{display:block;height:1em}
-.c-hot{background:var(--hot);color:#111}.c-cold{background:var(--cold);color:#fff}.c-ground{background:var(--gnd);color:#111}
+.c-hot,.c-cold,.c-ground{color:#111}
 /* top logo: tall block version, full width on mobile, cells touching */
-.top{display:block;max-width:440px;margin:0 auto;background:var(--board);text-decoration:none}
+.top{position:relative;z-index:1;display:block;max-width:440px;margin:0 auto;background:var(--board);text-decoration:none}
 .logo--block{display:flex;width:100%;gap:0;font-size:calc(min(100vw,440px) / 10.65)}
 .logo--block .cell{position:relative;flex:1 1 0;flex-direction:column;justify-content:flex-start;align-items:flex-start;height:var(--half,50svh);padding:.45em .34em .4em}
 .logo--block .ic{width:.38em;height:.38em;stroke-width:1.3px}
