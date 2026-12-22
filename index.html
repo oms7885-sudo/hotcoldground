@@ -171,7 +171,7 @@ h1{transition:top .9s,opacity .25s}
 .cover .stage:before{background:linear-gradient(180deg,transparent 65%,#0003)}
 .cover .photo{filter:grayscale(1) brightness(1.04) contrast(1.05)}
 /* a quiet line that says how to go in */
-.enter:after{content:"Tap to enter";position:absolute;left:0;right:0;bottom:calc(var(--g) + 4px);text-align:center;font-family:Michroma,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:9px;color:#fffb}
+.enter:after{content:"Tap to enter";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:Grotesk,'Inter Tight',Arial,sans-serif;font-weight:300;letter-spacing:-.01em;font-size:13px;color:#fffd}
 @media(hover:hover){.enter:after{content:"Click to enter"}}
 /* phone: the Projects heading sits inside its first cell, clear of the dotted lines */
 @media(max-width:812px){#work h2{grid-column:1;font-size:min(31px,8vw);padding:6px 0 0 4px;white-space:nowrap}.back{padding:6px 4px 0 0;justify-self:end}}
@@ -208,6 +208,23 @@ h1{transition:top 1.2s cubic-bezier(.65,0,.35,1) .1s,opacity .25s}
 .cover .blur{opacity:0}
 /* at rest only the softest step shows */
 body:not(.cover) .photo,body:not(.cover) .b1,body:not(.cover) .b2{opacity:0}
+/* the end mark: a heavy arrow filling the last square cell, pointing off the bottom right of the page */
+.endmark{position:relative;z-index:2;width:100%;height:100%;padding:12%;box-sizing:border-box;fill:var(--black);display:block}
+/* the foot: Contact set like Projects, then cells that all read the same way, a grey label over its text, all starting on one line */
+#work h2.contact-h{grid-row:auto;align-self:start;scroll-margin-top:calc(var(--top) + var(--g))}
+.info{position:relative;z-index:2;align-self:start;padding:10px 6px;font-size:clamp(15px,1.25vw,22px);letter-spacing:-.02em;line-height:1.25;min-width:0}
+.info b{display:block;font-weight:inherit;opacity:.5;margin-bottom:.45em}
+.info p{margin:0}
+.info a{overflow-wrap:anywhere}
+.info a:hover,.legal a:hover{background:var(--hi)}
+.legal .totop{grid-column:5}
+.legal{position:relative;z-index:2;align-self:end;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);padding:0 6px 8px;font-size:12px;letter-spacing:-.005em;color:#0d0e0b8c}
+@media(max-width:812px){.info{padding:8px 4px;font-size:13px}.legal{display:flex;flex-direction:column;gap:2px;padding:0 4px 1px;font-size:10.5px}.legal .index{display:none}.legal .totop{margin-top:6px}}
+.pb{display:none}@media(max-width:812px){.pb{display:inline}.legal{font-size:10px;line-height:1.3;gap:0}.legal .totop{margin-top:4px}}
+/* phone: the small print hugs the bottom right corner of the cell above the arrow */
+@media(max-width:812px){.legal{align-items:flex-end;text-align:right;padding:0 1px 1px 0}}
+/* the big headings, Projects and Contact, squashed to a lower height at the same width */
+#work h2{transform:scaleY(.8);transform-origin:0 0}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap"></head>
 <body class="cover">
 <main>
@@ -230,10 +247,10 @@ body:not(.cover) .photo,body:not(.cover) .b1,body:not(.cover) .b2{opacity:0}
 
 
 </section>
-<section id="work" class="screen"><div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i><i class="h extra" style="grid-row:4"></i><i class="h extra" style="grid-row:5"></i><i class="h extra" style="grid-row:6"></i></div><h2>Projects</h2><a class="back" href="#home">Back to top<svg class="arrow" viewBox="0 0 16 16"><path d="M8 16V1M1 8L8 1L15 8"/></svg></a><div id="items"></div></section>
+<section id="work" class="screen"><div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i><i class="h extra" style="grid-row:4"></i><i class="h extra" style="grid-row:5"></i><i class="h extra" style="grid-row:6"></i></div><h2>Projects</h2><a class="back" href="#home">Back to top<svg class="arrow" viewBox="0 0 16 16"><path d="M8 16V1M1 8L8 1L15 8"/></svg></a><div id="items"></div><h2 class="contact-h" id="contact">Contact</h2><div class="info types"><b>Type of Work</b><p>Circuit design, PCB layout, Schematics, Connector drawings, Enclosures, Product sketches, Prototypes, Ideas.</p></div><div class="info sns"><b>SNS</b><a href="https://www.instagram.com/0pqrstp/" target="_blank" rel="noopener">@0pqrstp</a></div><div class="info mail"><b>Email</b><a href="mailto:oms7885@gmail.com">oms7885@gmail.com</a></div><div class="legal"><span>© 2026 <br class="pb">Hot Cold Ground</span><span>All rights reserved</span><span class="index">Archive <span id="range">01</span></span><a class="totop" href="#home">Back to top ↑</a></div><svg class="endmark" viewBox="0 0 100 100" aria-hidden="true"><path d="M86.3 0L100 13.4V100H13.3L0 86.6H76.5L2.5 12L12.1 2.6L86.3 76.8Z"/></svg></section>
 </main>
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
 <script src="content.js?v=13"></script>
-<script src="site.js?v=19"></script>
+<script src="site.js?v=20"></script>
 </body></html>

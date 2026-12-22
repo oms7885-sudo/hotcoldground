@@ -39,7 +39,7 @@ function show(title,kind,note,photos=[]){
 }
 image.onclick=()=>{image.classList.toggle('zoomed');light.scrollTo((light.scrollWidth-light.clientWidth)/2,(light.scrollHeight-light.clientHeight)/2)};
 document.querySelectorAll('.dialogclose').forEach(b=>b.onclick=()=>b.parentElement.close());
-$('#contactBtn').onclick=()=>show('Contact','Contact','Contact details will be added here.');
+$('#contactBtn').onclick=()=>$('#contact').scrollIntoView({behavior:'smooth',block:'start'});
 // About goes back to the top, where the intro describes the site
 $('#aboutBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
@@ -66,7 +66,17 @@ function placeProjects(){
   const note=document.querySelector('.note[data-for="'+i+'"]');
   if(note)note.style.gridArea=row+' / '+(col===1?3:col-1)+' / span 2 / span 1';
  });
- const rows=last+1;
+ // the foot: one empty row below the last project, then contact; every block sits on whole cells
+ const r1=last+2,at=(sel,row,col,span)=>$(sel).style.gridArea=row+' / '+col+' / span 1 / span '+span;
+ let rows;
+ if(narrow.matches){                       // phone, 3 columns over three rows
+  at('.contact-h',r1,1,1);at('.types',r1,2,2);
+  at('.sns',r1+1,1,1);at('.mail',r1+1,2,2);
+  at('.legal',r1+1,3,1);at('.endmark',r1+2,3,1);rows=r1+2; // small print sits at the foot of the cell above the arrow
+ }else{                                    // desktop, 6 columns over two rows
+  at('.contact-h',r1,1,2);at('.types',r1,3,2);at('.sns',r1,5,1);at('.mail',r1,6,1);
+  at('.legal',r1+1,1,5);at('.endmark',r1+1,6,1);rows=r1+1;
+ }
  work.style.gridTemplateRows='repeat('+rows+','+w+'px)';
  work.style.height=(rows*(w+g))+'px';
  grids();
@@ -108,3 +118,5 @@ if(location.hash&&location.hash!=='#home')enter();
 new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'}).observe($('.hero'));
 // decode every photo ahead of time, so the first frame after the cover lifts is not spent unpacking images
 addEventListener('load',()=>document.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));
+// the small print counts the archive: 01–04
+$('#range').textContent='01–'+String(projects.length).padStart(2,'0');
