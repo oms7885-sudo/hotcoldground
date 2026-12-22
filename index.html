@@ -145,6 +145,8 @@ h1 .w2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.06em;lette
 @media(max-width:812px){.counter{margin-bottom:var(--cell,0)}}
 /* the note beside a project: title, kind and description in one square column */
 .note{position:relative;z-index:2;display:flex;flex-direction:column;gap:.5em;padding:2px 2px 0;font-size:clamp(12px,.95vw,17px);line-height:1.18;overflow:hidden}
+/* hide the dotted line that runs between the note's two cells, keep its side lines */
+.note:before{content:"";position:absolute;z-index:-1;left:1px;right:1px;top:calc(50% - var(--g)/2 - 1px);height:calc(var(--g) + 2px);background:var(--paper)}
 .note b{font-weight:500}.note .small{opacity:.55}.note p{margin:0}
 .note dl{margin:calc(2.36em - .5em) 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:.6em;row-gap:.1em}.note dt{opacity:.55}.note dd{margin:0}
 @media(max-width:812px){.note{font-size:11.5px;letter-spacing:-.01em;line-height:1.14;gap:.4em}}
@@ -171,6 +173,6 @@ h1 .w2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.06em;lette
 </main>
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
-<script src="content.js?v=7"></script>
+<script src="content.js?v=10"></script>
 <script src="site.js?v=6"></script>
 </body></html>
