@@ -1,7 +1,7 @@
 const projects = [
- {title:'White PCB v1',type:'Board design',cover:'white-pcb-v1-dark-small.webp',tag:false,note:true,specs:[['Year','2026'],['Size','50 × 50 mm'],['Layers','2, FR-4']],
+ {title:'White PCB v1',type:'Board design',cover:'white-pcb-v1-char-small.webp',tag:false,note:true,specs:[['Year','2026'],['Size','50 × 50 mm'],['Layers','2, FR-4']],
  description:'A white board with the hot cold ground mark set in the silkscreen. Pin headers run along every edge, with two push buttons for 5V and reset between them.',
- photos:[['white-pcb-v1-dark.webp','01 / Top side, white solder mask.']]},
+ photos:[['white-pcb-v1-char.webp','01 / Top side, white solder mask.']]},
  {title:'XLR–3',type:'Connector study', cover:'small.webp',
  description:'Three pins give Hot Cold Ground its name. The two signal pins carry hot and cold. The remaining pin connects the shield.',
  photos:[['front.webp','01 / Three-pin XLR connector, digital model.'],['portrait.webp','02 / Detail of the contacts and metal housing.']]},
