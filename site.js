@@ -73,8 +73,9 @@ function placeProjects(){
 }
 narrow.addEventListener('change',placeProjects);addEventListener('resize',()=>{clearTimeout(squareTimer);squareTimer=setTimeout(placeProjects,120)});placeProjects();
 // the cover: the field and the statement only; one click brings in the menu and the intro (a link to a section skips the cover)
-function enter(){document.body.classList.remove('cover');placeProjects()}
-$('#enter').onclick=enter;
+// entering plays keyframe animations (Safari skips the transitions when the cover lifts)
+function enter(play){const b=document.body;b.classList.remove('cover');if(play===true){b.classList.add('entering');setTimeout(()=>b.classList.remove('entering'),2600)}placeProjects()}
+$('#enter').onclick=()=>enter(true);
 if(location.hash&&location.hash!=='#home')enter();
 // the menu turns black on paper once the field has scrolled away
 new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'}).observe($('.hero'));
