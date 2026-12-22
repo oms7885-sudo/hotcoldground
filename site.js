@@ -5,12 +5,16 @@ function grids(){
  document.querySelectorAll('.grid').forEach(grid=>{
   grid.replaceChildren();
   const n=narrow.matches?3:6;
-  const rows=grid.closest('#work')&&n===3?6:3;
   for(let i=1;i<=n;i++)make(grid,'i','v').style.gridColumn=i;
+  // square cells: each row is as tall as a column is wide; the last row runs off the bottom edge
+  const g=parseFloat(getComputedStyle(grid).columnGap),w=(grid.clientWidth-2*g-(n-1)*g)/n;
+  const rows=Math.ceil((grid.clientHeight-g)/(w+g));
+  grid.style.gridTemplateRows='repeat('+rows+','+w+'px)';grid.style.overflow='hidden';
   for(let i=1;i<=rows;i++)make(grid,'i','h').style.gridRow=i;
  });
 }
-narrow.addEventListener('change',grids);grids();
+let squareTimer;
+narrow.addEventListener('change',grids);addEventListener('resize',()=>{clearTimeout(squareTimer);squareTimer=setTimeout(grids,120)});grids();
 function pins(on){$('#pins').checked=on}
 const page=$('#page'),article=$('article'),light=$('#light'),image=$('#light img');
 function show(title,kind,note,photos=[]){
