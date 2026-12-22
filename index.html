@@ -154,6 +154,10 @@ h1{top:62%;transform:translateY(-50%);font-family:Michroma,'Arial Black',sans-se
 .intro{transition:opacity .5s .15s,visibility 0s}
 .intro{top:calc(var(--g) + 64px)}
 @media(max-width:812px){.intro{top:calc(var(--g) + var(--cell,120px));width:auto;right:var(--g);font-size:12.5px}.intro p{max-width:none}h1{font-size:3.65vw;top:66%}}
+/* cover: the connector shows through a light haze with its pins named; entering blurs it into the field */
+.photo{transition:filter .9s,transform .9s}
+.cover .photo{filter:grayscale(1) blur(2.5px) brightness(1.06);transform:none;animation:none}
+.cover .labels{opacity:1}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap"></head>
 <body class="cover">
 <main>
@@ -172,6 +176,7 @@ h1{top:62%;transform:translateY(-50%);font-family:Michroma,'Arial Black',sans-se
 </div>
 <h1>Hot cold ground<br>Drawings, boards and ideas</h1>
 <button class="enter" id="enter" aria-label="Enter Hot Cold Ground"></button>
+<div class="labels" aria-hidden="true"><span class="pin left"><b>2　Hot</b></span><span class="pin"><b>1　Ground</b></span><span class="pin"><b>3　Cold</b></span></div>
 
 
 </section>
