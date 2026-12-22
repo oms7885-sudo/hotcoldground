@@ -229,6 +229,11 @@ body:not(.cover) .photo,body:not(.cover) .b1,body:not(.cover) .b2{opacity:0}
 .hero header,.intro{font-family:Geist,Grotesk,Arial,sans-serif;font-weight:200}
 body:not(.cover) h1{top:var(--name-top,66%)}
 .hero.fit .intro{top:var(--intro-top);font-size:var(--intro-size,12.5px)}
+/* specifications on their own: each label above its lines */
+.note.specs dl{margin:0;display:block}.note.specs dl>div+div{margin-top:0}.note.specs dl>div:first-child dt{margin-bottom:1lh}
+.note.specs:before,.note.wide:before{display:none}
+/* the wide note keeps whole lines too: no flex gap, one blank line before the text */
+.note.wide{gap:0}.note.wide p{margin-top:1lh}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200&family=Michroma&display=swap"></head>
 <body class="cover">
 <main>
@@ -255,6 +260,6 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 </main>
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
-<script src="content.js?v=13"></script>
-<script src="site.js?v=21"></script>
+<script src="content.js?v=25"></script>
+<script src="site.js?v=31"></script>
 </body></html>

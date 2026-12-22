@@ -87,8 +87,14 @@ projects.forEach((p,i)=>{
  item.setAttribute('aria-label',p.title);
  if(p.tag!==false){const cap=make(item,'span','caption');make(cap,'span','',p.title);make(cap,'span','',String(i+1).padStart(2,'0')+' +')}
  item.onclick=()=>show(p.title,p.type,p.description,p.photos);
+ // specsSide: the specifications in their own cell, left of a note set below the picture
+ if(p.specsSide){const box=make($('#items'),'div','note specs');box.dataset.for=i;const dl=make(box,'dl','');
+  for(const [k,...v] of p.specsSide){const grp=make(dl,'div','');make(grp,'dt','',k);for(const line of v)make(grp,'dd','',line)}}
+ // side:'file' adds a one-cell picture at the lower left of the project, opening the same page
+ if(p.side){const side=make($('#items'),'button','project side');side.dataset.for=i;side.setAttribute('aria-label',p.title+', side view');
+  const sp=make(side,'span','pic'),si=make(sp,'img','');si.src=p.side;si.alt='';side.onclick=item.onclick}
  // note:true puts the title and description in the free column beside the picture
- if(p.note){const note=make($('#items'),'div','note');note.dataset.for=i;make(note,'b','',String(i+1).padStart(2,'0')+' '+p.title);make(note,'span','small',p.type);make(note,'p','',p.description);
+ if(p.note){const note=make($('#items'),'div','note');note.dataset.for=i;make(note,'b','',String(i+1).padStart(2,'0')+' '+p.title);make(note,'span','small',p.type);make(note,'p','',p.noteText||p.description);if(p.note==='below')note.classList.add('wide');
   if(p.specs){const dl=make(note,'dl','');for(const [k,v] of p.specs){make(dl,'dt','',k);make(dl,'dd','',v)}}}
 });
 // projects sit on the square grid: each takes a 2 x 2 block of cells, one row lower than the last,
@@ -98,11 +104,17 @@ function placeProjects(){
  const w=(work.clientWidth-2*g-(n-1)*g)/n,cols=narrow.matches?[1,2]:[1,4,2,5,3];
  const step=narrow.matches?3:2; // one empty row between projects
  let last=1;
- document.querySelectorAll('.project').forEach((el,i)=>{
-  const row=2+i*step,col=cols[i%cols.length];
-  el.style.gridArea=row+' / '+col+' / span 2 / span 2';last=row+1;
-  const note=document.querySelector('.note[data-for="'+i+'"]');
-  if(note)note.style.gridArea=row+' / '+(col===1?3:col-1)+' / span 2 / span 1';
+ document.querySelectorAll('.project:not(.side)').forEach((el,i)=>{
+  const row=2+i*step-(projects[i]&&projects[i].up||0),col=cols[i%cols.length]; // up: rows to lift a project by
+  el.style.gridArea=row+' / '+col+' / span 2 / span 2';last=Math.max(last,row+1);
+  const note=document.querySelector('.note:not(.specs)[data-for="'+i+'"]');
+  // note:'below' sets it under the picture, two cells wide and two tall
+  const specs=document.querySelector('.specs[data-for="'+i+'"]');
+  if(specs)specs.style.gridArea=(row+2)+' / '+(col===1?3:col-1)+' / span '+(narrow.matches?2:1)+' / span 1';
+  if(note&&projects[i].note==='below'){note.style.gridArea=(row+2)+' / '+col+' / span 2 / span 2';last=Math.max(last,row+3)}
+  else if(note)note.style.gridArea=row+' / '+(col===1?3:col-1)+' / span 2 / span 1';
+  const side=document.querySelector('.side[data-for="'+i+'"]');
+  if(side)side.style.gridArea=(row+1)+' / '+(col===1?3:col-1)+' / span 1 / span 1';
  });
  // the foot: one empty row below the last project, then contact; every block sits on whole cells
  const r1=last+2,at=(sel,row,col,span)=>$(sel).style.gridArea=row+' / '+col+' / span 1 / span '+span;
@@ -118,6 +130,11 @@ function placeProjects(){
  work.style.gridTemplateRows='repeat('+rows+','+w+'px)';
  work.style.height=(rows*(w+g))+'px';
  grids();
+ // the specs start level with the type line of the note beside them, under its title
+ document.querySelectorAll('.note.specs').forEach(sp=>{
+  const nb=document.querySelector('.note.wide[data-for="'+sp.dataset.for+'"] .small'),dl=sp.querySelector('dl');dl.style.marginTop='';
+  if(nb)dl.style.marginTop=(nb.getBoundingClientRect().top-dl.getBoundingClientRect().top)+'px';
+ });
 }
 narrow.addEventListener('change',placeProjects);addEventListener('resize',()=>{clearTimeout(squareTimer);squareTimer=setTimeout(placeProjects,120)});placeProjects();
 // the cover: the field and the statement only; one click brings in the menu and the intro (a link to a section skips the cover)
