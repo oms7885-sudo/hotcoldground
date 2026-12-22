@@ -73,8 +73,34 @@ function placeProjects(){
 }
 narrow.addEventListener('change',placeProjects);addEventListener('resize',()=>{clearTimeout(squareTimer);squareTimer=setTimeout(placeProjects,120)});placeProjects();
 // the cover: the field and the statement only; one click brings in the menu and the intro (a link to a section skips the cover)
-// entering plays keyframe animations (Safari skips the transitions when the cover lifts)
-function enter(play){const b=document.body;b.classList.remove('cover');if(play===true){b.classList.add('entering');setTimeout(()=>b.classList.remove('entering'),2600)}placeProjects()}
+// the way in is drawn frame by frame in script: Safari drops CSS animation entirely when Reduce Motion is on
+const curve=(x1,y1,x2,y2)=>t=>{let lo=0,hi=1,s=t;for(let i=0;i<24;i++){const x=3*(1-s)*(1-s)*s*x1+3*(1-s)*s*s*x2+s*s*s;if(x<t)lo=s;else hi=s;s=(lo+hi)/2}return 3*(1-s)*(1-s)*s*y1+3*(1-s)*s*s*y2+s*s*s};
+const easeOut=curve(.4,0,.2,1),easeName=curve(.65,0,.35,1),easePop=curve(.3,1.3,.6,1);
+const span=(ms,a,b)=>Math.min(1,Math.max(0,(ms-a)/(b-a))),mix=(a,b,k)=>a+(b-a)*k;
+function enter(play){
+ const b=document.body;
+ if(play!==true){b.classList.remove('cover');placeProjects();return}
+ const h1=$('h1'),photo=$('.photo'),half=$('.half'),soft=$('.soft'),labels=$('.labels'),ui=[$('.hero header'),$('.hero .grid'),$('.intro')];
+ const all=[h1,photo,half,soft,labels,...ui];
+ const top0=parseFloat(getComputedStyle(h1).top);
+ all.forEach(e=>e.style.transition='none');
+ b.classList.remove('cover');placeProjects();
+ const top1=parseFloat(getComputedStyle(h1).top),t0=performance.now();
+ const draw=ms=>{
+  const sink=easeOut(span(ms,0,1400));                      // connector recedes
+  photo.style.transform=half.style.transform='scale('+mix(1,.9,sink)+')';
+  half.style.opacity=easeOut(span(ms,0,490));               // halfway blur first
+  soft.style.opacity=easeOut(span(ms,350,1400));            // then the full blur
+  const fade=easeOut(span(ms,0,1000));                      // pin labels go with it
+  labels.style.opacity=1-fade;labels.style.transform='scale('+mix(1,.9,fade)+')';
+  const k=span(ms,350,1250);                                // interface comes forward
+  ui.forEach(e=>{e.style.opacity=Math.min(1,k*1.6);e.style.transform='scale('+mix(.94,1,easePop(k))+')'});
+  h1.style.top=mix(top0,top1,easeName(span(ms,100,1300)))+'px'; // the name rises
+ };
+ draw(0);
+ const frame=now=>{const ms=now-t0;draw(ms);if(ms<1450)requestAnimationFrame(frame);else all.forEach(e=>{e.style.transform=e.style.opacity=e.style.top='';requestAnimationFrame(()=>e.style.transition='')})};
+ requestAnimationFrame(frame);
+}
 $('#enter').onclick=()=>enter(true);
 if(location.hash&&location.hash!=='#home')enter();
 // the menu turns black on paper once the field has scrolled away
