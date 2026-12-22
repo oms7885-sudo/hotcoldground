@@ -40,7 +40,8 @@ function show(title,kind,note,photos=[]){
 image.onclick=()=>{image.classList.toggle('zoomed');light.scrollTo((light.scrollWidth-light.clientWidth)/2,(light.scrollHeight-light.clientHeight)/2)};
 document.querySelectorAll('.dialogclose').forEach(b=>b.onclick=()=>b.parentElement.close());
 $('#contactBtn').onclick=()=>show('Contact','Contact','Contact details will be added here.');
-$('#aboutBtn').onclick=()=>show('Hot Cold Ground','About','An archive of audio electronics. Each entry follows a part of the process, from connector geometry and circuit diagrams to the boards themselves.');
+// About goes back to the top, where the intro describes the site
+$('#aboutBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
 projects.forEach((p,i)=>{
  const item=make($('#items'),'button','project');
