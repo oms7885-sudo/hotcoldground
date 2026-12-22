@@ -79,3 +79,17 @@ $('#enter').onclick=()=>enter(true);
 if(location.hash&&location.hash!=='#home')enter();
 // the menu turns black on paper once the field has scrolled away
 new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'}).observe($('.hero'));
+// ?debug: measures the way in on the device itself and prints it on screen
+if(/debug/.test(location.search)){
+ const box=make(document.body,'pre','debug');box.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;margin:0;padding:8px;background:#000c;color:#0f0;font:10px/1.35 monospace;white-space:pre-wrap;pointer-events:none';
+ const st=(s,p)=>{const e=$(s);return e?getComputedStyle(e)[p]:'-'};
+ box.textContent=navigator.userAgent+'\nreduce-motion: '+matchMedia('(prefers-reduced-motion: reduce)').matches+'\nhash: '+location.hash+'\ntap the cover';
+ $('#enter').addEventListener('click',()=>{const t0=performance.now(),rows=['ms  class      anims half  soft  menu  h1'];
+  const tick=()=>{const t=Math.round(performance.now()-t0);
+   rows.push([String(t).padStart(4),(document.body.className||'-').padEnd(10),String(document.getAnimations?document.getAnimations().length:'n/a').padStart(5),(+st('.half','opacity')).toFixed(2),(+st('.soft','opacity')).toFixed(2),(+st('header','opacity')).toFixed(2),st('h1','top')].join(' '));
+   box.textContent=navigator.userAgent+'\nreduce-motion: '+matchMedia('(prefers-reduced-motion: reduce)').matches+'\n'+rows.join('\n');
+   if(t<1700)setTimeout(tick,150)};
+  tick()});
+}
+// decode every photo ahead of time, so the first frame after the cover lifts is not spent unpacking images
+addEventListener('load',()=>document.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));
