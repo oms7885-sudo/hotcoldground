@@ -56,4 +56,8 @@ function placeProjects(){
  grids();
 }
 narrow.addEventListener('change',placeProjects);addEventListener('resize',()=>{clearTimeout(squareTimer);squareTimer=setTimeout(placeProjects,120)});placeProjects();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!page.open)pins(false)});
+// the cover: pins hidden, no UI; entering shows the pins for good (a link to a section skips the cover)
+function enter(){document.body.classList.remove('cover');pins(true);placeProjects()}
+$('#enter').onclick=enter;
+if(location.hash&&location.hash!=='#home')enter();
+$('.stage').addEventListener('click',e=>{if(!document.body.classList.contains('cover'))e.preventDefault()});

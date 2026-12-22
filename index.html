@@ -108,6 +108,15 @@ h1{text-shadow:0 1px 3px #0002}
 .pic img[src*="shot-pcb"]{transform:scale(1.12)}
 .project:hover .pic img[src*="shot-pcb"]{transform:scale(1.18)}
 #pins{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+/* cover: the photo and the wordmark only; one click enters the site with the pins shown */
+.toggle{display:none}
+header,.counter,.explore,.hero .grid{transition:opacity .5s .15s,visibility 0s}
+.cover header,.cover .counter,.cover .explore,.cover .hero .grid{opacity:0;visibility:hidden;transition:none}
+.cover{overflow:hidden}.cover #work{display:none}
+.enter{position:absolute;inset:0;z-index:5;cursor:pointer;background:none}
+.enter:focus-visible{outline:2px solid var(--hi);outline-offset:-6px}
+body:not(.cover) .enter{display:none}
+body:not(.cover) .stage{cursor:default}
 .toggle{cursor:pointer;touch-action:manipulation}
 #pins:focus-visible ~ .toggle{outline:2px solid}
 #pins:checked ~ .toggle span:first-child,#pins:not(:checked) ~ .toggle span:nth-child(2){display:none}
@@ -130,7 +139,7 @@ h1{text-shadow:0 1px 3px #0002}
 }
 
 .grid .extra{display:none}@media(max-width:812px){.grid .desktop{display:none}#work .grid .extra{display:block}}</style></head>
-<body>
+<body class="cover">
 <main>
 <section class="screen hero" id="home">
 <input id="pins" type="checkbox" aria-label="Show pin labels"><label for="pins" class="stage"><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait.webp"><img class="photo" src="front.webp" alt="Three-pin audio connector, rendered in brushed metal"></picture></label>
@@ -142,6 +151,7 @@ h1{text-shadow:0 1px 3px #0002}
 <button id="aboutBtn">About <span>+</span></button>
 </header>
 <h1>Hot Cold Ground</h1>
+<button class="enter" id="enter" aria-label="Enter Hot Cold Ground"></button>
 <div class="labels"><span class="pin left"><b>2　Hot</b></span><span class="pin"><b>1　Ground</b></span><span class="pin"><b>3　Cold</b></span></div>
 <div class="counter"><span>Fig. 01</span><span>XLR–3</span></div>
 <a class="explore" href="#work">View projects<svg class="arrow" viewBox="0 0 16 16"><path d="M8 0V15M1 8L8 15L15 8"/></svg></a>
