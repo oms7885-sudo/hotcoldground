@@ -12,7 +12,7 @@ function sizeHero(){
  // the photo layer runs past the field's last whole cell; the menu's strip copies exactly what shows there
  const sh=$('.stage').offsetHeight;hero.style.setProperty('--sh',sh+'px');hero.style.setProperty('--cut',Math.max(0,sh-hero.offsetHeight)+'px');
  const b3=$('.b3'),pic=()=>b3.currentSrc&&hero.style.setProperty('--b3','url("'+b3.currentSrc+'")');pic();b3.onload=pic;
- const fa=getComputedStyle($('.stage'),'::after');hero.style.setProperty('--fade',fa.display==='none'?'none':fa.backgroundImage); // and the same fade laid over it
+ const sb=getComputedStyle($('.stage'),'::before');hero.style.setProperty('--shade',sb.display==='none'?'none':sb.backgroundImage);const fa=getComputedStyle($('.stage'),'::after');hero.style.setProperty('--fade',fa.display==='none'?'none':fa.backgroundImage); // and the same fade laid over it
 }
 function grids(){
  sizeHero();

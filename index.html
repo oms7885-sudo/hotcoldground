@@ -181,13 +181,13 @@ header{position:fixed}
 .hero{z-index:2}
 header:before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--g));right:calc(-1*var(--g));top:calc(-1*var(--g));bottom:-6px;background:var(--paper);border-bottom:1px dotted var(--dot);opacity:0;transition:opacity .3s}
 .hero header{transition:opacity .5s .15s,visibility 0s,color .3s}
-/* past the field the menu keeps the field's last strip behind it: the softest photo, bottom edge, white type */
+/* past the field the menu keeps the field's top strip behind it, as it looks on the main screen: the softest photo, white type */
 /* the grid's column lines carry on through the menu strip */
 .hlines{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--g);padding:0!important;pointer-events:none;opacity:0;border-bottom:1px dotted var(--dot)}
 .hlines i{border-inline:1px dotted var(--dot)}
 @media(max-width:812px){.hlines .wide{display:none}}
 .past .hlines{opacity:1}
-.past header:before{opacity:1;top:auto;bottom:calc(-1*var(--cut,0px));height:var(--sh,100svh);background:var(--fade,none),#b4b4b4 var(--b3,url(front-v3-b3.webp)) center/cover no-repeat;clip-path:inset(calc(100% - var(--top) - var(--cut,0px)) 0 var(--cut,0px) 0);transition:none}
+.past header:before{opacity:1;top:0;bottom:auto;height:var(--sh,100svh);background:var(--shade,none),var(--fade,none),#b4b4b4 var(--b3,url(front-v3-b3.webp)) center/cover no-repeat;clip-path:inset(0 0 calc(100% - var(--top)) 0);transition:none}
 /* smaller menu, close to the top edge */
 /* the menu sits in its own strip above the grid: one line under it, then whole squares */
 :root{--top:34px}
@@ -238,7 +238,7 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 .hero.fit .intro{top:var(--intro-top);font-size:var(--intro-size,12.5px)}
 /* specifications on their own: each label above its lines */
 .note.specs dl{margin:0;display:block}.note.specs dl>div+div{margin-top:0}.note.specs dl>div:first-child dt{margin-bottom:1lh}
-.note.specs:before,.note.wide:before{display:none}
+.note.specs:before,.note.wide:before,.note:has(p.next):before{display:none} /* a note split at the line leaves the line showing */
 /* the wide note keeps whole lines too: no flex gap, one blank line before the text */
 .note.wide{gap:0}.note.wide p{margin-top:1lh}
 /* Close: no focus box when a page opens and focuses it; keyboard focus shows as an underline */
@@ -274,5 +274,5 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
 <script src="content.js?v=44"></script>
-<script src="site.js?v=50"></script>
+<script src="site.js?v=51"></script>
 </body></html>
