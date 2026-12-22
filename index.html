@@ -234,6 +234,8 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 .note.specs:before,.note.wide:before{display:none}
 /* the wide note keeps whole lines too: no flex gap, one blank line before the text */
 .note.wide{gap:0}.note.wide p{margin-top:1lh}
+/* Close: no focus box when a page opens and focuses it; keyboard focus shows as an underline */
+.dialogclose:focus{outline:0}.dialogclose:focus-visible{text-decoration:underline;text-underline-offset:3px}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200&family=Michroma&display=swap"></head>
 <body class="cover">
 <main>
@@ -260,6 +262,6 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 </main>
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
-<script src="content.js?v=25"></script>
-<script src="site.js?v=31"></script>
+<script src="content.js?v=41"></script>
+<script src="site.js?v=41"></script>
 </body></html>

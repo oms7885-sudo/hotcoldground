@@ -87,14 +87,17 @@ projects.forEach((p,i)=>{
  item.setAttribute('aria-label',p.title);
  if(p.tag!==false){const cap=make(item,'span','caption');make(cap,'span','',p.title);make(cap,'span','',String(i+1).padStart(2,'0')+' +')}
  item.onclick=()=>show(p.title,p.type,p.description,p.photos);
- // specsSide: the specifications in their own cell, left of a note set below the picture
- if(p.specsSide){const box=make($('#items'),'div','note specs');box.dataset.for=i;const dl=make(box,'dl','');
+ // specsSide: the specifications in their own cell, left of a note set below the picture (specsCorner: in the cell off the picture's lower-right corner, above any extra pictures)
+ if(p.specsSide){const box=make($('#items'),'div','note specs'+(p.specsCorner?' corner':''));box.dataset.for=i;const dl=make(box,'dl','');
   for(const [k,...v] of p.specsSide){const grp=make(dl,'div','');make(grp,'dt','',k);for(const line of v)make(grp,'dd','',line)}}
+ // extra:'file' (or a list) adds one-cell pictures down from the project's lower-right corner
+ [].concat(p.extra||[]).forEach((src,k)=>{const ex=make($('#items'),'button','project side extra');ex.dataset.for=i;ex.dataset.k=k;ex.setAttribute('aria-label',p.title+', detail');
+  const ep=make(ex,'span','pic'),ei=make(ep,'img','');ei.src=src;ei.alt='';ex.onclick=item.onclick})
  // side:'file' adds a one-cell picture at the lower left of the project, opening the same page
  if(p.side){const side=make($('#items'),'button','project side');side.dataset.for=i;side.setAttribute('aria-label',p.title+', side view');
   const sp=make(side,'span','pic'),si=make(sp,'img','');si.src=p.side;si.alt='';side.onclick=item.onclick}
- // note:true puts the title and description in the free column beside the picture
- if(p.note){const note=make($('#items'),'div','note');note.dataset.for=i;make(note,'b','',String(i+1).padStart(2,'0')+' '+p.title);make(note,'span','small',p.type);make(note,'p','',p.noteText||p.description);if(p.note==='below')note.classList.add('wide');
+ // note:true puts the title and description in the free column beside the picture; a noteText list starts each later part at the top of the next cell
+ if(p.note){const note=make($('#items'),'div','note');note.dataset.for=i;make(note,'b','',String(i+1).padStart(2,'0')+' '+p.title);make(note,'span','small',p.type);[].concat(p.noteText||p.description).forEach((t,k)=>make(note,'p',k?'next':'',t));if(p.note==='below')note.classList.add('wide');
   if(p.specs){const dl=make(note,'dl','');for(const [k,v] of p.specs){make(dl,'dt','',k);make(dl,'dd','',v)}}}
 });
 // projects sit on the square grid: each takes a 2 x 2 block of cells, one row lower than the last,
@@ -105,15 +108,16 @@ function placeProjects(){
  const step=narrow.matches?3:2; // one empty row between projects
  let last=1;
  document.querySelectorAll('.project:not(.side)').forEach((el,i)=>{
-  const row=2+i*step-(projects[i]&&projects[i].up||0),col=cols[i%cols.length]; // up: rows to lift a project by
+  const pj=projects[i]||{},row=2+i*step-(pj.up||0)-(narrow.matches&&pj.upPhone||0),col=cols[i%cols.length]; // up (upPhone on phones only): rows to lift a project by
   el.style.gridArea=row+' / '+col+' / span 2 / span 2';last=Math.max(last,row+1);
   const note=document.querySelector('.note:not(.specs)[data-for="'+i+'"]');
-  // note:'below' sets it under the picture, two cells wide and two tall
+  // note:'below' sets it under the picture, two cells wide and one tall
   const specs=document.querySelector('.specs[data-for="'+i+'"]');
-  if(specs)specs.style.gridArea=(row+2)+' / '+(col===1?3:col-1)+' / span '+(narrow.matches?2:1)+' / span 1';
-  if(note&&projects[i].note==='below'){note.style.gridArea=(row+2)+' / '+col+' / span 2 / span 2';last=Math.max(last,row+3)}
+  if(specs)specs.style.gridArea=projects[i].specsCorner?(row+1)+' / '+Math.min(col+2,narrow.matches?3:6)+' / span 1 / span 1':(row+2)+' / '+(col===1?3:col-1)+' / span 1 / span 1';
+  if(note&&projects[i].note==='below'){const nr=(narrow.matches&&projects[i].noteRowsPhone)||projects[i].noteRows||1;note.style.gridArea=(row+2)+' / '+col+' / span '+nr+' / span 2';last=Math.max(last,row+1+nr)}
   else if(note)note.style.gridArea=row+' / '+(col===1?3:col-1)+' / span 2 / span 1';
-  const side=document.querySelector('.side[data-for="'+i+'"]');
+  document.querySelectorAll('.extra[data-for="'+i+'"]').forEach(extra=>{const r=row+2+(+extra.dataset.k);extra.style.gridArea=r+' / '+Math.min(col+2,narrow.matches?3:6)+' / span 1 / span 1';last=Math.max(last,r)})
+  const side=document.querySelector('.side:not(.extra)[data-for="'+i+'"]');
   if(side)side.style.gridArea=(row+1)+' / '+(col===1?3:col-1)+' / span 1 / span 1';
  });
  // the foot: one empty row below the last project, then contact; every block sits on whole cells
@@ -131,7 +135,16 @@ function placeProjects(){
  work.style.height=(rows*(w+g))+'px';
  grids();
  // the specs start level with the type line of the note beside them, under its title
- document.querySelectorAll('.note.specs').forEach(sp=>{
+ document.querySelectorAll('.note p.next').forEach(pn=>{
+  pn.style.marginTop='0px';const note=pn.closest('.note'),prev=pn.previousElementSibling.getBoundingClientRect().bottom;
+  const pad=note.querySelector('b').getBoundingClientRect().top-note.getBoundingClientRect().top;
+  const top=note.getBoundingClientRect().top,bands=[...document.querySelectorAll('#work .grid .h')].map(h=>h.getBoundingClientRect());
+  // only when the part before it still fits its own cell; on a narrower screen the text just runs on
+  if(bands.some(b=>b.top>top+1&&b.top<prev)){pn.style.marginTop='';return}
+  const edge=bands.map(b=>b.top).filter(y=>y>=prev-1).sort((x,y)=>x-y)[0];
+  if(edge!==undefined)pn.style.marginTop=(edge+pad-pn.getBoundingClientRect().top)+'px';
+ });
+ document.querySelectorAll('.note.specs:not(.corner)').forEach(sp=>{
   const nb=document.querySelector('.note.wide[data-for="'+sp.dataset.for+'"] .small'),dl=sp.querySelector('dl');dl.style.marginTop='';
   if(nb)dl.style.marginTop=(nb.getBoundingClientRect().top-dl.getBoundingClientRect().top)+'px';
  });
