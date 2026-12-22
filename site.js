@@ -126,14 +126,20 @@ function placeProjects(){
  if(narrow.matches){                       // phone, 3 columns over three rows
   at('.contact-h',r1,1,1);at('.types',r1,2,2);
   at('.sns',r1+1,1,1);at('.mail',r1+1,2,2);
-  at('.legal',r1+1,3,1);at('.endmark',r1+2,3,1);rows=r1+2; // small print sits at the foot of the cell above the arrow
+  at('.legal',r1+1,3,1);at('.who',r1+1,1,1);at('.loc',r1+1,2,1);at('.endmark',r1+2,3,1);rows=r1+2; // small print sits at the foot of the cell above the arrow
  }else{                                    // desktop, 6 columns over two rows
   at('.contact-h',r1,1,2);at('.types',r1,3,2);at('.sns',r1,5,1);at('.mail',r1,6,1);
-  at('.legal',r1+1,1,5);at('.endmark',r1+1,6,1);rows=r1+1;
+  at('.legal',r1+1,1,5);at('.who',r1,3,1);at('.loc',r1,4,1);at('.endmark',r1+1,6,1);rows=r1+1;
  }
  work.style.gridTemplateRows='repeat('+rows+','+w+'px)';
  work.style.height=(rows*(w+g))+'px';
  grids();
+ // name and place: start on the line right under the text above them (SNS/Email on phones, Type of Work on desktop)
+ [['.who',narrow.matches?'.sns':'.types'],['.loc',narrow.matches?'.mail':'.types']].forEach(([sel,up])=>{
+  const e=$(sel),u=$(up);e.style.marginTop='0px';
+  const cs=getComputedStyle(e),us=getComputedStyle(u);
+  e.style.marginTop=(u.getBoundingClientRect().bottom-parseFloat(us.paddingBottom)-e.getBoundingClientRect().top-parseFloat(cs.paddingTop))+'px';
+ });
  // the specs start level with the type line of the note beside them, under its title
  document.querySelectorAll('.note p.next').forEach(pn=>{
   pn.style.marginTop='0px';const note=pn.closest('.note'),prev=pn.previousElementSibling.getBoundingClientRect().bottom;

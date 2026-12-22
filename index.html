@@ -215,6 +215,7 @@ body:not(.cover) .photo,body:not(.cover) .b1,body:not(.cover) .b2{opacity:0}
 .info{position:relative;z-index:2;align-self:start;padding:10px 6px;font-size:clamp(15px,1.25vw,22px);letter-spacing:-.02em;line-height:1.25;min-width:0}
 .info b{display:block;font-weight:inherit;opacity:.5;margin-bottom:.45em}
 .info p{margin:0}
+.info.who,.info.loc{align-self:start}
 .info a{overflow-wrap:anywhere}
 .info a:hover,.legal a:hover{background:var(--hi)}
 .legal .totop{grid-column:5}
@@ -238,6 +239,7 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 .dialogclose:focus{outline:0}.dialogclose:focus-visible{text-decoration:underline;text-underline-offset:3px}
 /* the end mark in Squada One: HOT, COLD and GROU fill the three rows of the square, each word stretched to its block; ND turns the corner and climbs the right edge */
 .endlogo{padding:0;overflow:visible}
+/* the old end arrow now points into the contact block from the corner of its heading cell */
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200&family=Michroma&family=Squada+One&display=swap"></head>
 <body class="cover">
 <main>
@@ -260,10 +262,10 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 
 
 </section>
-<section id="work" class="screen"><div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i><i class="h extra" style="grid-row:4"></i><i class="h extra" style="grid-row:5"></i><i class="h extra" style="grid-row:6"></i></div><h2>Projects</h2><a class="back" href="#home">Back to top<svg class="arrow" viewBox="0 0 16 16"><path d="M8 16V1M1 8L8 1L15 8"/></svg></a><div id="items"></div><h2 class="contact-h" id="contact">Contact</h2><div class="info types"><b>Type of Work</b><p>Circuit design, PCB layout, Schematics, Connector drawings, Enclosures, Product sketches, Prototypes, Ideas.</p></div><div class="info sns"><b>SNS</b><a href="https://www.instagram.com/0pqrstp/" target="_blank" rel="noopener">@0pqrstp</a></div><div class="info mail"><b>Email</b><a href="mailto:oms7885@gmail.com">oms7885@gmail.com</a></div><div class="legal"><span>© 2026 <br class="pb">Hot Cold Ground</span><span>All rights reserved</span><span class="index">Archive <span id="range">01</span></span><a class="totop" href="#home">Back to top ↑</a></div><svg class="endmark endlogo" viewBox="0 0 100 100" aria-label="Hot Cold Ground" role="img"><g font-family="'Squada One', sans-serif" font-size="100"><text transform="translate(-2.04 31.60) scale(0.5109 0.4789)">HOT</text><text transform="translate(-1.57 64.96) scale(0.3919 0.4602)">COLD</text><text transform="translate(-2.24 99.52) scale(0.5593 0.4789)">GROU</text><text transform="translate(100 68.44) rotate(-90) scale(0.7563 0.4672)">ND</text></g></svg></section>
+<section id="work" class="screen"><div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i><i class="h extra" style="grid-row:4"></i><i class="h extra" style="grid-row:5"></i><i class="h extra" style="grid-row:6"></i></div><h2>Projects</h2><a class="back" href="#home">Back to top<svg class="arrow" viewBox="0 0 16 16"><path d="M8 16V1M1 8L8 1L15 8"/></svg></a><div id="items"></div><h2 class="contact-h" id="contact">Contact</h2><div class="info types"><b>Type of Work</b><p>Circuit design, PCB layout, Schematics, Connector drawings, Enclosures, Product sketches, Prototypes, Ideas.</p></div><div class="info sns"><b>SNS</b><a href="https://www.instagram.com/0pqrstp/" target="_blank" rel="noopener">@0pqrstp</a></div><div class="info mail"><b>Email</b><a href="mailto:oms7885@gmail.com">oms7885@gmail.com</a></div><div class="info who">MYEONG SUK OH</div><div class="info loc">SEOUL/KOREA</div><div class="legal"><span>© 2026 <br class="pb">Hot Cold Ground</span><span>All rights reserved</span><span class="index">Archive <span id="range">01</span></span><a class="totop" href="#home">Back to top ↑</a></div><svg class="endmark endlogo" viewBox="0 0 100 100" aria-label="Hot Cold Ground" role="img"><g font-family="'Squada One', sans-serif" font-size="100"><text transform="translate(-2.04 31.60) scale(0.5109 0.4789)">HOT</text><text transform="translate(-1.57 64.96) scale(0.3919 0.4602)">COLD</text><text transform="translate(-2.24 99.52) scale(0.5593 0.4789)">GROU</text><text transform="translate(100 68.44) rotate(-90) scale(0.7563 0.4672)">ND</text></g></svg></section>
 </main>
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
 <script src="content.js?v=43"></script>
-<script src="site.js?v=41"></script>
+<script src="site.js?v=46"></script>
 </body></html>
