@@ -22,7 +22,45 @@ function grids(){
   grid.style.gridTemplateRows='repeat('+rows+','+w+'px)';grid.style.overflow='hidden';
   for(let i=1;i<=rows;i++)make(grid,'i','h').style.gridRow=i;
  });
+ fitHero();
 }
+// the intro paragraphs and the name keep their usual places; one that would sit across a grid line
+// moves by the least it can, up or down, to lie inside a row of squares
+function fitHero(){
+ const hero=$('.hero'),intro=$('.intro'),h1=$('h1');
+ if(!intro||!h1)return;
+ const ps=[...intro.querySelectorAll('p')],n=narrow.matches?3:6,g=parseFloat(getComputedStyle(hero).columnGap);
+ const t=parseFloat(getComputedStyle($('.hero .grid')).paddingTop);
+ const w=(hero.clientWidth-2*g-(n-1)*g)/n,pad=1;
+ const top=k=>t+k*(w+g),row=y=>Math.floor((y-t)/(w+g));
+ hero.classList.remove('fit');ps.forEach(p=>p.style.margin='');hero.style.removeProperty('--name-top');
+ let size=parseFloat(getComputedStyle(intro).fontSize);
+ const start=parseFloat(getComputedStyle(intro).top),gap=parseFloat(getComputedStyle(ps[0]).marginBottom);
+ ps.forEach(p=>p.style.margin='0');hero.style.setProperty('--intro-top',start+'px');hero.classList.add('fit');
+ // only a paragraph taller than a square has to get smaller type
+ while(size>10){hero.style.setProperty('--intro-size',size+'px');if(Math.max(...ps.map(p=>p.offsetHeight))<=w-2*pad)break;size-=.5}
+ // the nearest place for a block of height h wanted at y, never above floor; the letters, not the
+ // line box, have to clear the line, so the half-leading above and below (lead) may touch it
+ const place=(y,h,floor,lead)=>{
+  const k=row(y+lead),inside=v=>{const r=row(v+lead);return v+lead>=top(r)+pad&&v+h-lead<=top(r)+w-pad};
+  if(inside(y)&&y>=floor)return y;
+  const c=[top(k)+pad-lead,top(k)+w-pad-h+lead,top(k+1)+pad-lead,top(k-1)+w-pad-h+lead].filter(v=>v>=floor&&inside(v));
+  return c.sort((a,b)=>Math.abs(a-y)-Math.abs(b-y))[0]??top(k+1)+pad-lead;
+ };
+ const halfLead=el=>{const cs=getComputedStyle(el);return Math.max(0,(parseFloat(cs.lineHeight)-parseFloat(cs.fontSize))/2)};
+ let end=null;
+ ps.forEach(p=>{
+  const h=p.offsetHeight,want=end===null?start:end+gap;
+  const y=place(want,h,end===null?0:end+gap*.5,halfLead(p));
+  if(end===null)hero.style.setProperty('--intro-top',y+'px');else p.style.marginTop=(y-end)+'px';
+  end=y+h;
+ });
+ // the name: its centre at the usual height, nudged the same way
+ const H=h1.offsetHeight,c=hero.clientHeight*(narrow.matches?.66:.62);
+ hero.style.setProperty('--name-top',(place(c-H/2,H,end+gap,halfLead(h1))+H/2)+'px');
+}
+// once the web fonts arrive the paragraphs change height, so fit them again
+if(document.fonts){document.fonts.ready.then(fitHero);document.fonts.addEventListener('loadingdone',fitHero)}
 let squareTimer;
 narrow.addEventListener('change',grids);grids();
 const page=$('#page'),article=$('article'),light=$('#light'),image=$('#light img');
