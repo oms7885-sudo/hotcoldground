@@ -80,24 +80,26 @@ const span=(ms,a,b)=>Math.min(1,Math.max(0,(ms-a)/(b-a))),mix=(a,b,k)=>a+(b-a)*k
 function enter(play){
  const b=document.body;
  if(play!==true){b.classList.remove('cover');placeProjects();return}
- const h1=$('h1'),photo=$('.photo'),labels=$('.labels'),ui=[$('.hero header'),$('.hero .grid'),$('.intro')];
- const all=[h1,photo,labels,...ui];
+ const h1=$('h1'),photo=$('.photo'),steps=[...document.querySelectorAll('.blur')],labels=$('.labels'),ui=[$('.hero header'),$('.hero .grid'),$('.intro')];
+ const all=[h1,photo,...steps,labels,...ui];
  const top0=parseFloat(getComputedStyle(h1).top);
  all.forEach(e=>e.style.transition='none');
  b.classList.remove('cover');placeProjects();
- const top1=parseFloat(getComputedStyle(h1).top),t0=performance.now(),END=1100;
+ const top1=parseFloat(getComputedStyle(h1).top),t0=performance.now(),END=720;
+ const fades=[[0,200],[150,380],[330,600]];                // each blur step fades up after the one before
  const draw=ms=>{
-  const blur=easeOut(span(ms,0,900)),sink=easeOut(span(ms,0,1050)); // the connector blurs and sinks back
-  photo.style.filter='grayscale(1) blur('+mix(0,38,blur)+'px) brightness('+mix(1.04,1.28,blur)+') contrast('+mix(1.05,.8,blur)+')';
-  photo.style.transform='scale('+mix(1,.9,sink)+')';
-  const fade=easeOut(span(ms,0,700));                       // pin labels go with it
+  const sc='scale('+mix(1,.9,easeOut(span(ms,0,700)))+')'; // the connector sinks back
+  const out=1-span(ms,500,700);                              // only the softest step stays at the end
+  photo.style.transform=sc;photo.style.opacity=out;
+  steps.forEach((e,i)=>{e.style.opacity=span(ms,...fades[i])*(i<2?out:1)});
+  const fade=easeOut(span(ms,0,420));                       // pin labels go with it
   labels.style.opacity=1-fade;labels.style.transform='scale('+mix(1,.9,fade)+')';
-  const k=span(ms,260,940);                                 // interface comes forward
+  const k=span(ms,170,650);                                 // interface comes forward
   ui.forEach(e=>{e.style.opacity=Math.min(1,k*1.4);e.style.transform='scale('+mix(.94,1,easePop(k))+')'});
-  h1.style.top=mix(top0,top1,easeName(span(ms,80,980)))+'px'; // the name rises
+  h1.style.top=mix(top0,top1,easeName(span(ms,40,640)))+'px'; // the name rises
  };
  draw(0);
- const frame=now=>{const ms=now-t0;draw(ms);if(ms<END)requestAnimationFrame(frame);else all.forEach(e=>{e.style.transform=e.style.opacity=e.style.top=e.style.filter='';requestAnimationFrame(()=>e.style.transition='')})};
+ const frame=now=>{const ms=now-t0;draw(ms);if(ms<END)requestAnimationFrame(frame);else all.forEach(e=>{e.style.transform=e.style.opacity=e.style.top='';requestAnimationFrame(()=>e.style.transition='')})};
  requestAnimationFrame(frame);
 }
 $('#enter').onclick=()=>enter(true);
