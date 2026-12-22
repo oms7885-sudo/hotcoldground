@@ -23,7 +23,6 @@ function grids(){
 }
 let squareTimer;
 narrow.addEventListener('change',grids);grids();
-function pins(on){$('#pins').checked=on}
 const page=$('#page'),article=$('article'),light=$('#light'),image=$('#light img');
 function show(title,kind,note,photos=[]){
  article.replaceChildren();
@@ -70,8 +69,7 @@ function placeProjects(){
  grids();
 }
 narrow.addEventListener('change',placeProjects);addEventListener('resize',()=>{clearTimeout(squareTimer);squareTimer=setTimeout(placeProjects,120)});placeProjects();
-// the cover: pins hidden, no UI; entering shows the pins for good (a link to a section skips the cover)
-function enter(){document.body.classList.remove('cover');pins(true);placeProjects()}
+// the cover: the field and the statement only; one click brings in the menu and the intro (a link to a section skips the cover)
+function enter(){document.body.classList.remove('cover');placeProjects()}
 $('#enter').onclick=enter;
 if(location.hash&&location.hash!=='#home')enter();
-$('.stage').addEventListener('click',e=>{if(!document.body.classList.contains('cover'))e.preventDefault()});
