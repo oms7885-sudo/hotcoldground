@@ -117,15 +117,6 @@ header,.counter,.explore,.hero .grid{transition:opacity .5s .15s,visibility 0s}
 .enter:focus-visible{outline:2px solid var(--hi);outline-offset:-6px}
 body:not(.cover) .enter{display:none}
 body:not(.cover) .stage{cursor:default}
-/* white ground: the cover in light and shade, the main screen in colour */
-body:not(.cover){--paper:#fff;--hi:#0d0e0b}
-.hero{background:#fff}
-.photo{filter:grayscale(1) brightness(1.32) contrast(1.18)}
-#pins:checked ~ .stage .photo{filter:brightness(1.32) contrast(1.18)}
-.stage:after{display:none}
-.pin b{color:#fff}
-body:not(.cover) ::selection{color:#fff}
-.explore:hover,.back:hover,.dialogclose:hover,.project:hover .caption{color:#fff}
 .toggle{cursor:pointer;touch-action:manipulation}
 #pins:focus-visible ~ .toggle{outline:2px solid}
 #pins:checked ~ .toggle span:first-child,#pins:not(:checked) ~ .toggle span:nth-child(2){display:none}
@@ -153,7 +144,7 @@ h1 .w2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.06em;lette
 <body class="cover">
 <main>
 <section class="screen hero" id="home">
-<input id="pins" type="checkbox" aria-label="Show pin labels"><label for="pins" class="stage"><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-clean.webp"><img class="photo" src="front-clean.webp" alt="Three-pin audio connector, rendered in brushed metal"></picture></label>
+<input id="pins" type="checkbox" aria-label="Show pin labels"><label for="pins" class="stage"><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait.webp"><img class="photo" src="front.webp" alt="Three-pin audio connector, rendered in brushed metal"></picture></label>
 <div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i></div>
 <header>
 <a class="logo" href="#home"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><circle cx="6" cy="6" r="5"/><circle cx="18" cy="6" r="5"/><circle cx="12" cy="16.5" r="5"/></svg>Hot Cold <span>Ground</span></a>
