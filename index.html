@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ececea">
 <title>Hot Cold Ground — Electronics Archive</title>
 <style>
@@ -187,14 +187,14 @@ header:before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--g));rig
 .hlines i{border-inline:1px dotted var(--dot)}
 @media(max-width:812px){.hlines .wide{display:none}}
 .past .hlines{opacity:1}
-/* in the projects and below, the menu strip is lower */
-.past .hero header{height:24px;padding-bottom:4px}
 .past header:before{opacity:1;top:0;bottom:0;clip-path:none;background-color:#b4b4b4;background-image:var(--shade,none),var(--fade,none),var(--b3,url(front-v3-b3.webp));background-size:100% var(--sh,100svh),100% var(--sh,100svh),var(--bw,100%) var(--bh,auto);background-position:0 var(--gy,0),0 var(--gy,0),var(--bx,0) var(--by,0);background-repeat:repeat-y;transition:none}
 /* smaller menu, close to the top edge */
 /* the menu sits in its own strip above the grid: one line under it, then whole squares */
 :root{--top:34px}
-.hero .grid{padding-top:var(--top)}
-header{top:0;height:var(--top);align-items:end;padding-bottom:5px;box-sizing:border-box;font-size:clamp(12px,.82vw,15px)}
+.hero .grid{padding-top:calc(var(--top) + var(--sat))}
+/* on an iPhone the page can run up under the status bar: the strip grows by that much so the menu stays in sight */
+:root{--sat:env(safe-area-inset-top,0px)}
+header{top:0;height:calc(var(--top) + var(--sat));padding-top:var(--sat);align-items:end;padding-bottom:5px;box-sizing:border-box;font-size:clamp(12px,.82vw,15px)}
 header>a,header>button{min-height:0;align-items:flex-end}
 header:before{top:0;bottom:0}
 .intro{top:calc(var(--top) + var(--cell,120px))}
@@ -219,7 +219,7 @@ body:not(.cover) .photo,body:not(.cover) .b1,body:not(.cover) .b2{opacity:0}
 /* the end mark: a heavy arrow filling the last square cell, pointing off the bottom right of the page */
 .endmark{position:relative;z-index:2;width:100%;height:100%;padding:24% 0 0 24%;box-sizing:border-box;fill:var(--black);display:block}
 /* the foot: Contact set like Projects, then cells that all read the same way, a grey label over its text, all starting on one line */
-#work h2.contact-h{grid-row:auto;align-self:start;scroll-margin-top:calc(var(--top) + var(--g))}
+#work h2.contact-h{grid-row:auto;align-self:start;scroll-margin-top:calc(var(--top) + var(--sat) + var(--g))}
 .info{position:relative;z-index:2;align-self:start;padding:10px 6px;font-size:clamp(15px,1.25vw,22px);letter-spacing:-.02em;line-height:1.25;min-width:0}
 .info b{display:block;font-weight:inherit;opacity:.5;margin-bottom:.45em}
 .info p{margin:0}
@@ -276,5 +276,5 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
 <script src="content.js?v=44"></script>
-<script src="site.js?v=52"></script>
+<script src="site.js?v=54"></script>
 </body></html>

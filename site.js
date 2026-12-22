@@ -18,7 +18,11 @@ function sizeHero(){
 }
 // past the field the menu strip keeps scrolling through the photo, and after its foot starts again from the top
 function strip(){
- const v=strip.set;if(!v)return;const h=$('.hero header'),y=scrollY;
+ const h=$('.hero header'),y=scrollY;
+ // the strip lowers from its full height to 24px over the last 60px before the field's foot reaches it, so nothing jumps
+ const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||34,sat=parseFloat(getComputedStyle(h).paddingTop)||0,foot=$('.hero').offsetHeight-y;
+ const k=Math.min(1,Math.max(0,(foot-top-sat)/60));h.style.height='calc('+(24+(top-24)*k)+'px + var(--sat))';h.style.paddingBottom=(4+k)+'px';
+ const v=strip.set;if(!v)return;
  h.style.setProperty('--gy',(-y)+'px');h.style.setProperty('--by',(v.by-y)+'px');h.style.setProperty('--bx',v.bx+'px');
  h.style.setProperty('--bw',v.bw+'px');h.style.setProperty('--bh',v.bh+'px');
 }
@@ -202,7 +206,7 @@ function enter(play){
 $('#enter').onclick=()=>enter(true);
 if(location.hash&&location.hash!=='#home')enter();
 // the menu takes over the field's last strip the moment the field's bottom edge passes under it, so nothing jumps
-new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-'+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||34)+'px 0px 0px 0px'}).observe($('.hero'));
+new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-'+((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||34)+(parseFloat(getComputedStyle($('.hero header')).paddingTop)||0))+'px 0px 0px 0px'}).observe($('.hero'));
 // decode every photo ahead of time, so the first frame after the cover lifts is not spent unpacking images
 addEventListener('load',()=>document.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));
 // the small print counts the archive: 01–04
