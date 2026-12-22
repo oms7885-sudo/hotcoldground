@@ -1,14 +1,22 @@
 const $=s=>document.querySelector(s);
 const narrow=matchMedia('(max-width:812px)'),portrait=matchMedia('(max-aspect-ratio: 9/10)');
 const make=(parent,name,cls,text='')=>{const el=document.createElement(name);el.className=cls;el.textContent=text;parent.append(el);return el};
+// the hero is a whole number of square rows tall, so its grid runs straight on into the projects grid
+const probe=make(document.body,'div','probe');probe.style.cssText='position:absolute;top:0;width:0;height:100vh;height:100svh;visibility:hidden';
+function sizeHero(){
+ const hero=$('.hero'),n=narrow.matches?3:6,g=parseFloat(getComputedStyle(hero).columnGap);
+ const w=(hero.clientWidth-2*g-(n-1)*g)/n,rows=Math.max(3,Math.floor((probe.offsetHeight-g)/(w+g)));
+ hero.style.height=(rows*(w+g)+g)+'px';hero.style.setProperty('--cell',(w+g)+'px');
+}
 function grids(){
+ sizeHero();
  document.querySelectorAll('.grid').forEach(grid=>{
   grid.replaceChildren();
   const n=narrow.matches?3:6;
   for(let i=1;i<=n;i++)make(grid,'i','v').style.gridColumn=i;
-  // square cells: each row is as tall as a column is wide; the last row runs off the bottom edge
+  // square cells: each row is as tall as a column is wide
   const g=parseFloat(getComputedStyle(grid).columnGap),w=(grid.clientWidth-2*g-(n-1)*g)/n;
-  const rows=Math.ceil((grid.clientHeight-g)/(w+g));
+  const rows=Math.round((grid.clientHeight-g)/(w+g));
   grid.style.gridTemplateRows='repeat('+rows+','+w+'px)';grid.style.overflow='hidden';
   for(let i=1;i<=rows;i++)make(grid,'i','h').style.gridRow=i;
  });
@@ -44,7 +52,7 @@ projects.forEach((p,i)=>{
 function placeProjects(){
  const work=$('#work'),n=narrow.matches?3:6,g=parseFloat(getComputedStyle(work).columnGap);
  const w=(work.clientWidth-2*g-(n-1)*g)/n,cols=narrow.matches?[1,2]:[1,4,2,5,3];
- const step=narrow.matches?2:1;
+ const step=narrow.matches?3:2; // one empty row between projects
  let last=1;
  document.querySelectorAll('.project').forEach((el,i)=>{
   const row=2+i*step,col=cols[i%cols.length];
@@ -52,7 +60,7 @@ function placeProjects(){
  });
  const rows=last+1;
  work.style.gridTemplateRows='repeat('+rows+','+w+'px)';
- work.style.height=(rows*w+(rows+1)*g)+'px';
+ work.style.height=(rows*(w+g))+'px';
  grids();
 }
 narrow.addEventListener('change',placeProjects);addEventListener('resize',()=>{clearTimeout(squareTimer);squareTimer=setTimeout(placeProjects,120)});placeProjects();
