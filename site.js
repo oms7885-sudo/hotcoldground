@@ -11,9 +11,18 @@ function sizeHero(){
  hero.style.height=(t+rows*(w+g))+'px';hero.style.setProperty('--cell',(w+g)+'px');
  // the photo layer runs past the field's last whole cell; the menu's strip copies exactly what shows there
  const sh=$('.stage').offsetHeight;hero.style.setProperty('--sh',sh+'px');hero.style.setProperty('--cut',Math.max(0,sh-hero.offsetHeight)+'px');
- const b3=$('.b3'),pic=()=>b3.currentSrc&&hero.style.setProperty('--b3','url("'+b3.currentSrc+'")');pic();b3.onload=pic;
+ const b3=$('.b3'),pic=()=>{if(!b3.currentSrc||!b3.naturalWidth)return; // the photo as the stage shows it: cover, centred
+  const W=innerWidth,k=Math.max(W/b3.naturalWidth,sh/b3.naturalHeight),bw=b3.naturalWidth*k,bh=b3.naturalHeight*k;
+  hero.style.setProperty('--b3','url("'+b3.currentSrc+'")');strip.set={sh,bw,bh,bx:(W-bw)/2,by:(sh-bh)/2};strip()};pic();b3.onload=pic;
  const sb=getComputedStyle($('.stage'),'::before');hero.style.setProperty('--shade',sb.display==='none'?'none':sb.backgroundImage);const fa=getComputedStyle($('.stage'),'::after');hero.style.setProperty('--fade',fa.display==='none'?'none':fa.backgroundImage); // and the same fade laid over it
 }
+// past the field the menu strip keeps scrolling through the photo, and after its foot starts again from the top
+function strip(){
+ const v=strip.set;if(!v)return;const h=$('.hero header'),y=scrollY;
+ h.style.setProperty('--gy',(-y)+'px');h.style.setProperty('--by',(v.by-y)+'px');h.style.setProperty('--bx',v.bx+'px');
+ h.style.setProperty('--bw',v.bw+'px');h.style.setProperty('--bh',v.bh+'px');
+}
+addEventListener('scroll',strip,{passive:true});
 function grids(){
  sizeHero();
  document.querySelectorAll('.grid').forEach(grid=>{
