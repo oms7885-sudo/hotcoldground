@@ -202,19 +202,32 @@ body:not(.cover) .labels{transform:scale(.9)}
 h1{transition:top 1.2s cubic-bezier(.65,0,.35,1) .1s,opacity .25s}
 .cover .photo{filter:grayscale(1) blur(0px) brightness(1.04) contrast(1.05)}
 /* the way in as keyframes, from the cover look to whatever the main screen computes */
-.entering .photo{animation:sink 1.4s cubic-bezier(.4,0,.2,1) both}
-@keyframes sink{from{filter:grayscale(1) blur(0px) brightness(1.04) contrast(1.05);transform:scale(1)}}
 .entering .labels{animation:sinklabels 1s cubic-bezier(.4,0,.2,1) both}
 @keyframes sinklabels{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}
 .entering .hero header,.entering .hero .grid,.entering .intro{animation:comeforward .9s cubic-bezier(.3,1.3,.6,1) .35s both}
 @keyframes comeforward{from{opacity:0;transform:scale(.94)}}
 .entering h1{animation:nameup 1.2s cubic-bezier(.65,0,.35,1) .1s both}
 @keyframes nameup{from{top:84%}}
+/* the main screen's blur is a pre-blurred photo laid over the sharp one: a live blur is too heavy for phones */
+.photo,.cover .photo{filter:grayscale(1) brightness(1.04) contrast(1.05)}
+.photo{transition:transform 1.4s cubic-bezier(.4,0,.2,1);will-change:transform}
+.soft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;opacity:1;transition:opacity 1.2s cubic-bezier(.4,0,.2,1);will-change:opacity}
+.cover .soft{opacity:0}
+.entering .photo{animation:recede 1.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes recede{from{transform:scale(1)}}
+/* a halfway blur in between, so the two photos never read as a double exposure */
+.half{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform-origin:50% 45%;transform:scale(.9);will-change:opacity,transform}
+.cover .half{opacity:0;transform:none}
+.photo{transform-origin:50% 45%}
+.entering .half{animation:halfin 1.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes halfin{0%{opacity:0;transform:scale(1)}35%{opacity:1}}
+.entering .soft{animation:softin 1.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes softin{0%,25%{opacity:0}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap"></head>
 <body class="cover">
 <main>
 <section class="screen hero" id="home">
-<div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-clean.webp"><img class="photo" src="front-clean.webp" alt=""></picture></div>
+<div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-clean.webp"><img class="photo" src="front-clean.webp" alt=""></picture><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-half.webp"><img class="half" src="front-half.webp" alt=""></picture><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-soft.webp"><img class="soft" src="front-soft.webp" alt=""></picture></div>
 <div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i></div>
 <header>
 <a href="#work">Projects <span>+V</span></a>
