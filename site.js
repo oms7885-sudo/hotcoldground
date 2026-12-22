@@ -38,6 +38,7 @@ function show(title,kind,note,photos=[]){
 }
 image.onclick=()=>{image.classList.toggle('zoomed');light.scrollTo((light.scrollWidth-light.clientWidth)/2,(light.scrollHeight-light.clientHeight)/2)};
 document.querySelectorAll('.dialogclose').forEach(b=>b.onclick=()=>b.parentElement.close());
+$('#contactBtn').onclick=()=>show('Contact','Contact','Contact details will be added here.');
 $('#aboutBtn').onclick=()=>show('Hot Cold Ground','About','An archive of audio electronics. Each entry follows a part of the process, from connector geometry and circuit diagrams to the boards themselves.');
 $('#count').textContent='('+projects.length+')';
 projects.forEach((p,i)=>{

@@ -24,17 +24,12 @@ button:focus-visible,a:focus-visible{outline:2px solid;outline-offset:2px}
 #pins:checked ~ .stage .photo{filter:grayscale(0)}
 header{position:absolute;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));inset:var(--g) var(--g) auto;gap:var(--g);z-index:3;align-items:start}
 header>*{padding:0 2px}
-.logo{font-size:clamp(20px,1.76vw,44px);text-transform:uppercase;line-height:.94;letter-spacing:-.041em;font-weight:850;grid-column:1/3;width:max-content;transform:scaleX(.81);transform-origin:top left}
-.logo svg{width:.95em;height:.86em;margin-right:.22em}
-.descriptor{grid-column:3/5}
-header a:not(.logo),#aboutBtn{display:flex;justify-content:space-between;align-items:flex-start;min-height:42px}
-header a:not(.logo):hover,#aboutBtn:hover,.toggle:hover{text-decoration:underline;text-underline-offset:3px}
+header>a,header>button{display:flex;justify-content:space-between;align-items:flex-start;min-height:42px}
+header>a:hover,header>button:hover,.toggle:hover{text-decoration:underline;text-underline-offset:3px}
 .arrow{display:inline-block;width:.72em;height:.72em;vertical-align:middle;stroke:currentColor;stroke-width:1.6;fill:none;margin-top:.15em}
 h1{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-55%);font-size:8.3vw;line-height:.95;font-weight:510;color:var(--hi);text-align:center;letter-spacing:-.05em;pointer-events:none;transition:opacity .25s}
 #pins:checked ~ h1{opacity:0}
-.counter,.toggle{position:relative;z-index:3;grid-row:3;align-self:end}
-.counter{grid-column:1/3;padding:3px 0;line-height:1.12}
-.counter span{display:block}
+.toggle{position:relative;z-index:3;grid-row:3;align-self:end}
 .toggle{grid-column:6;display:flex;align-items:center;justify-content:space-between;min-height:45px;margin-bottom:-12px}
 .square{width:13px;height:13px;border:1.2px solid;display:inline-block}
 #pins:checked ~ .toggle .square{background:var(--black);box-shadow:inset 0 0 0 2px var(--hi)}
@@ -82,14 +77,9 @@ figure button{cursor:zoom-in;display:block;width:100%}
 #light img.zoomed{max-width:none;max-height:none;width:max(145vw,1280px);cursor:zoom-out}
 @media(max-width:812px){
  :root{--cols:3;--g:14px;font-size:15px}
- .descriptor{display:none}.logo{grid-column:1;max-width:115%;font-size:19px}
- .logo svg{display:none}.logo span{display:block}
- header a:not(.logo),#aboutBtn{gap:5px;justify-content:space-between}
+ header>a,header>button{gap:5px;justify-content:space-between}
  h1{font-size:12.25vw;letter-spacing:-.05em}
  .toggle{grid-column:3;margin-bottom:56px;min-height:44px;gap:4px}
- .counter{grid-column:1/3;margin-bottom:56px}
- .counter span{display:inline}.counter span+span:before{content:" / "}
- .counter{line-height:38px}
  .back{grid-column:3;gap:6px;padding:0 1px;align-items:flex-start}
  .caption{font-size:14px}
  article p,article figure,article .small{grid-column:1/-1}
@@ -102,14 +92,14 @@ figure button{cursor:zoom-in;display:block;width:100%}
 #pins:not(:checked) ~ .stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 43% 21% at 54% 50%,#0005,transparent)}
 h1{text-shadow:0 1px 3px #0002}
 @media(max-width:812px){#pins:not(:checked) ~ .stage:before{background:radial-gradient(ellipse 74% 16% at 55% 50%,#0006,transparent)}.stage:after{background:linear-gradient(0deg,#efefefe0,transparent 26%,transparent 86%,#efefef55)}}
-@media(max-width:360px){.logo{font-size:16px}header{font-size:14px}.toggle,.counter{font-size:13px}}
+@media(max-width:360px){header{font-size:14px}.toggle{font-size:13px}}
 .pic img[src*="shot-pcb"]{transform:scale(1.12)}
 .project:hover .pic img[src*="shot-pcb"]{transform:scale(1.18)}
 #pins{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 /* cover: the photo and the wordmark only; one click enters the site with the pins shown */
 .toggle{display:none}
-header,.counter,.hero .grid{transition:opacity .5s .15s,visibility 0s}
-.cover header,.cover .counter,.cover .hero .grid{opacity:0;visibility:hidden;transition:none}
+header,.hero .grid{transition:opacity .5s .15s,visibility 0s}
+.cover header,.cover .hero .grid{opacity:0;visibility:hidden;transition:none}
 .cover{overflow:hidden}.cover #work{display:none}
 .enter{position:absolute;inset:0;z-index:5;cursor:pointer;background:none}
 .enter:focus-visible{outline:2px solid var(--hi);outline-offset:-6px}
@@ -141,8 +131,6 @@ h1 .w2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.06em;lette
 /* one square grid from the hero into the projects */
 .screen.hero{min-height:0}.cover .hero{height:100vh!important;height:100svh!important}
 #work,#work .grid{padding-top:0}
-.counter{margin-bottom:var(--cell,0)}
-@media(max-width:812px){.counter{margin-bottom:var(--cell,0)}}
 /* the note beside a project: title, kind and description in one square column */
 .note{position:relative;z-index:2;display:flex;flex-direction:column;gap:.5em;padding:2px 2px 0;font-size:clamp(12px,.95vw,17px);line-height:1.18;overflow:hidden}
 /* hide the dotted line that runs between the note's two cells, keep its side lines */
@@ -150,6 +138,9 @@ h1 .w2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.06em;lette
 .note b{font-weight:500}.note .small{opacity:.55}.note p{margin:0}
 .note dl{margin:calc(2.36em - .5em) 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:.6em;row-gap:.1em}.note dt{opacity:.55}.note dd{margin:0}
 @media(max-width:812px){.note{font-size:11.5px;letter-spacing:-.01em;line-height:1.14;gap:.4em}}
+/* the menu: Projects, About, Contact; two columns each on a wide screen, one each on the phone */
+header>*{grid-column:span 2}
+@media(max-width:812px){header>*{grid-column:span 1}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Fraunces:opsz,wght@144,400&text=hotcldgrun%20&display=block"></head>
 <body class="cover">
 <main>
@@ -157,15 +148,14 @@ h1 .w2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.06em;lette
 <input id="pins" type="checkbox" aria-label="Show pin labels"><label for="pins" class="stage"><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait.webp"><img class="photo" src="front.webp" alt="Three-pin audio connector, rendered in brushed metal"></picture></label>
 <div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i></div>
 <header>
-<a class="logo" href="#home"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><circle cx="6" cy="6" r="5"/><circle cx="18" cy="6" r="5"/><circle cx="12" cy="16.5" r="5"/></svg>Hot Cold <span>Ground</span></a>
-<span class="descriptor">Sound &amp; Electronics</span>
 <a href="#work">Projects <span id="count"></span></a>
 <button id="aboutBtn">About <span>+</span></button>
+<button id="contactBtn">Contact <span>+</span></button>
 </header>
 <h1><span class="w1">hot cold</span> <span class="w2">ground</span></h1>
 <button class="enter" id="enter" aria-label="Enter Hot Cold Ground"></button>
 <div class="labels"><span class="pin left"><b>2　Hot</b></span><span class="pin"><b>1　Ground</b></span><span class="pin"><b>3　Cold</b></span></div>
-<div class="counter"><span>Fig. 01</span><span>XLR–3</span></div>
+
 
 <label class="toggle" for="pins"><span>Show pins</span><span>Hide pins</span><i class="square"></i></label>
 </section>
@@ -174,5 +164,5 @@ h1 .w2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.06em;lette
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
 <script src="content.js?v=10"></script>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 </body></html>
