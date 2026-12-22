@@ -180,8 +180,8 @@ header{position:fixed}
 .hero{z-index:2}
 header:before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--g));right:calc(-1*var(--g));top:calc(-1*var(--g));bottom:-6px;background:var(--paper);border-bottom:1px dotted var(--dot);opacity:0;transition:opacity .3s}
 .hero header{transition:opacity .5s .15s,visibility 0s,color .3s}
-.past .hero header{color:var(--black)}
-.past header:before{opacity:1}
+/* past the field the menu keeps the field's last strip behind it: the softest photo, bottom edge, white type */
+.past header:before{opacity:1;top:auto;bottom:0;height:100vh;height:100svh;background:#b4b4b4 url(front-v3-b3.webp) center/cover no-repeat;clip-path:inset(calc(100% - var(--top)) 0 0 0)}
 /* smaller menu, close to the top edge */
 /* the menu sits in its own strip above the grid: one line under it, then whole squares */
 :root{--top:34px}
