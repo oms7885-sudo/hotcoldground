@@ -80,42 +80,29 @@ const span=(ms,a,b)=>Math.min(1,Math.max(0,(ms-a)/(b-a))),mix=(a,b,k)=>a+(b-a)*k
 function enter(play){
  const b=document.body;
  if(play!==true){b.classList.remove('cover');placeProjects();return}
- const h1=$('h1'),photo=$('.photo'),half=$('.half'),soft=$('.soft'),labels=$('.labels'),ui=[$('.hero header'),$('.hero .grid'),$('.intro')];
- const all=[h1,photo,half,soft,labels,...ui];
+ const h1=$('h1'),photo=$('.photo'),labels=$('.labels'),ui=[$('.hero header'),$('.hero .grid'),$('.intro')];
+ const all=[h1,photo,labels,...ui];
  const top0=parseFloat(getComputedStyle(h1).top);
  all.forEach(e=>e.style.transition='none');
  b.classList.remove('cover');placeProjects();
- const top1=parseFloat(getComputedStyle(h1).top),t0=performance.now();
+ const top1=parseFloat(getComputedStyle(h1).top),t0=performance.now(),END=1100;
  const draw=ms=>{
-  const sink=easeOut(span(ms,0,1400));                      // connector recedes
-  photo.style.transform=half.style.transform='scale('+mix(1,.9,sink)+')';
-  half.style.opacity=easeOut(span(ms,0,490));               // halfway blur first
-  soft.style.opacity=easeOut(span(ms,350,1400));            // then the full blur
-  const fade=easeOut(span(ms,0,1000));                      // pin labels go with it
+  const blur=easeOut(span(ms,0,900)),sink=easeOut(span(ms,0,1050)); // the connector blurs and sinks back
+  photo.style.filter='grayscale(1) blur('+mix(0,38,blur)+'px) brightness('+mix(1.04,1.28,blur)+') contrast('+mix(1.05,.8,blur)+')';
+  photo.style.transform='scale('+mix(1,.9,sink)+')';
+  const fade=easeOut(span(ms,0,700));                       // pin labels go with it
   labels.style.opacity=1-fade;labels.style.transform='scale('+mix(1,.9,fade)+')';
-  const k=span(ms,350,1250);                                // interface comes forward
-  ui.forEach(e=>{e.style.opacity=Math.min(1,k*1.6);e.style.transform='scale('+mix(.94,1,easePop(k))+')'});
-  h1.style.top=mix(top0,top1,easeName(span(ms,100,1300)))+'px'; // the name rises
+  const k=span(ms,260,940);                                 // interface comes forward
+  ui.forEach(e=>{e.style.opacity=Math.min(1,k*1.4);e.style.transform='scale('+mix(.94,1,easePop(k))+')'});
+  h1.style.top=mix(top0,top1,easeName(span(ms,80,980)))+'px'; // the name rises
  };
  draw(0);
- const frame=now=>{const ms=now-t0;draw(ms);if(ms<1450)requestAnimationFrame(frame);else all.forEach(e=>{e.style.transform=e.style.opacity=e.style.top='';requestAnimationFrame(()=>e.style.transition='')})};
+ const frame=now=>{const ms=now-t0;draw(ms);if(ms<END)requestAnimationFrame(frame);else all.forEach(e=>{e.style.transform=e.style.opacity=e.style.top=e.style.filter='';requestAnimationFrame(()=>e.style.transition='')})};
  requestAnimationFrame(frame);
 }
 $('#enter').onclick=()=>enter(true);
 if(location.hash&&location.hash!=='#home')enter();
 // the menu turns black on paper once the field has scrolled away
 new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'}).observe($('.hero'));
-// ?debug: measures the way in on the device itself and prints it on screen
-if(/debug/.test(location.search)){
- const box=make(document.body,'pre','debug');box.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;margin:0;padding:8px;background:#000c;color:#0f0;font:10px/1.35 monospace;white-space:pre-wrap;pointer-events:none';
- const st=(s,p)=>{const e=$(s);return e?getComputedStyle(e)[p]:'-'};
- box.textContent=navigator.userAgent+'\nreduce-motion: '+matchMedia('(prefers-reduced-motion: reduce)').matches+'\nhash: '+location.hash+'\ntap the cover';
- $('#enter').addEventListener('click',()=>{const t0=performance.now(),rows=['ms  class      anims half  soft  menu  h1'];
-  const tick=()=>{const t=Math.round(performance.now()-t0);
-   rows.push([String(t).padStart(4),(document.body.className||'-').padEnd(10),String(document.getAnimations?document.getAnimations().length:'n/a').padStart(5),(+st('.half','opacity')).toFixed(2),(+st('.soft','opacity')).toFixed(2),(+st('header','opacity')).toFixed(2),st('h1','top')].join(' '));
-   box.textContent=navigator.userAgent+'\nreduce-motion: '+matchMedia('(prefers-reduced-motion: reduce)').matches+'\n'+rows.join('\n');
-   if(t<1700)setTimeout(tick,150)};
-  tick()});
-}
 // decode every photo ahead of time, so the first frame after the cover lifts is not spent unpacking images
 addEventListener('load',()=>document.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));
