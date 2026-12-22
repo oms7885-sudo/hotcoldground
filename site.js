@@ -46,6 +46,9 @@ projects.forEach((p,i)=>{
  item.setAttribute('aria-label',p.title);
  if(p.tag!==false){const cap=make(item,'span','caption');make(cap,'span','',p.title);make(cap,'span','',String(i+1).padStart(2,'0')+' +')}
  item.onclick=()=>show(p.title,p.type,p.description,p.photos);
+ // note:true puts the title and description in the free column beside the picture
+ if(p.note){const note=make($('#items'),'div','note');note.dataset.for=i;make(note,'b','',String(i+1).padStart(2,'0')+' '+p.title);make(note,'span','small',p.type);make(note,'p','',p.description);
+  if(p.specs){const dl=make(note,'dl','');for(const [k,v] of p.specs){make(dl,'dt','',k);make(dl,'dd','',v)}}}
 });
 // projects sit on the square grid: each takes a 2 x 2 block of cells, one row lower than the last,
 // stepping across the columns; the section grows to fit them
@@ -57,6 +60,8 @@ function placeProjects(){
  document.querySelectorAll('.project').forEach((el,i)=>{
   const row=2+i*step,col=cols[i%cols.length];
   el.style.gridArea=row+' / '+col+' / span 2 / span 2';last=row+1;
+  const note=document.querySelector('.note[data-for="'+i+'"]');
+  if(note)note.style.gridArea=row+' / '+(col===1?3:col-1)+' / span 2 / span 1';
  });
  const rows=last+1;
  work.style.gridTemplateRows='repeat('+rows+','+w+'px)';
