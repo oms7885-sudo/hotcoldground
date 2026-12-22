@@ -135,6 +135,7 @@ body:not(.cover) .stage{cursor:default}
 /* hide the dotted line that runs between the note's two cells, keep its side lines */
 .note:before{content:"";position:absolute;z-index:-1;left:1px;right:1px;top:calc(50% - var(--g)/2 - 1px);height:calc(var(--g) + 2px);background:var(--paper)}
 .note b{font-weight:500}.note .small{opacity:.55}.note p{margin:0}
+.note p.next~dl{margin-top:auto} /* a note split across two squares keeps its specs at the foot of the second */
 .note dl{margin:calc(2.36em - .5em) 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:.6em;row-gap:.1em}.note dt{opacity:.55}.note dd{margin:0}
 @media(max-width:812px){.note{font-size:11.5px;letter-spacing:-.01em;line-height:1.14;gap:.4em}}
 /* the menu: Projects, About, Contact; two columns each on a wide screen, one each on the phone */
@@ -181,7 +182,12 @@ header{position:fixed}
 header:before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--g));right:calc(-1*var(--g));top:calc(-1*var(--g));bottom:-6px;background:var(--paper);border-bottom:1px dotted var(--dot);opacity:0;transition:opacity .3s}
 .hero header{transition:opacity .5s .15s,visibility 0s,color .3s}
 /* past the field the menu keeps the field's last strip behind it: the softest photo, bottom edge, white type */
-.past header:before{opacity:1;top:auto;bottom:0;height:100vh;height:100svh;background:#b4b4b4 url(front-v3-b3.webp) center/cover no-repeat;clip-path:inset(calc(100% - var(--top)) 0 0 0)}
+/* the grid's column lines carry on through the menu strip */
+.hlines{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--g);padding:0!important;pointer-events:none;opacity:0;border-bottom:1px dotted var(--dot)}
+.hlines i{border-inline:1px dotted var(--dot)}
+@media(max-width:812px){.hlines .wide{display:none}}
+.past .hlines{opacity:1}
+.past header:before{opacity:1;top:auto;bottom:calc(-1*var(--cut,0px));height:var(--sh,100svh);background:var(--fade,none),#b4b4b4 var(--b3,url(front-v3-b3.webp)) center/cover no-repeat;clip-path:inset(calc(100% - var(--top) - var(--cut,0px)) 0 var(--cut,0px) 0);transition:none}
 /* smaller menu, close to the top edge */
 /* the menu sits in its own strip above the grid: one line under it, then whole squares */
 :root{--top:34px}
@@ -250,6 +256,7 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 <a href="#work">Projects <span>+V</span></a>
 <button id="aboutBtn">About <span>−V</span></button>
 <button id="contactBtn">Contact <span>0V</span></button>
+<div class="hlines" aria-hidden="true"><i></i><i></i><i></i><i class="wide"></i><i class="wide"></i><i class="wide"></i></div>
 </header>
 <div class="intro">
 <p>Hot Cold Ground is an archive of drawings: circuit boards, connectors and the ideas between them. Each one starts as a line on a page and ends as something that can be held.</p>
@@ -266,6 +273,6 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 </main>
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
-<script src="content.js?v=43"></script>
-<script src="site.js?v=46"></script>
+<script src="content.js?v=44"></script>
+<script src="site.js?v=50"></script>
 </body></html>

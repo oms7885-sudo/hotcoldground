@@ -9,6 +9,10 @@ function sizeHero(){
  const t=parseFloat(getComputedStyle($('.hero .grid')).paddingTop);
  const w=(hero.clientWidth-2*g-(n-1)*g)/n,rows=Math.max(3,Math.floor((probe.offsetHeight-t)/(w+g)));
  hero.style.height=(t+rows*(w+g))+'px';hero.style.setProperty('--cell',(w+g)+'px');
+ // the photo layer runs past the field's last whole cell; the menu's strip copies exactly what shows there
+ const sh=$('.stage').offsetHeight;hero.style.setProperty('--sh',sh+'px');hero.style.setProperty('--cut',Math.max(0,sh-hero.offsetHeight)+'px');
+ const b3=$('.b3'),pic=()=>b3.currentSrc&&hero.style.setProperty('--b3','url("'+b3.currentSrc+'")');pic();b3.onload=pic;
+ const fa=getComputedStyle($('.stage'),'::after');hero.style.setProperty('--fade',fa.display==='none'?'none':fa.backgroundImage); // and the same fade laid over it
 }
 function grids(){
  sizeHero();
@@ -188,8 +192,8 @@ function enter(play){
 }
 $('#enter').onclick=()=>enter(true);
 if(location.hash&&location.hash!=='#home')enter();
-// the menu turns black on paper once the field has scrolled away
-new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'}).observe($('.hero'));
+// the menu takes over the field's last strip the moment the field's bottom edge passes under it, so nothing jumps
+new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-'+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||34)+'px 0px 0px 0px'}).observe($('.hero'));
 // decode every photo ahead of time, so the first frame after the cover lifts is not spent unpacking images
 addEventListener('load',()=>document.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));
 // the small print counts the archive: 01–04

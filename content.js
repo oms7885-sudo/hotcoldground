@@ -1,5 +1,6 @@
 const projects = [
  {title:'White PCB v1',type:'Board design',cover:'white-pcb-v1-bright-small.webp',tag:false,note:true,specs:[['Year','2026'],['Size','50 × 50 mm'],['Layers','2, FR-4']],
+ noteText:['A white board with the hot cold ground mark set in the silkscreen. Pin headers run along','every edge, with two push buttons for 5V and reset between them.'],
  description:'A white board with the hot cold ground mark set in the silkscreen. Pin headers run along every edge, with two push buttons for 5V and reset between them.',
  photos:[['white-pcb-v1-bright.webp','01 / Top side, white solder mask.']]},
  {title:'cogito-T',type:'Eurorack module',cover:'cogito-front-sq-v2-small.webp',tag:false,up:1,side:'cogito-side-sq-v2-small.webp',note:'below',
