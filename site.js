@@ -5,8 +5,10 @@ const make=(parent,name,cls,text='')=>{const el=document.createElement(name);el.
 const probe=make(document.body,'div','probe');probe.style.cssText='position:absolute;top:0;width:0;height:100vh;height:100svh;visibility:hidden';
 function sizeHero(){
  const hero=$('.hero'),n=narrow.matches?3:6,g=parseFloat(getComputedStyle(hero).columnGap);
- const w=(hero.clientWidth-2*g-(n-1)*g)/n,rows=Math.max(3,Math.floor((probe.offsetHeight-g)/(w+g)));
- hero.style.height=(rows*(w+g)+g)+'px';hero.style.setProperty('--cell',(w+g)+'px');
+ // the menu sits in a strip above the grid; the first line of squares starts below it
+ const t=parseFloat(getComputedStyle($('.hero .grid')).paddingTop);
+ const w=(hero.clientWidth-2*g-(n-1)*g)/n,rows=Math.max(3,Math.floor((probe.offsetHeight-t)/(w+g)));
+ hero.style.height=(t+rows*(w+g))+'px';hero.style.setProperty('--cell',(w+g)+'px');
 }
 function grids(){
  sizeHero();
@@ -39,7 +41,7 @@ image.onclick=()=>{image.classList.toggle('zoomed');light.scrollTo((light.scroll
 document.querySelectorAll('.dialogclose').forEach(b=>b.onclick=()=>b.parentElement.close());
 $('#contactBtn').onclick=()=>show('Contact','Contact','Contact details will be added here.');
 $('#aboutBtn').onclick=()=>show('Hot Cold Ground','About','An archive of audio electronics. Each entry follows a part of the process, from connector geometry and circuit diagrams to the boards themselves.');
-$('#count').textContent='('+projects.length+')';
+
 projects.forEach((p,i)=>{
  const item=make($('#items'),'button','project');
  const picture=make(item,'span','pic'),img=make(picture,'img','');img.src=p.cover;img.alt='';
@@ -73,3 +75,5 @@ narrow.addEventListener('change',placeProjects);addEventListener('resize',()=>{c
 function enter(){document.body.classList.remove('cover');placeProjects()}
 $('#enter').onclick=enter;
 if(location.hash&&location.hash!=='#home')enter();
+// the menu turns black on paper once the field has scrolled away
+new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px'}).observe($('.hero'));

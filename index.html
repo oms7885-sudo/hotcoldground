@@ -179,6 +179,23 @@ h1{transition:top .9s,opacity .25s}
 .model{position:absolute;z-index:3;top:var(--g);right:var(--g);display:flex;align-items:baseline;gap:.55em;color:#fff;font-family:Grotesk,'Inter Tight',Arial,sans-serif;font-weight:300;font-size:clamp(22px,2vw,36px);line-height:1;letter-spacing:-.04em;text-shadow:0 1px 14px #0004;pointer-events:none;transition:opacity .4s}
 .model span{font-family:Michroma,'Arial Black',sans-serif;font-weight:400;font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 body:not(.cover) .model{opacity:0}
+/* the menu stays at the top while scrolling; past the field it sits on a paper band in black */
+header{position:fixed}
+.hero{z-index:2}
+header:before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--g));right:calc(-1*var(--g));top:calc(-1*var(--g));bottom:-6px;background:var(--paper);border-bottom:1px dotted var(--dot);opacity:0;transition:opacity .3s}
+.hero header{transition:opacity .5s .15s,visibility 0s,color .3s}
+.past .hero header{color:var(--black)}
+.past header:before{opacity:1}
+/* smaller menu, close to the top edge */
+/* the menu sits in its own strip above the grid: one line under it, then whole squares */
+:root{--top:34px}
+.hero .grid{padding-top:var(--top)}
+header{top:0;height:var(--top);align-items:end;padding-bottom:5px;box-sizing:border-box;font-size:clamp(12px,.82vw,15px)}
+header>a,header>button{min-height:0;align-items:flex-end}
+header:before{top:0;bottom:0}
+.intro{top:calc(var(--top) + var(--cell,120px))}
+@media(min-width:813px){.intro{top:calc(var(--top) + 64px)}}
+@media(max-width:360px){header{font-size:12px}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap"></head>
 <body class="cover">
 <main>
@@ -186,9 +203,9 @@ body:not(.cover) .model{opacity:0}
 <div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-clean.webp"><img class="photo" src="front-clean.webp" alt=""></picture></div>
 <div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i></div>
 <header>
-<a href="#work">Projects <span id="count"></span></a>
-<button id="aboutBtn">About <span>+</span></button>
-<button id="contactBtn">Contact <span>+</span></button>
+<a href="#work">Projects <span>+V</span></a>
+<button id="aboutBtn">About <span>−V</span></button>
+<button id="contactBtn">Contact <span>0V</span></button>
 </header>
 <div class="intro">
 <p>Hot Cold Ground is an archive of drawings: circuit boards, connectors and the ideas between them. Each one starts as a line on a page and ends as something that can be held.</p>
@@ -207,5 +224,5 @@ body:not(.cover) .model{opacity:0}
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
 <script src="content.js?v=11"></script>
-<script src="site.js?v=8"></script>
+<script src="site.js?v=11"></script>
 </body></html>
