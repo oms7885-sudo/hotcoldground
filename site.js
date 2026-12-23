@@ -18,7 +18,8 @@ function sizeHero(){
 }
 // past the field the menu strip keeps scrolling through the photo, and after its foot starts again from the top
 // iPhone Safari can lay a soft band over the top ~10px of the screen as its bars fold away; there the strip stops a little higher so the menu stays readable
-const ios=CSS.supports('-webkit-touch-callout','none');
+const ua=navigator.userAgent,ios=CSS.supports('-webkit-touch-callout','none')&&/Safari\//.test(ua)&&!/Instagram|FBAN|FBAV|KAKAOTALK|Line\/|NAVER|DaumApps|Threads/.test(ua); // only the full browsers, whose folding bar covers the top of the page
+if(ios)document.documentElement.classList.add('ios');
 function strip(){
  const h=$('.hero header'),y=scrollY;
  // the strip lowers from its full height to 24px over the last 60px before the field's foot reaches it, so nothing jumps
