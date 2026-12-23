@@ -17,11 +17,13 @@ function sizeHero(){
  const sb=getComputedStyle($('.stage'),'::before');hero.style.setProperty('--shade',sb.display==='none'?'none':sb.backgroundImage);const fa=getComputedStyle($('.stage'),'::after');hero.style.setProperty('--fade',fa.display==='none'?'none':fa.backgroundImage); // and the same fade laid over it
 }
 // past the field the menu strip keeps scrolling through the photo, and after its foot starts again from the top
+// iPhone Safari can lay a soft band over the top ~10px of the screen as its bars fold away; there the strip stops a little higher so the menu stays readable
+const ios=CSS.supports('-webkit-touch-callout','none');
 function strip(){
  const h=$('.hero header'),y=scrollY;
  // the strip lowers from its full height to 24px over the last 60px before the field's foot reaches it, so nothing jumps
  const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||34,sat=parseFloat(getComputedStyle(h).paddingTop)||0,foot=$('.hero').offsetHeight-y;
- const k=Math.min(1,Math.max(0,(foot-top-sat)/60));h.style.height='calc('+(24+(top-24)*k)+'px + var(--sat))';h.style.paddingBottom=(4+k)+'px';
+ const k=Math.min(1,Math.max(0,(foot-top-sat)/60)),low=ios?30:24;h.style.height='calc('+(low+(top-low)*k)+'px + var(--sat))';h.style.paddingBottom=(4+k)+'px';
  const v=strip.set;if(!v)return;
  h.style.setProperty('--gy',(-y)+'px');h.style.setProperty('--by',(v.by-y)+'px');h.style.setProperty('--bx',v.bx+'px');
  h.style.setProperty('--bw',v.bw+'px');h.style.setProperty('--bh',v.bh+'px');
@@ -143,10 +145,10 @@ function placeProjects(){
  if(narrow.matches){                       // phone, 3 columns over three rows
   at('.contact-h',r1,1,1);at('.types',r1,2,2);
   at('.sns',r1+1,1,1);at('.mail',r1+1,2,2);
-  at('.legal',r1+1,3,1);at('.who',r1+1,1,1);at('.loc',r1+1,2,1);at('.endmark',r1+2,3,1);rows=r1+2; // small print sits at the foot of the cell above the arrow
+  at('.legal',r1+2,3,1);at('.who',r1+1,1,1);at('.loc',r1+1,2,1);at('.endmark',r1+3,3,1);rows=r1+3; // small print sits at the foot of the cell above the arrow
  }else{                                    // desktop, 6 columns over two rows
   at('.contact-h',r1,1,2);at('.types',r1,3,2);at('.sns',r1,5,1);at('.mail',r1,6,1);
-  at('.legal',r1+1,1,5);at('.who',r1,3,1);at('.loc',r1,4,1);at('.endmark',r1+1,6,1);rows=r1+1;
+  at('.legal',r1+2,1,5);at('.who',r1,3,1);at('.loc',r1,4,1);at('.endmark',r1+2,6,1);rows=r1+2;
  }
  work.style.gridTemplateRows='repeat('+rows+','+w+'px)';
  work.style.height=(rows*(w+g))+'px';
