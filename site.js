@@ -189,7 +189,7 @@ function enter(play){
  const top0=parseFloat(getComputedStyle(h1).top);
  all.forEach(e=>e.style.transition='none');
  b.classList.remove('cover');placeProjects();
- const top1=parseFloat(getComputedStyle(h1).top),t0=performance.now(),END=720;
+ const top1=parseFloat(getComputedStyle(h1).top),t0=performance.now(),END=760;
  const fades=[[0,200],[150,380],[330,600]];                // each blur step fades up after the one before
  const draw=ms=>{
   const sc='scale('+mix(1,.9,easeOut(span(ms,0,700)))+')'; // the connector sinks back
@@ -200,7 +200,7 @@ function enter(play){
   labels.style.opacity=1-fade;labels.style.transform='scale('+mix(1,.9,fade)+')';
   const k=span(ms,170,650);                                 // interface comes forward
   ui.forEach(e=>{e.style.opacity=Math.min(1,k*1.4);e.style.transform='scale('+mix(.94,1,easePop(k))+')'});
-  h1.style.top=mix(top0,top1,easeName(span(ms,40,640)))+'px'; // the name rises
+  h1.style.opacity=span(ms,0,140);h1.style.top=mix(top0,top1,easeName(span(ms,140,740)))+'px'; // the name appears where it stood, then rises
  };
  draw(0);
  const frame=now=>{const ms=now-t0;draw(ms);if(ms<END)requestAnimationFrame(frame);else all.forEach(e=>{e.style.transform=e.style.opacity=e.style.top='';requestAnimationFrame(()=>e.style.transition='')})};

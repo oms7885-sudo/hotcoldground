@@ -169,7 +169,7 @@ h1{top:62%;transform:translateY(-50%);font-family:Michroma,'Arial Black',sans-se
 .pin.left:after{right:-3.5px}
 /* the statement sits low on the cover, under the connector, and moves up into place on entering */
 h1{transition:top .9s,opacity .25s}
-.cover h1{top:84%}
+.cover h1{top:84%;opacity:0} /* unseen on the cover; the tap brings it up here before it rises */
 .cover .stage:before{background:linear-gradient(180deg,transparent 65%,#0003)}
 .cover .photo{filter:none}
 /* a quiet line that says how to go in */
@@ -277,5 +277,5 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
 <script src="content.js?v=45"></script>
-<script src="site.js?v=58"></script>
+<script src="site.js?v=59"></script>
 </body></html>
