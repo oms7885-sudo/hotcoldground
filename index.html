@@ -176,6 +176,8 @@ h1{transition:top .9s,opacity .25s}
 .enter:after{content:"Tap to enter";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:Grotesk,'Inter Tight',Arial,sans-serif;font-weight:300;letter-spacing:-.01em;font-size:13px;color:#c2ff87}
 @media(hover:hover){.enter:after{content:"Click to enter"}}
 @media(max-aspect-ratio:9/10){.enter:after{top:calc(50% + 4svh)}} /* the upright photo sits 4% lower, and the line keeps its place on the connector */
+/* inside Instagram the app's own bar reads as part of the photo, so there the connector keeps its first, higher place */
+@media(max-aspect-ratio:9/10){.insta .pin:first-child{--y:.194}.insta .pin:nth-child(2){--y:.2}.insta .pin:nth-child(3){--y:.124}.insta .enter:after{top:50%}}
 /* phone: the Projects heading sits inside its first cell, clear of the dotted lines */
 @media(max-width:812px){#work h2{grid-column:1;font-size:min(31px,8vw);padding:6px 0 0 4px;white-space:nowrap}.back{padding:6px 4px 0 0;justify-self:end}}
 /* the menu stays at the top while scrolling; past the field it sits on a paper band in black */
@@ -255,6 +257,7 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 <main>
 <section class="screen hero" id="home">
 <div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-v6.webp"><img class="photo" src="front-color-clean.webp" alt=""></picture><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-v6-b1.webp"><img class="blur b1" src="front-v3-b1.webp" alt=""></picture><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-v6-b2.webp"><img class="blur b2" src="front-v3-b2.webp" alt=""></picture><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-v6-b3.webp"><img class="blur b3" src="front-v3-b3.webp" alt=""></picture></div>
+<script>if(/Instagram/.test(navigator.userAgent)){document.documentElement.classList.add('insta');document.querySelectorAll('.stage source').forEach(e=>e.srcset=e.srcset==='portrait-v6.webp'?'portrait-color-clean.webp':e.srcset.replace('v6','v3'))}</script>
 <div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i></div>
 <header>
 <a href="#work">Projects <span>+V</span></a>
