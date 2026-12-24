@@ -249,6 +249,9 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 .note.wide{gap:0}.note.wide p{margin-top:1lh}
 /* Close: no focus box when a page opens and focuses it; keyboard focus shows as an underline */
 .dialogclose:focus{outline:0}.dialogclose:focus-visible{text-decoration:underline;text-underline-offset:3px}
+/* plus and minus are set in the grotesk, larger than the words, without changing the line's height */
+.sign{font-family:Grotesk,'Inter Tight',Arial,sans-serif;font-style:normal;font-weight:150;font-size:1.65em;line-height:0;letter-spacing:0;position:relative;top:.09em}
+.pin .sign{font-weight:200;font-size:2em;top:.13em}.nil{font-style:normal;display:inline-block;transform:scale(.85,1.12);transform-origin:0 50%;margin-right:-.12em}
 /* the end mark in Squada One: HOT, COLD and GROU fill the three rows of the square, each word stretched to its block; ND turns the corner and climbs the right edge */
 .endlogo{padding:0;overflow:visible}
 /* the old end arrow now points into the contact block from the corner of its heading cell */
@@ -260,9 +263,9 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 <script>if(/Instagram/.test(navigator.userAgent)){document.documentElement.classList.add('insta');document.querySelectorAll('.stage source').forEach(e=>e.srcset=e.srcset==='portrait-v6.webp'?'portrait-color-clean.webp':e.srcset.replace('v6','v3'))}</script>
 <div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i></div>
 <header>
-<a href="#work">Projects <span>+V</span></a>
-<button id="aboutBtn">About <span>−V</span></button>
-<button id="contactBtn">Contact <span>0V</span></button>
+<a href="#work">Projects <span><i class="sign">+</i></span></a>
+<button id="aboutBtn">About <span><i class="sign">−</i></span></button>
+<button id="contactBtn">Contact <span>0</span></button>
 <div class="hlines" aria-hidden="true"><i></i><i></i><i></i><i class="wide"></i><i class="wide"></i><i class="wide"></i></div>
 </header>
 <div class="intro">
@@ -272,7 +275,7 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 </div>
 <h1>Hot cold ground<br>Drawings, boards and ideas</h1>
 <button class="enter" id="enter" aria-label="Enter Hot Cold Ground"></button>
-<div class="labels" aria-hidden="true"><span class="pin left"><b>2　Hot　+V</b></span><span class="pin"><b>1　Ground　0V</b></span><span class="pin"><b>3　Cold　−V</b></span></div>
+<div class="labels" aria-hidden="true"><span class="pin left"><b>Hot　<i class="sign">+</i></b></span><span class="pin"><b>Ground　<i class="nil">0</i></b></span><span class="pin"><b>Cold　<i class="sign">−</i></b></span></div>
 
 
 </section>
