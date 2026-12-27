@@ -42,7 +42,13 @@ h1{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-55%)
 .pin:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--hi);position:absolute;left:-4.5px}
 .pin.left{flex-direction:row-reverse;transform:translate(-100%,-50%)}
 .pin.left:after{left:auto;right:-4.5px}
+:root{--project-paper:#f9f9f8}
 #work{height:auto;min-height:0;background:var(--paper)}
+/* Contact shares the grid and occupies the last three rows, four on phones. */
+#work::before{content:"";position:absolute;inset:0;grid-row:1 / -4;background:var(--project-paper);pointer-events:none;z-index:0}
+@media(max-width:812px){#work::before{grid-row-end:-5}}
+#items,#page:has(figure){--paper:var(--project-paper)}
+#items .project .pic{background:var(--project-paper)}
 #work{scroll-margin-top:calc(24px + var(--sat,0px))}.ios #work{scroll-margin-top:calc(30px + var(--sat,0px))} /* Projects lands with its heading just under the lowered menu strip */
 #work>*:not(.grid){z-index:2}
 #work h2,.back{grid-row:1;align-self:start}
