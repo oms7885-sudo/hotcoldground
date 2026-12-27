@@ -274,6 +274,9 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 .project .pic.measured,.pic .scale{overflow:visible}
 .pic.measured img{width:var(--photo-size,100%);height:var(--photo-size,100%);margin-inline:auto}
 .pic.measured:before{content:"";position:absolute;inset:0;border-left:1px dotted var(--dot);border-bottom:1px dotted var(--dot);pointer-events:none}
+/* Only the grid rulers recede. Left-aligned plate captions retain full contrast. */
+.pic .scale :is(path,circle){opacity:.38}
+.pic .scale text:not([text-anchor="start"]){fill-opacity:.5}
 .pic .scale text{paint-order:stroke;stroke:var(--project-paper);stroke-width:2px;vector-effect:non-scaling-stroke}
 figure button.measured{max-width:78svh}
 #light .measured{display:block;margin:auto;width:min(100%,100svh - 100px,1000px)}
