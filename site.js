@@ -101,17 +101,16 @@ function drawScale(svg,plate,width,gap){
  const photoScale=grid?Math.min(1,(940-3.6*cap)/853):1;
  const stroke=grid?Math.max(1.7,unit*.85):1.7;
  const r=grid?Math.max(1.6,unit*.65):1.6;
- const arm=grid?Math.max(5.5,unit*2.1):5.5, tick=arm*14/5.5;
- const pad=grid?(gap/2+.5)*unit:26;
+ const arm=grid?Math.max(5.5,unit*2.1):5.5, tick=grid?arm*1.5:14;
+ const pad=grid?tick+font*.35:26;
  const ns='http://www.w3.org/2000/svg',nodes=document.createDocumentFragment();
  function add(tag,attrs){
   const el=document.createElementNS(ns,tag);
   for(const [key,val] of Object.entries(attrs))el.setAttribute(key,val);
   nodes.append(el);return el;
  }
- function label(x,y,value,anchor='middle',size=font,turn=false){
+ function label(x,y,value,anchor='middle',size=font){
   const el=add('text',{x,y,'text-anchor':anchor,'font-size':size});
-  if(turn)el.setAttribute('transform','rotate(90 '+x+' '+y+')');
   el.textContent=value;
  }
  const origin=grid?arm*1.3:8;
@@ -127,15 +126,20 @@ function drawScale(svg,plate,width,gap){
    const x=ox-(vertical?0:n*pitch),y=oy+(vertical?n*pitch:0);
    if(n%(5*step)){add('circle',{cx:x,cy:y,r});continue}
    crosses+='M'+(x-(vertical?tick:arm))+' '+y+'H'+(x+arm)+'M'+x+' '+(y-arm)+'V'+(y+(vertical?arm:tick));
-   if(!vertical)label(x,y-pad+(grid?font*.34:0),n);
-   else if(grid)label(x+pad-font*.34,y,n,'middle',font,true);
-   else label(x+pad,y+6,n,'start');
+   if(vertical){
+    if(grid)label(x-pad,y+font*.34,n,'end');
+    else label(x+pad,y+6,n,'start');
+   }else label(x,grid?y+pad+font*.72:y-pad,n);
   }
  }
  add('path',{d:crosses,fill:'none',stroke:'currentColor','stroke-width':stroke});
- label(ox,oy-pad+(grid?font*.34:0),'0');
- if(grid)label(ox-pad+unit,oy+font*1.65,'mm','end');
- else label(ox+26,oy-26,'mm','start',16);
+ if(grid){
+  label(ox-pad,oy+pad+font*.72,'0','end');
+  label(ox,oy-(gap/2+.5)*unit+font*.34,'mm');
+ }else{
+  label(ox,oy-26,'0');
+  label(ox+26,oy-26,'mm','start',16);
+ }
  ['Hot Cold Ground',plate.title,plate.size].forEach((s,i)=>label(45,960-(2-i)*cap*24/17,s,'start',cap));
  svg.replaceChildren(nodes);
  return photoScale;
