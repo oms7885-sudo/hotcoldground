@@ -51,7 +51,7 @@ h1{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-55%)
 .project{display:block;position:relative;min-height:0}
 .project .pic{position:absolute;inset:0;overflow:hidden;background:#ddd}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.project:hover img{transform:scale(1.055)}
+.project:hover img:not([src$="-dimensions.webp"]){transform:scale(1.055)}
 .project:hover .caption{background:var(--hi)}
 .caption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:baseline;padding:4px 6px 5px;background:var(--paper)}
 .pic img[src*="schematic"]{object-position:30% 45%}
@@ -283,6 +283,6 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 </main>
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
 <dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
-<script src="content.js?v=45"></script>
+<script src="content.js?v=46"></script>
 <script src="site.js?v=59"></script>
 </body></html>
