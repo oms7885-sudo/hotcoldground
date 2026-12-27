@@ -57,7 +57,7 @@ h1{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-55%)
 .project{display:block;position:relative;min-height:0}
 .project .pic{position:absolute;inset:0;overflow:hidden;background:#ddd}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.project:hover img:not([src*="-dimensions.webp"]){transform:scale(1.055)}
+.project:hover .pic:not(.measured) img{transform:scale(1.055)}
 .project:hover .caption{background:var(--hi)}
 .caption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:baseline;padding:4px 6px 5px;background:var(--paper)}
 .pic img[src*="schematic"]{object-position:30% 45%}
@@ -261,6 +261,24 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 /* the end mark in Squada One: HOT, COLD and GROU fill the three rows of the square, each word stretched to its block; ND turns the corner and climbs the right edge */
 .endlogo{padding:0;overflow:visible}
 /* the old end arrow now points into the contact block from the corner of its heading cell */
+/* Feather only the photograph. Two intersecting masks leave the center untouched. */
+.measured{position:relative;background:var(--project-paper)}
+.measured img{
+ --edge:transparent 2%,rgba(0,0,0,.12) 6%,rgba(0,0,0,.88) 12%,#000 14%,#000 86%,rgba(0,0,0,.88) 88%,rgba(0,0,0,.12) 94%,transparent 98%;
+ -webkit-mask-image:linear-gradient(to right,var(--edge)),linear-gradient(to bottom,var(--edge));
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,var(--edge)),linear-gradient(to bottom,var(--edge));
+ mask-composite:intersect;
+}
+.measured .scale{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;color:var(--black);fill:currentColor;font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;letter-spacing:0}
+.project .pic.measured,.pic .scale{overflow:visible}
+.pic.measured img{width:var(--photo-size,100%);height:var(--photo-size,100%);margin-inline:auto}
+.pic.measured:before{content:"";position:absolute;inset:0;border-left:1px dotted var(--dot);border-bottom:1px dotted var(--dot);pointer-events:none}
+.pic .scale text{paint-order:stroke;stroke:var(--project-paper);stroke-width:2px;vector-effect:non-scaling-stroke}
+figure button.measured{max-width:78svh}
+#light .measured{display:block;margin:auto;width:min(100%,100svh - 100px,1000px)}
+#light .measured:has(.zoomed){width:max(145vw,1280px)}
+#light .measured img{width:100%;max-height:none}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200&family=Michroma&family=Squada+One&display=swap"></head>
 <body class="cover">
 <main>
@@ -288,7 +306,7 @@ body:not(.cover) h1{top:var(--name-top,66%)}
 <section id="work" class="screen"><div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i><i class="h extra" style="grid-row:4"></i><i class="h extra" style="grid-row:5"></i><i class="h extra" style="grid-row:6"></i></div><h2>Projects</h2><a class="back" href="#home">Back to top<svg class="arrow" viewBox="0 0 16 16"><path d="M8 16V1M1 8L8 1L15 8"/></svg></a><div id="items"></div><h2 class="contact-h" id="contact">Contact</h2><div class="info types"><b>Type of Work</b><p>Circuit design, PCB layout, Schematics, Connector drawings, Enclosures, Product sketches, Prototypes, Ideas.</p></div><div class="info sns"><b>SNS</b><a href="https://www.instagram.com/0pqrstp/" target="_blank" rel="noopener">@0pqrstp</a></div><div class="info mail"><b>Email</b><a href="mailto:oms7885@gmail.com">oms7885@gmail.com</a></div><div class="info who">MYEONG SUK OH</div><div class="info loc">SEOUL/KOREA</div><div class="legal"><span>© 2026 <br class="pb">Hot Cold Ground</span><span>All rights reserved</span><span class="index">Archive <span id="range">01</span></span><a class="totop" href="#home">Back to top ↑</a></div><svg class="endmark endlogo" viewBox="0 0 100 100" aria-label="Hot Cold Ground" role="img"><g font-family="'Squada One', sans-serif" font-size="100"><text transform="translate(-2.04 31.60) scale(0.5109 0.4789)">HOT</text><text transform="translate(-1.57 64.96) scale(0.3919 0.4602)">COLD</text><text transform="translate(-2.24 99.52) scale(0.5593 0.4789)">GROU</text><text transform="translate(100 68.44) rotate(-90) scale(0.7563 0.4672)">ND</text></g></svg></section>
 </main>
 <dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
-<dialog id="light"><button class="dialogclose">Close <span>×</span></button><img alt=""></dialog>
-<script src="content.js?v=47"></script>
-<script src="site.js?v=59"></script>
+<dialog id="light"><button class="dialogclose">Close <span>×</span></button><span><img alt=""></span></dialog>
+<script src="content.js?v=48"></script>
+<script src="site.js?v=60"></script>
 </body></html>

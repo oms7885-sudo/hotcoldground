@@ -84,14 +84,81 @@ if(document.fonts){document.fonts.ready.then(fitHero);document.fonts.addEventLis
 let squareTimer;
 narrow.addEventListener('change',grids);grids();
 const page=$('#page'),article=$('article'),light=$('#light'),image=$('#light img');
+// Each plate has its own photographic scale. The T side view uses panel height
+// for both axes; the front view is separately calibrated in X and Y.
+const plates={
+ 'white-pcb-plate.webp':{title:'White PCB v1 / Top',size:'50 × 50 mm',y:694/50,step:1},
+ 'cogito-d-plate.webp':{title:'cogito-D / Top',size:'100 × 118 mm',y:706/118,step:2},
+ 'cogito-t-front-plate.webp':{title:'cogito-T / Front',size:'Eurorack 3U × 16HP',y:706/128.5,x:(706*508/876)/80.9,step:2},
+ 'cogito-t-side-plate.webp':{title:'cogito-T / Side',size:'Eurorack 3U × 16HP',y:706/128.5,step:2}
+};
+function drawScale(svg,plate,width,gap){
+ // The catalog occupies the grid edges. Standalone figures keep the inset rulers.
+ const grid=gap>0, unit=1000/width, ox=grid?1000-unit/2:906, oy=grid?unit/2:78;
+ const font=grid?Math.min(10,Math.max(7,width*.022))*unit:17;
+ // Leave room under the object for three lines even in a one-cell picture.
+ const cap=grid?Math.max(17,Math.min(8,Math.max(6,width*.038))*unit):17;
+ const photoScale=grid?Math.min(1,(940-3.6*cap)/853):1;
+ const stroke=grid?Math.max(1.7,unit*.85):1.7;
+ const r=grid?Math.max(1.6,unit*.65):1.6;
+ const arm=grid?Math.max(5.5,unit*2.1):5.5, tick=arm*14/5.5;
+ const pad=grid?(gap/2+.5)*unit:26;
+ const ns='http://www.w3.org/2000/svg',nodes=document.createDocumentFragment();
+ function add(tag,attrs){
+  const el=document.createElementNS(ns,tag);
+  for(const [key,val] of Object.entries(attrs))el.setAttribute(key,val);
+  nodes.append(el);return el;
+ }
+ function label(x,y,value,anchor='middle',size=font,turn=false){
+  const el=add('text',{x,y,'text-anchor':anchor,'font-size':size});
+  if(turn)el.setAttribute('transform','rotate(90 '+x+' '+y+')');
+  el.textContent=value;
+ }
+ const origin=grid?arm*1.3:8;
+ let crosses='M'+(ox-origin)+' '+oy+'h'+2*origin+'M'+ox+' '+(oy-origin)+'v'+2*origin;
+ // Keep both axes on the same interval, with five subdivisions per cross.
+ let step=plate.step;
+ const minPitch=photoScale*Math.min(plate.y,plate.x||plate.y);
+ while(grid&&5*step*minPitch<font*2.65)step*=2;
+ for(const vertical of [false,true]){
+  const pitch=photoScale*(vertical?plate.y:(plate.x||plate.y));
+  const limit=grid?1000-font*1.1:844;
+  for(let n=step;n*pitch<limit;n+=step){
+   const x=ox-(vertical?0:n*pitch),y=oy+(vertical?n*pitch:0);
+   if(n%(5*step)){add('circle',{cx:x,cy:y,r});continue}
+   crosses+='M'+(x-(vertical?tick:arm))+' '+y+'H'+(x+arm)+'M'+x+' '+(y-arm)+'V'+(y+(vertical?arm:tick));
+   if(!vertical)label(x,y-pad+(grid?font*.34:0),n);
+   else if(grid)label(x+pad-font*.34,y,n,'middle',font,true);
+   else label(x+pad,y+6,n,'start');
+  }
+ }
+ add('path',{d:crosses,fill:'none',stroke:'currentColor','stroke-width':stroke});
+ label(ox,oy-pad+(grid?font*.34:0),'0');
+ if(grid)label(ox-pad+unit,oy+font*1.65,'mm','end');
+ else label(ox+26,oy-26,'mm','start',16);
+ ['Hot Cold Ground',plate.title,plate.size].forEach((s,i)=>label(45,960-(2-i)*cap*24/17,s,'start',cap));
+ svg.replaceChildren(nodes);
+ return photoScale;
+}
+function setPhoto(img,file){
+ const box=img.parentElement,plate=plates[file];
+ img.src=file;
+ box.querySelector('.scale')?.remove();
+ box.classList.toggle('measured',!!plate);
+ if(!plate)return;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','scale');svg.setAttribute('viewBox','0 0 1000 1000');
+ svg.setAttribute('aria-hidden','true');box.append(svg);
+ if(!box.classList.contains('pic'))drawScale(svg,plate,1000,0);
+}
 function show(title,kind,note,photos=[]){
  article.replaceChildren();
  make(article,'h2','',title);make(article,'div','small',kind);make(article,'p','',note);
  for(const [file,caption] of photos){
   const f=make(article,'figure',''),btn=make(f,'button','');
-  const im=make(btn,'img','');im.src=file;im.alt=caption;
+  const im=make(btn,'img','');setPhoto(im,file);im.alt=caption;
   make(f,'figcaption','',caption);
-  btn.onclick=()=>{image.src=file;image.alt=caption;image.classList.remove('zoomed');light.showModal();light.scrollTo(0,0)}
+  btn.onclick=()=>{setPhoto(image,file);image.alt=caption;image.classList.remove('zoomed');light.showModal();light.scrollTo(0,0)}
  }
  page.showModal();page.scrollTop=0
 }
@@ -103,7 +170,7 @@ $('#aboutBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
 projects.forEach((p,i)=>{
  const item=make($('#items'),'button','project');
- const picture=make(item,'span','pic'),img=make(picture,'img','');img.src=p.cover;img.alt='';
+ const picture=make(item,'span','pic'),img=make(picture,'img','');setPhoto(img,p.cover);img.alt='';
  item.setAttribute('aria-label',p.title);
  if(p.tag!==false){const cap=make(item,'span','caption');make(cap,'span','',p.title);make(cap,'span','',String(i+1).padStart(2,'0')+' +')}
  item.onclick=()=>show(p.title,p.type,p.description,p.photos);
@@ -112,10 +179,10 @@ projects.forEach((p,i)=>{
   for(const [k,...v] of p.specsSide){const grp=make(dl,'div','');make(grp,'dt','',k);for(const line of v)make(grp,'dd','',line)}}
  // extra:'file' (or a list) adds one-cell pictures down from the project's lower-right corner
  [].concat(p.extra||[]).forEach((src,k)=>{const ex=make($('#items'),'button','project side extra');ex.dataset.for=i;ex.dataset.k=k;ex.setAttribute('aria-label',p.title+', detail');
-  const ep=make(ex,'span','pic'),ei=make(ep,'img','');ei.src=src;ei.alt='';ex.onclick=item.onclick})
+  const ep=make(ex,'span','pic'),ei=make(ep,'img','');setPhoto(ei,src);ei.alt='';ex.onclick=item.onclick})
  // side:'file' adds a one-cell picture at the lower left of the project, opening the same page
  if(p.side){const side=make($('#items'),'button','project side');side.dataset.for=i;side.setAttribute('aria-label',p.title+', side view');
-  const sp=make(side,'span','pic'),si=make(sp,'img','');si.src=p.side;si.alt='';side.onclick=item.onclick}
+  const sp=make(side,'span','pic'),si=make(sp,'img','');setPhoto(si,p.side);si.alt='';side.onclick=item.onclick}
  // note:true puts the title and description in the free column beside the picture; a noteText list starts each later part at the top of the next cell
  if(p.note){const note=make($('#items'),'div','note');note.dataset.for=i;make(note,'b','',String(i+1).padStart(2,'0')+' '+p.title);make(note,'span','small',p.type);[].concat(p.noteText||p.description).forEach((t,k)=>make(note,'p',k?'next':'',t));if(p.note==='below')note.classList.add('wide');
   if(p.specs){const dl=make(note,'dl','');for(const [k,v] of p.specs){make(dl,'dt','',k);make(dl,'dd','',v)}}}
@@ -139,6 +206,12 @@ function placeProjects(){
   document.querySelectorAll('.extra[data-for="'+i+'"]').forEach(extra=>{const r=row+2+(+extra.dataset.k);extra.style.gridArea=r+' / '+Math.min(col+2,narrow.matches?3:6)+' / span 1 / span 1';last=Math.max(last,r)})
   const side=document.querySelector('.side:not(.extra)[data-for="'+i+'"]');
   if(side)side.style.gridArea=(row+1)+' / '+(col===1?3:col-1)+' / span 1 / span 1';
+ });
+ // A single grid cell and a two-cell plate use the same grid gutters.
+ if(w>0)work.querySelectorAll(".pic.measured").forEach(box=>{
+  const width=box.parentElement.classList.contains("side")?w:2*w+g;
+  const scale=drawScale(box.querySelector(".scale"),plates[box.querySelector("img").getAttribute("src")],width,g);
+  box.style.setProperty("--photo-size",scale*100+"%");
  });
  // the foot: one empty row below the last project, then contact; every block sits on whole cells
  const r1=last+2,at=(sel,row,col,span)=>$(sel).style.gridArea=row+' / '+col+' / span 1 / span '+span;
