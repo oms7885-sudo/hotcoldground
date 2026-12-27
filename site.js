@@ -135,7 +135,6 @@ function drawScale(svg,plate,width,gap){
  add('path',{d:crosses,fill:'none',stroke:'currentColor','stroke-width':stroke});
  if(grid){
   label(ox-pad,oy+pad+font*.72,'0','end');
-  label(ox,oy-(gap/2+.5)*unit+font*.34,'mm');
  }else{
   label(ox,oy-26,'0');
   label(ox+26,oy-26,'mm','start',16);
