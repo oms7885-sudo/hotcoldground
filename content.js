@@ -16,12 +16,36 @@ const board=plate(82,'The board equals the human mask minus the machine mask.',
  matrix(3,8,[['1','1','0'],['0','0','0'],['−1','0','0']],23,22,17)+
  txt(87,47,'=',19)+txt(103,47,italic('X'),18)+txt(118,47,'−',18)+txt(134,47,italic('O'),18)+
  wire('M154 5v72')+matrix(185,8,[['×','×','·'],['·','·','·'],['○','·','·']],27,22,20));
-const threat=plate(128,'Two crosses on 1 and 2 and an empty third square trigger a block on 3.',
- wire('M29 18H166 M29 48H166 M29 78H166 M29 108H166 M57 18V48 M133 48V108')+
- mark(57,18)+gate(57,48,'∧')+mark(133,48)+mark(133,78)+gate(133,108,'∧')+
- ['x₁','x₂','e₃','B₃'].map((t,i)=>txt(12,23+30*i,italic(t),17)).join('')+
- ['x₁','x₁ ∧ x₂','1 − x₃ − o₃','x₁ ∧ x₂ ∧ e₃'].map((t,i)=>txt(180,23+i*30,italic(t),17,'','start')).join(''));
+// Each vertical branch reads two marked cells and terminates on a third rail.
+const digit='₀₁₂₃₄₅₆₇₈₉';
+function signalPlate(label,inputs,branches){
+ const y=i=>15+25*i;
+ let drawing=inputs.map((name,i)=>
+  txt(12,y(i)+5,italic(name),17)+wire(`M29 ${y(i)}H166`)).join('');
+ const outputs=inputs.slice();
+ branches.forEach(({from,to,symbol,result},j)=>{
+  const x=48+j*34,ty=y(to);
+  drawing+=wire(`M${x} ${y(from[0])}V${ty}`);
+  for(const k of from)drawing+=mark(x,y(k),2.9);
+  drawing+=mark(x,ty,8.5,'white');
+  drawing+=symbol==='+'?wire(`M${x-8.5} ${ty}h17 M${x} ${ty-8.5}v17`):
+   wire(`M${x-4} ${ty+3}l4 -7 4 7`);
+  outputs[to]=result;
+ });
+ drawing+=outputs.map((name,i)=>txt(178,y(i)+5,italic(name),16,'','start')).join('');
+ return plate(y(inputs.length-1)+15,label,drawing);
+}
+const threat=signalPlate('Three possible blocks on the top row. Only the third is active.',
+ ['x₁','x₂','x₃','e₃','e₂','e₁'],[
+ {from:[1,2],to:5,result:'e₁ ∧ x₂ ∧ x₃'},
+ {from:[0,2],to:4,result:'e₂ ∧ x₁ ∧ x₃'},
+ {from:[0,1],to:3,result:'e₃ ∧ x₁ ∧ x₂'}]);
 const lines=[[1,2,3],[4,5,6],[7,8,9],[1,4,7],[2,5,8],[3,6,9],[1,5,9],[3,5,7]];
+const centerLines=signalPlate('The four line sums through square 5. Each circle adds the two tapped inputs to the square on its rail.',
+ Array.from({length:9},(_,i)=>'x'+digit[i+1]),
+ lines.filter(row=>row.includes(5)).sort((a,b)=>a[0]-b[0]).map(([a,b,c])=>({
+  from:[a-1,b-1],to:c-1,symbol:'+',result:[a,b,c].map(n=>'x'+digit[n]).join(' + ')
+ })));
 const incidence=plate(188,'Rows, columns and diagonals. The eight by nine matrix multiplies the human position to count crosses on each line.',
  txt(12,100,italic('L'),19)+txt(30,100,'=',17)+
  matrix(44,10,lines.map(row=>Array.from({length:9},(_,i)=>+row.includes(i+1))),17,21,15)+
@@ -64,7 +88,7 @@ const projects = [
  ${board}
  <p>Two sets of nine signals travel along the PINEAL ribbon. One carries your crosses, the other carries cogito’s rings.</p>
  ${threat}
- <p>Read across the top row. Squares 1 and 2 are yours. Square 3 is empty, so the BLOCK gate goes high.</p>
+ <p>Read the three lower lines from the bottom up. Only the third square is empty. Its line meets two crosses, so BLOCK goes high.</p>
  <p>One pad lights up in reply. WIN and BLOCK send gates to the rack. MOVE sends the chosen square as a voltage.</p>`,
  photos:[['cogito-t-front-plate.webp','01 / Front panel.'],['cogito-t-side-plate.webp','02 / Side view, board behind the panel.']]},
  {title:'cogito-D',type:'Analog Neural Board',cover:'mind-routing-sq-small.webp',tag:false,upPhone:1,extra:['cogito-d-plate.webp','descartes-portrait-sq-small.webp'],note:'below',noteRows:2,specsCorner:true,
@@ -73,6 +97,8 @@ const projects = [
  story:`
  ${incidence}
  <p>The first three rows run across the board. The next three run down it. The last two follow the diagonals. Follow the fifth column. The center belongs to four lines.</p>
+ ${centerLines}
+ <p>Each dot picks up a signal. Each circle adds it to the others on that line. A single cross on 5 changes all four sums.</p>
  ${operators()}
  <p>On each line, cogito counts rings and crosses. Two of one kind and an empty square open a chance to win or a need to block.</p>
  <p>Five knobs weigh those two signals and the pull of the center, corners and edges.</p>
