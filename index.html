@@ -45,6 +45,16 @@ h3{margin:38px 0 0;border-top:1px solid;padding-top:7px}
 .lesson div{position:absolute;bottom:0;inset-inline:12px;display:flex;align-items:center;justify-content:space-between;height:40px}
 .lesson button{text-align:right;min-height:40px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:360px){.eq:not(.pair){font-size:22px}}
+
+.cover img{height:auto}
+.contact{position:relative}
+.contact a,.contact button{position:absolute;display:block;min-height:0;min-width:0}
+.contact .social{left:2%;top:27%;width:31%;height:12%}
+.contact .email{left:35%;top:27%;width:60%;height:12%}
+.contact .top{right:1%;top:69%;width:29%;height:16%}
+.cover:not(.active) .contact{pointer-events:none}
+body.on-cover footer{grid-template-rows:24px 0 18px}
+.on-cover #project,.on-cover aside,.on-cover #count{display:none}
 </style>
 <main aria-label="Project gallery"></main>
 <footer><div id="progress"></div><div class="identity"><span>HOT</span> <span>COLD</span> <span>GROUND</span></div>
@@ -74,7 +84,21 @@ const top=p.photos.filter(item=>!bottom.includes(item));
 a.innerHTML=(p.drill?lesson:'')+top.map(fig).join('')+'<section><div><h2>'+p.title+'</h2><p>'+p.description+'</p>'+(p.story||'')+'</div></section>'+bottom.map(fig).join('');
 rail.append(a);a.onscroll=()=>{if(a===pages[current])updateBar()};return a
 });
-let current=1,step=0;
+const cover=document.createElement('article');
+cover.className='cover';
+cover.setAttribute('aria-label','Hot Cold Ground');
+cover.innerHTML=`<img src="cover-matrix.webp" width="1230" height="1845" alt="Hot Cold Ground — vertical letter matrix" fetchpriority="high">
+<img src="cover-xlr.webp" width="1900" height="1200" alt="XLR connector — Hot +, Cold −, Ground 0">
+<div class="contact">
+<img src="cover-contact.png" width="1170" height="1548" alt="Contact — Myeong Suk Oh, Seoul, Korea. Circuit design, PCB layout, schematics, connector drawings, enclosures, product sketches, prototypes and ideas. © 2026 Hot Cold Ground.">
+<a class="social" href="https://www.instagram.com/0pqrstp/" target="_blank" rel="noopener" aria-label="Instagram @0pqrstp"></a>
+<a class="email" href="mailto:oms7885@gmail.com" aria-label="Email oms7885@gmail.com"></a>
+<button class="top" aria-label="Back to top"></button></div>`;
+cover.querySelector('.top').onclick=()=>cover.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+cover.onscroll=()=>{if(pages[current]===cover)updateBar()};
+rail.append(cover);
+pages.push(cover);
+let current=pages.indexOf(cover),step=0;
 function drawLesson(){
  // Illustrative scores in knob steps. Center wins ties.
  const block=8+2*step,center=14-step,won=block>center;
@@ -87,7 +111,16 @@ function drawLesson(){
 q('#train').onclick=()=>{if(pages[current].contains(q('#train'))){step=8+2*step>14-step?0:step+1;drawLesson()}};
 drawLesson();
 function updateBar(){let a=pages[current];q('#progress').style.width=100*(a.scrollTop+a.clientHeight)/a.scrollHeight+'%'}
-function show(i){current=i;let p=projects[i];q('#title').textContent=p.title;q('#kind').textContent=p.type;q('aside').innerHTML=[['50 × 50 mm','2 layers, FR-4','2026'],['3U × 16HP, FR4','+12 V, 55 mA typ.','−12 V, 25 mA typ.'],['100 × 118 mm','2 layers, FR4, ENIG','Power via cogito-T'],['cogito-T + cogito-D','Manual training','Blocking drill']][i].join('<br>');q('#count').textContent=num(i+1)+' / '+num(pages.length);updateBar()}
+function show(i){current=i;
+ const home=pages[i]===cover;
+ document.body.classList.toggle('on-cover',home);
+ cover.querySelector('.contact').inert=!home;
+ if(home){
+  for(const sel of ['#title','#kind','aside','#count'])q(sel).textContent='';
+  updateBar();
+  return;
+ }
+ let p=projects[i];q('#title').textContent=p.title;q('#kind').textContent=p.type;q('aside').innerHTML=[['50 × 50 mm','2 layers, FR-4','2026'],['3U × 16HP, FR4','+12 V, 55 mA typ.','−12 V, 25 mA typ.'],['100 × 118 mm','2 layers, FR4, ENIG','Power via cogito-T'],['cogito-T + cogito-D','Manual training','Blocking drill']][i].join('<br>');q('#count').textContent=num(i+1)+' / '+num(projects.length);updateBar()}
 const offset=n=>'translateX('+n*100+'%)';
 let switching=false;
 function go(i,instant=false){
@@ -100,7 +133,7 @@ function go(i,instant=false){
   page.style.transform=offset(slot);
   if(animate)running.push(page.animate([{transform:offset(slot+dir)},{transform:offset(slot)}],{duration:270,easing:'cubic-bezier(.22,.65,.3,1)'}).finished);
  }
- const left=dir>0?2:1;
+ const left=Math.floor(n/2);
  pages.forEach((page,k)=>{
   const slot=(k-i+left+n)%n-left;
   page.classList.toggle('active',slot===0);
@@ -124,7 +157,7 @@ rail.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0){drag=null;return}
  const a=e.target.closest("article")||pages[current];
  drag={slot:Number(a.dataset.slot),id:e.pointerId,x:e.clientX,y:e.clientY,top:a.scrollTop,a,mouse:e.pointerType==='mouse',axis:null,scale:rail.getBoundingClientRect().width/rail.clientWidth};
- if(drag.mouse&&!e.target.closest("button"))rail.setPointerCapture(e.pointerId);
+ if(drag.mouse&&!e.target.closest("button,a"))rail.setPointerCapture(e.pointerId);
 });
 function motion(e){
  const d=drag;if(!d||d.id!==e.pointerId)return;
