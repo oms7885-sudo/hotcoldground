@@ -282,6 +282,18 @@ figure button.measured{max-width:78svh}
 #light .measured{display:block;margin:auto;width:min(100%,100svh - 100px,1000px)}
 #light .measured:has(.zoomed){width:max(145vw,1280px)}
 #light .measured img{width:100%;max-height:none}
+
+/* Match each XLR silhouette to the centered, cover-fitted photo. Keep
+   the lower shading on the cable and the white field clear of it. */
+.hero .stage{background:#fff;--xlr-mask:url("cover-wide.svg")}
+@media(max-aspect-ratio:9/10){
+ .hero .stage{--xlr-mask:url("cover-tall.svg")}
+ .insta .hero .stage{--xlr-mask:url("cover-insta.svg")}
+}
+.hero .stage .photo,.cover .stage:before{
+ -webkit-mask:var(--xlr-mask) center / cover no-repeat;
+ mask:var(--xlr-mask) center / cover no-repeat;
+}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200&family=Michroma&family=Squada+One&display=swap"></head>
 <body class="cover">
 <main>

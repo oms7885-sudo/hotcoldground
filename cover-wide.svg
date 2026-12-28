@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2100" height="1380" viewBox="0 0 2100 1380">
+ <defs>
+  <path id="plug" d="M 1324 1250 L 989 999
+ Q 972 1001 955 998 L 842 980 Q 810 976 786 960
+ L 746 953 L 737 955 L 730 953 L 706 953 Q 697 960 692 958 L 682 952 L 667 949 L 658 952 L 631 935 L 623 936 L 556 887 L 535 867
+ C 504 860 475 847 448 828 L 366 767
+ C 310 755 265 706 243 659 L 76 535
+ C -8 473 4 322 95 204
+ C 191 72 333 31 417 107
+ L 571 223 Q 650 245 706 316
+ L 812 396 Q 841 420 855 447
+ L 864 448 L 927 492 L 933 500 L 957 518 L 958 526 L 961 535 L 978 547 L 980 559 L 984 577 L 993 591 L 992 610 L 1012 655
+ Q 1034 676 1046 702 L 1095 803 Q 1104 822 1107 839
+ L 1659 1250 Z"/>
+  <filter id="soft" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="35"/></filter>
+ </defs>
+ <g transform="translate(500 250)" fill="white">
+  <use xlink:href="#plug" transform="translate(31 -29)" opacity=".47" filter="url(#soft)"/>
+  <use xlink:href="#plug"/>
+ </g>
+</svg>
