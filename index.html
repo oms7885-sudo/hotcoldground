@@ -84,7 +84,8 @@ if(p.title==='cogito-D'){
  const split=story.indexOf(centerLines);
  const boardPhoto=p.photos.find(([src])=>src==='descartes-portrait.webp');
  const tailPhotos=p.photos.filter(item=>item!==boardPhoto);
- a.innerHTML='<section class="matrix-intro"><div>'+incidence+'<h2>'+p.title+'</h2><p>'+p.description+'</p>'+story.slice(0,split)+'</div></section>'+fig(boardPhoto)+'<section><div>'+story.slice(split)+'</div></section>'+tailPhotos.map(fig).join('');
+ const lastParagraph=story.lastIndexOf('<p>');
+ a.innerHTML='<section class="matrix-intro"><div>'+incidence+'<h2>'+p.title+'</h2><p>'+p.description+'</p>'+story.slice(0,split)+'</div></section>'+fig(boardPhoto)+'<section><div>'+story.slice(split,lastParagraph)+'</div></section>'+tailPhotos.map(fig).join('')+'<section><div>'+story.slice(lastParagraph)+'</div></section>';
 }else{
  const bottom=p.title==='White PCB v1'?p.photos:[];
  const top=p.photos.filter(item=>!bottom.includes(item));
