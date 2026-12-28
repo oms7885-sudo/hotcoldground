@@ -206,4 +206,24 @@ window.addEventListener('resize',fitViewport);
 window.addEventListener('pageshow',fitViewport);
 vv?.addEventListener('resize',fitViewport);
 fitViewport();go(current,true);
+// On first entry only, reveal the cogito-T heading just above the footer.
+// Derive the offset from actual layout, including desktop fit scale and iOS chrome.
+let entryAlignPending=true;
+function finishEntryAlign(){entryAlignPending=false}
+function alignEntryHeading(){
+ if(!entryAlignPending||current!==0||pages[0]===cover)return;
+ const a=pages[0],h=a.querySelector('h2');
+ if(!h||!a.clientHeight)return;
+ const ar=a.getBoundingClientRect(),hr=h.getBoundingClientRect(),scale=ar.height/a.clientHeight;
+ if(!scale)return;
+ const desired=Math.max(0,Math.ceil(a.scrollTop+(hr.bottom-ar.bottom)/scale+8));
+ if(Math.abs(a.scrollTop-desired)>1)a.scrollTop=desired;
+}
+for(const type of ['pointerdown','touchstart','wheel','keydown'])window.addEventListener(type,finishEntryAlign,{once:true,capture:true,passive:true});
+window.addEventListener('resize',alignEntryHeading);
+vv?.addEventListener('resize',alignEntryHeading);
+alignEntryHeading();
+requestAnimationFrame(alignEntryHeading);
+document.fonts?.ready.then(alignEntryHeading);
+setTimeout(finishEntryAlign,1500);
 </script></html>
