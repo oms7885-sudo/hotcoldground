@@ -33,14 +33,37 @@ footer{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--home-gap,0px))}
 }
 @media (max-width:359px){main{--side:9vw}footer{grid-template-columns:36% 1fr auto;padding-inline:8px;font-size:10px}}
 
+
+.eq{font:italic 26px/1.25 'Times New Roman',serif;letter-spacing:0;text-align:center;margin:38px auto;white-space:nowrap;font-style:normal}
+.eq sub{font-size:55%;font-style:italic;margin-right:2px}
+.position{display:flex;align-items:center;justify-content:center;gap:12px}
+.matrix{display:grid;grid-template-columns:repeat(3,24px);font:24px/1.12 Arial;padding:3px 12px;background:linear-gradient(currentColor,currentColor) left top/7px 1px,linear-gradient(currentColor,currentColor) right top/7px 1px,linear-gradient(currentColor,currentColor) left bottom/7px 1px,linear-gradient(currentColor,currentColor) right bottom/7px 1px;background-repeat:no-repeat;border-inline:1px solid}
+.pair{font:400 16px/1.6 Arial;text-align:left;width:fit-content}
+.pair span{display:block}.pair i{font:italic 24px Georgia}
+h3,.lesson{font:400 12px/1.25 Arial;letter-spacing:0}
+h3{margin:38px 0 0;border-top:1px solid;padding-top:7px}
+.lesson{background:#f7f7f5}
+.lesson svg{width:100%;display:block}
+.lesson div{position:absolute;bottom:0;inset-inline:12px;display:flex;align-items:center;justify-content:space-between;height:40px}
+.lesson button{text-align:right;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:360px){.eq:not(.pair){font-size:22px}}
 </style>
 <main aria-label="Project gallery"></main>
 <footer><div id="progress"></div><div class="identity"><span>HOT</span> <span>COLD</span> <span>GROUND</span></div>
 <div id="project" aria-live="polite"><div id="title"></div><small id="kind"></small></div>
 <aside></aside><nav><button id="prev" aria-label="Previous project">Previous</button><span id="count"></span><button id="next" aria-label="Next project">Next</button></nav></footer>
-<script src="content.js"></script>
+<script src="content.js?v=cogito4"></script>
 <script>
 const q=s=>document.querySelector(s),rail=q('main'),num=n=>String(n).padStart(2,'0');
+const lesson=`<figure class="lesson">
+<svg viewBox="0 0 310 310" role="img" aria-label="Tic-tac-toe drill. Crosses on 1 and 2, ring on 7.">
+<path d="M41 28h-9v224h9 M269 28h9v224h-9" stroke="currentColor" stroke-width="1.3" fill="none"/>
+${Array.from({length:9},(_,j)=>`<g transform="translate(${79+j%3*76} ${64+Math.floor(j/3)*76})">
+<text x="-29" y="-21" font-size="9" fill="#777">${j+1}</text>
+${j<2?'<path d="M-17 -17L17 17M17 -17L-17 17" stroke="currentColor" stroke-width="4"/>':j===6?'<circle r="20" fill="none" stroke="currentColor" stroke-width="4"/>':'<circle r="1.6"/>'}</g>`).join('')}
+<circle id="choice" cx="155" cy="140" r="19" fill="#f43e1e"/>
+</svg>
+<div><span id="status" aria-live="polite"></span><button id="train">Train one step</button></div></figure>`;
 const pages=projects.map((p,i)=>{
 const a=document.createElement('article');a.setAttribute('aria-label',p.title);
 const fig=([src,caption])=>{
@@ -50,12 +73,22 @@ return '<figure><img draggable="false" alt="'+p.title+' — '+label+'" src="'+sr
 };
 const bottom=i===2?p.photos.filter(([src])=>src==='descartes-portrait.webp'):[];
 const top=p.photos.filter(item=>!bottom.includes(item));
-a.innerHTML=top.map(fig).join('')+'<section><div><h2>'+p.title+'</h2>'+p.description.split(/(?<=light\.) |(?<=edges\.) |(?<=cell\.) |(?<=learns\.) /).map(t=>'<p>'+t+'</p>').join('')+'</div></section>'+bottom.map(fig).join('');
+a.innerHTML=(p.drill?lesson:'')+top.map(fig).join('')+'<section><div><h2>'+p.title+'</h2><p>'+p.description+'</p>'+(p.story||'')+'</div></section>'+bottom.map(fig).join('');
 rail.append(a);a.onscroll=()=>{if(a===pages[current])updateBar()};return a
 });
-let current=1;
+let current=1,step=0;
+function drawLesson(){
+ // Illustrative scores in knob steps. Center wins ties.
+ const block=8+2*step,center=14-step,won=block>center;
+ q('#choice').setAttribute('cx',won?231:155);
+ q('#choice').setAttribute('cy',won?64:140);
+ q('#status').textContent='Trial '+num(step+1)+'  /  '+(won?'3 blocks':'5 takes center');
+ q('#train').textContent=won?'Reset example':'Train one step';
+}
+q('#train').onclick=()=>{if(pages[current].contains(q('#train'))){step=8+2*step>14-step?0:step+1;drawLesson()}};
+drawLesson();
 function updateBar(){let a=pages[current];q('#progress').style.width=100*(a.scrollTop+a.clientHeight)/a.scrollHeight+'%'}
-function show(i){current=i;let p=projects[i];q('#title').textContent=p.title;q('#kind').textContent=p.type;q('aside').innerHTML=[['50 × 50 mm','2 layers, FR-4','2026'],['3U × 16HP, FR4','+12 V, 55 mA typ.','−12 V, 25 mA typ.'],['100 × 118 mm','2 layers, FR4, ENIG','Power via cogito-T']][i].join('<br>');q('#count').textContent=num(i+1)+' / '+num(pages.length);updateBar()}
+function show(i){current=i;let p=projects[i];q('#title').textContent=p.title;q('#kind').textContent=p.type;q('aside').innerHTML=[['50 × 50 mm','2 layers, FR-4','2026'],['3U × 16HP, FR4','+12 V, 55 mA typ.','−12 V, 25 mA typ.'],['100 × 118 mm','2 layers, FR4, ENIG','Power via cogito-T'],['cogito-T + cogito-D','Manual training','Blocking drill']][i].join('<br>');q('#count').textContent=num(i+1)+' / '+num(pages.length);updateBar()}
 const offset=n=>'translateX('+n*100+'%)';
 let switching=false;
 function go(i,instant=false){
@@ -68,23 +101,18 @@ function go(i,instant=false){
   page.style.transform=offset(slot);
   if(animate)running.push(page.animate([{transform:offset(slot+dir)},{transform:offset(slot)}],{duration:270,easing:'cubic-bezier(.22,.65,.3,1)'}).finished);
  }
- // Keep the outgoing edge visible while it wraps around to the opposite side.
- let edge;
- if(animate){
-  const outgoing=pages[(current-dir+n)%n];
-  edge=outgoing.cloneNode(true);edge.inert=true;edge.setAttribute('aria-hidden','true');
-  rail.append(edge);edge.scrollTop=outgoing.scrollTop;slide(edge,-2*dir);
- }
+ const left=dir>0?2:1;
  pages.forEach((page,k)=>{
-  const slot=(k-i+1+n)%n-1;
+  const slot=(k-i+left+n)%n-left;
   page.classList.toggle('active',slot===0);
   page.dataset.slot=slot;
+  const train=page.querySelector('#train');if(train){train.tabIndex=slot===0?0:-1;train.style.pointerEvents=slot===0?'auto':'none'}
   slide(page,slot);
  });
  show(i);
- if(edge){
+ if(animate){
   switching=true;
-  Promise.allSettled(running).then(()=>{edge.remove();switching=false});
+  Promise.allSettled(running).then(()=>{switching=false});
  }
 }
 q('#prev').onclick=()=>go(current-1);q('#next').onclick=()=>go(current+1);
@@ -97,7 +125,7 @@ rail.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0){drag=null;return}
  const a=e.target.closest("article")||pages[current];
  drag={slot:Number(a.dataset.slot),id:e.pointerId,x:e.clientX,y:e.clientY,top:a.scrollTop,a,mouse:e.pointerType==='mouse',axis:null,scale:rail.getBoundingClientRect().width/rail.clientWidth};
- if(drag.mouse)rail.setPointerCapture(e.pointerId);
+ if(drag.mouse&&!e.target.closest("button"))rail.setPointerCapture(e.pointerId);
 });
 function motion(e){
  const d=drag;if(!d||d.id!==e.pointerId)return;

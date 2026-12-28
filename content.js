@@ -5,12 +5,31 @@ const projects = [
  photos:[['white-pcb-plate.webp','01 / Top side, white solder mask.']]},
  {title:'cogito-T',type:'Eurorack module',cover:'cogito-t-front-plate.webp',tag:false,up:1,side:'cogito-t-side-plate.webp',note:'below',
  specsSide:[['Format','3U × 16HP, FR4'],['Current draw','+12 V: 55 mA typ.','−12 V: 25 mA typ.']],
- noteText:'A tic-tac-toe board that thinks in voltage. The pad where it would play next glows from within: no chip, no code, only resistors, comparators and light.',
- description:'cogito-T is a tic-tac-toe board that thinks in voltage. Set the game on its 3×3 grid of switches, and the pad where it would play next glows softly from within. There is no chip and no code inside, only resistors, comparators and light. Its judgment lives in MIND, a companion board shaped like a bust of Descartes, linked by a ribbon named PINEAL. Five knobs on MIND set how much the machine cares about winning, blocking, the center, the corners and the edges. You teach it by hand: when it picks a bad move, turn a knob one step, just as Rosenblatt\'s first perceptrons learned. Within a few dozen games it stops losing when it moves first. It never quite learns to see a fork, and that limit is part of its charm. WIN and BLOCK gates and a MOVE CV send each decision out to the rest of your rack. It runs on standard ±12 V.',
+ description:'Nine switches hold a game of tic-tac-toe. Set each one to × for you, ○ for cogito, or leave it in the middle for an empty square.',
+ story:`
+ <div class="eq position" aria-label="Two crosses at the top left and top middle, one ring at the bottom left"><i>B</i> = <span class="matrix"><span>×</span><span>×</span><span>·</span><span>·</span><span>·</span><span>·</span><span>○</span><span>·</span><span>·</span></span></div>
+ <p>Read the top row. One more cross would win the game. Will cogito see it?</p>
+ <p>The switches send the position to cogito-D through the PINEAL ribbon. Its reply lights one pad. In the rack, WIN and BLOCK are gates, and MOVE carries the chosen square as a voltage.</p>`,
  photos:[['cogito-t-front-plate.webp','01 / Front panel.'],['cogito-t-side-plate.webp','02 / Side view, board behind the panel.']]},
  {title:'cogito-D',type:'Analog Neural Board',cover:'mind-routing-sq-small.webp',tag:false,upPhone:1,extra:['cogito-d-plate.webp','descartes-portrait-sq-small.webp'],note:'below',noteRows:2,specsCorner:true,
  specsSide:[['Size','100 × 118 mm'],['PCB','2-layer FR4, ENIG'],['Power','From cogito-T']],
- noteText:['cogito-D is the mind of cogito. Cut in the outline of a bust of René Descartes and left bare, it reads the game sent from cogito-T and weighs every empty cell. Eight lines are checked for a win or a block, and analog','summers turn the answers into a score for each cell. Five knobs in the head, WIN, BLOCK, CENTER, CORNER and EDGE, are the network\'s only weights. Turn one a single step and the machine changes its mind. A 26-pin ribbon named PINEAL joins it to the body.'],
- description:'cogito-D is the mind of cogito. Cut in the outline of a bust of René Descartes and left bare, with no case, it reads the game sent from cogito-T and weighs every empty cell. Eight lines are checked for a win or a block, and analog summers turn the answers into a score for each cell. Five knobs sit in the head: WIN, BLOCK, CENTER, CORNER and EDGE. They are the network\'s only weights, and the only thing it ever learns. Turn one a single step and the machine changes its mind. A 26-pin ribbon named PINEAL joins it to the body, after the gland where Descartes believed mind and body met. Black solder mask, white lines, and every trace on show.',
+ description:'Inside the outline of René Descartes, an analog perceptron checks eight lines for a win or a threat. Each empty square gets a score.',
+ story:`
+ <div class="eq"><i>s</i><sub>i</sub> = <i>w</i><sub>W</sub><i>W</i><sub>i</sub> + <i>w</i><sub>B</sub><i>B</i><sub>i</sub> + <i>b</i><sub>i</sub></div>
+ <p>WIN and BLOCK give weight to the lines a move would complete or cut short. Three more knobs set the bias for a center, corner or edge.</p>
+ <div class="eq pair"><span><i>s</i>₃ = BLOCK + CORNER</span><span><i>s</i>₅ = CENTER</span></div>
+ <p>With two crosses across the top, the upper right corner can stop a win. If the center scores higher, cogito plays there instead.</p>
+ <p>A ribbon called PINEAL connects this mind to its body, cogito-T. Descartes imagined the two met in the pineal gland.</p>`,
  photos:[['cogito-d-plate.webp','01 / The finished board: black solder mask, white lines.'],['descartes-portrait.webp','02 / René Descartes, after Frans Hals.']]},
+ {title:'cogito-How to play',type:'Training guide',photos:[],drill:true,
+ description:'Set × on squares 1 and 2, and ○ on 7. Leave the other switches centered. The red dot shows where cogito would play.',
+ story:`
+ <h3>01 &nbsp; Read the mistake</h3>
+ <p>If square 5 lights up, you can win on 3. Keep the switches exactly where they are.</p>
+ <h3>02 &nbsp; Turn three knobs</h3>
+ <p>Raise BLOCK and CORNER one step each. Lower CENTER by one. Leave WIN and EDGE alone.</p>
+ <div class="eq"><i>w</i>′ = <i>w</i> + <i>η</i> ( <i>φ</i>₃ − <i>φ</i>₅ )</div>
+ <p>Each step rewards what square 3 offers and takes a little weight away from 5. Repeat until the light moves to 3.</p>
+ <h3>03 &nbsp; Play it back</h3>
+ <p>Move the whole position a quarter turn. Does cogito still block? A correct move needs no adjustment. The knobs stay where you leave them. That’s the memory.</p>`},
 ];
