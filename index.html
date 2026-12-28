@@ -96,7 +96,7 @@ cover.querySelector('.top').onclick=()=>cover.scrollTo({top:0,behavior:matchMedi
 cover.onscroll=()=>{if(pages[current]===cover)updateBar()};
 rail.append(cover);
 pages.push(cover);
-let current=pages.indexOf(cover),step=0;
+let current=0,step=0;
 function drawLesson(){
  // Illustrative scores in knob steps. Center wins ties.
  const block=8+2*step,center=14-step,won=block>center;
