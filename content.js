@@ -77,10 +77,6 @@ const update=plate(147,'One step changes WIN, BLOCK, CENTER, CORNER and EDGE by 
   return txt(11,y+5,italic(t),16)+wire(`M28 ${y}H125`)+(i===1||i===3?gate(58,y,'+'):i===2?gate(97,y,'−'):'')+txt(157,y+5,italic(['w','b + η','c − η','k + η','e'][i]),16)
  }).join('')+txt(220,91,italic('Δw = η'),17)+matrix(257,29,[[0],[1],['−1'],[1],[0]],35,23,16));
 const projects = [
- {title:'White PCB v1',type:'Board design',cover:'white-pcb-plate.webp',tag:false,note:true,specs:[['Year','2026'],['Size','50 × 50 mm'],['Layers','2, FR-4']],
- noteText:['A white board with the hot cold ground mark set in the silkscreen. Pin headers run along','every edge, with two push buttons for 5V and reset between them.'],
- description:'A white board with the hot cold ground mark set in the silkscreen. Pin headers run along every edge, with two push buttons for 5V and reset between them.',
- photos:[['white-pcb-plate.webp','01 / Top side, white solder mask.']]},
  {title:'cogito-T',type:'Eurorack module',cover:'cogito-t-front-plate.webp',tag:false,up:1,side:'cogito-t-side-plate.webp',note:'below',
  specsSide:[['Format','3U × 16HP, FR4'],['Current draw','+12 V: 55 mA typ.','−12 V: 25 mA typ.']],
  description:'Each switch on cogito-T has three positions. A cross is yours, a ring belongs to cogito, and the middle leaves the square empty.',
@@ -117,4 +113,8 @@ const projects = [
  <p>Each step rewards what square 3 offers and takes a little weight away from 5. Repeat until the light moves to 3.</p>
  <h3>03 &nbsp; Play it back</h3>
  <p>Move the whole position a quarter turn. Does cogito still block? A correct move needs no adjustment. The knobs stay where you leave them. That’s the memory.</p>`},
+ {title:'White PCB v1',type:'Board design',cover:'white-pcb-plate.webp',tag:false,note:true,specs:[['Year','2026'],['Size','50 × 50 mm'],['Layers','2, FR-4']],
+ noteText:['A white board with the hot cold ground mark set in the silkscreen. Pin headers run along','every edge, with two push buttons for 5V and reset between them.'],
+ description:'A white board with the hot cold ground mark set in the silkscreen. Pin headers run along every edge, with two push buttons for 5V and reset between them.',
+ photos:[['white-pcb-plate.webp','01 / Top side, white solder mask.']]},
 ];

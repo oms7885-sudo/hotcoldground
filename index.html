@@ -22,7 +22,7 @@ button:hover,button:focus-visible{text-decoration:underline;text-underline-offse
 #next{text-align:right}#count{text-align:right;font-variant-numeric:tabular-nums}
 #project{grid-column:1;grid-row:2}aside{grid-column:2;grid-row:2}
 #count{grid-column:3;grid-row:2}small{font:inherit;display:block}
-#progress{position:absolute;top:0;height:1px;background:#333;left:0}
+#progress{display:none}
 html{height:100%;overflow:hidden;background:white;-webkit-text-size-adjust:100%}
 body{width:100%;height:var(--visible-height,100dvh);background:white;--pad:16px}
 footer{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--home-gap,0px))}
@@ -53,14 +53,13 @@ h3{margin:38px 0 0;border-top:1px solid;padding-top:7px}
 .contact .email{left:35%;top:27%;width:60%;height:12%}
 .contact .top{right:1%;top:69%;width:29%;height:16%}
 .cover:not(.active) .contact{pointer-events:none}
-body.on-cover footer{grid-template-rows:24px 0 18px}
 .on-cover #project,.on-cover aside,.on-cover #count{display:none}
 </style>
 <main aria-label="Project gallery"></main>
 <footer><div id="progress"></div><div class="identity"><span>HOT</span> <span>COLD</span> <span>GROUND</span></div>
 <div id="project" aria-live="polite"><div id="title"></div><small id="kind"></small></div>
 <aside></aside><nav><button id="prev" aria-label="Previous project">Previous</button><span id="count"></span><button id="next" aria-label="Next project">Next</button></nav></footer>
-<script src="content.js?v=cogito-plates-3"></script>
+<script src="content.js?v=cogito-first-1"></script>
 <script>
 const q=s=>document.querySelector(s),rail=q('main'),num=n=>String(n).padStart(2,'0');
 const lesson=`<figure class="lesson">
@@ -79,7 +78,7 @@ src=src.replace('descartes-portrait.webp','descartes-portrait-sq-small.webp');
 const label=caption.split(' / ')[1];
 return '<figure><img draggable="false" alt="'+p.title+' — '+label+'" src="'+src+'"></figure>'
 };
-const bottom=i===2?p.photos.filter(([src])=>src==='descartes-portrait.webp'):[];
+const bottom=p.title==='cogito-D'?p.photos.filter(([src])=>src==='descartes-portrait.webp'):[];
 const top=p.photos.filter(item=>!bottom.includes(item));
 a.innerHTML=(p.drill?lesson:'')+top.map(fig).join('')+'<section><div><h2>'+p.title+'</h2><p>'+p.description+'</p>'+(p.story||'')+'</div></section>'+bottom.map(fig).join('');
 rail.append(a);a.onscroll=()=>{if(a===pages[current])updateBar()};return a
@@ -87,7 +86,7 @@ rail.append(a);a.onscroll=()=>{if(a===pages[current])updateBar()};return a
 const cover=document.createElement('article');
 cover.className='cover';
 cover.setAttribute('aria-label','Hot Cold Ground');
-cover.innerHTML=`<img src="cover-matrix.webp" width="1230" height="1845" alt="Hot Cold Ground — vertical letter matrix" fetchpriority="high">
+cover.innerHTML=`<img src="cover-matrix-swiss.webp" width="1230" height="1845" alt="hot cold ground — Swiss matrix, electronic instruments and design" fetchpriority="high">
 <div class="contact">
 <img src="cover-contact.png?v=white" width="1170" height="1548" alt="Contact — Myeong Suk Oh, Seoul, Korea. Circuit design, PCB layout, schematics, connector drawings, enclosures, product sketches, prototypes and ideas. © 2026 Hot Cold Ground.">
 <a class="social" href="https://www.instagram.com/0pqrstp/" target="_blank" rel="noopener" aria-label="Instagram @0pqrstp"></a>
@@ -119,7 +118,7 @@ function show(i){current=i;
   updateBar();
   return;
  }
- let p=projects[i];q('#title').textContent=p.title;q('#kind').textContent=p.type;q('aside').innerHTML=[['50 × 50 mm','2 layers, FR-4','2026'],['3U × 16HP, FR4','+12 V, 55 mA typ.','−12 V, 25 mA typ.'],['100 × 118 mm','2 layers, FR4, ENIG','Power via cogito-T'],['cogito-T + cogito-D','Manual training','Blocking drill']][i].join('<br>');q('#count').textContent=num(i+1)+' / '+num(projects.length);updateBar()}
+ let p=projects[i];q('#title').textContent=p.title;q('#kind').textContent=p.type;q('aside').innerHTML=({'White PCB v1':['50 × 50 mm','2 layers, FR-4','2026'],'cogito-T':['3U × 16HP, FR4','+12 V, 55 mA typ.','−12 V, 25 mA typ.'],'cogito-D':['100 × 118 mm','2 layers, FR4, ENIG','Power via cogito-T'],'cogito-How to play':['cogito-T + cogito-D','Manual training','Blocking drill']}[p.title]||[]).join('<br>');q('#count').textContent=num(i+1)+' / '+num(projects.length);updateBar()}
 const offset=n=>'translateX('+n*100+'%)';
 let switching=false;
 function go(i,instant=false){
