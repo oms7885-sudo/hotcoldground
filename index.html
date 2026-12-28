@@ -1,327 +1,128 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ececea">
-<title>Hot Cold Ground — Electronics Archive</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hot Cold Ground — Projects</title>
 <style>
-@font-face{font-family:Grotesk;font-weight:100 900;src:url(type.woff2) format("woff2");font-display:swap}
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--g:clamp(15px,1.25vw,28px);--cols:6;--paper:#eeefec;--hi:#c2ff87;--dot:rgba(12,13,10,.26);--black:#0d0e0b;color:var(--black);background:var(--paper);font:480 clamp(15px,1.15vw,21px)/1.12 Grotesk,Arial,sans-serif;letter-spacing:-.026em;scroll-behavior:smooth}
-::selection{background:var(--hi);color:black}
-button,a{color:inherit;font:inherit;text-align:left;letter-spacing:inherit;border:0;cursor:pointer;background:none;text-decoration:none;touch-action:manipulation}
-button:focus-visible,a:focus-visible{outline:2px solid;outline-offset:2px}
-.screen,.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--g);padding:var(--g);position:relative}
-.screen{height:100vh;height:100svh;min-height:520px;isolation:isolate;overflow:hidden}
-.grid{position:absolute;inset:0;z-index:1;pointer-events:none}
-.grid .v,.grid .h{position:relative}
-.grid .v{grid-row:1/-1;border-inline:1px dotted var(--dot)}
-.grid .h{grid-column:1/-1;border-block:1px dotted var(--dot)}
-.hero{background:#bababa}
-.stage{position:absolute;inset:0;overflow:hidden}
-.photo{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04) brightness(.90);display:block;transition:filter .45s}
-#pins:checked ~ .stage .photo{filter:grayscale(0)}
-header{position:absolute;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));inset:var(--g) var(--g) auto;gap:var(--g);z-index:3;align-items:start}
-header>*{padding:0 2px}
-header>a,header>button{display:flex;justify-content:space-between;align-items:flex-start;min-height:42px}
-header>a:hover,header>button:hover,.toggle:hover{text-decoration:underline;text-underline-offset:3px}
-.arrow{display:inline-block;width:.72em;height:.72em;vertical-align:middle;stroke:currentColor;stroke-width:1.6;fill:none;margin-top:.15em}
-h1{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-55%);font-size:8.3vw;line-height:.95;font-weight:510;color:var(--hi);text-align:center;letter-spacing:-.05em;pointer-events:none;transition:opacity .25s}
-#pins:checked ~ h1{opacity:0}
-.toggle{position:relative;z-index:3;grid-row:3;align-self:end}
-.toggle{grid-column:6;display:flex;align-items:center;justify-content:space-between;min-height:45px;margin-bottom:-12px}
-.square{width:13px;height:13px;border:1.2px solid;display:inline-block}
-#pins:checked ~ .toggle .square{background:var(--black);box-shadow:inset 0 0 0 2px var(--hi)}
-.back:hover,.dialogclose:hover{background:var(--hi)}
-.labels{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2;transition:opacity .25s}
-#pins:checked ~ .labels{opacity:1}
-.pin{position:absolute;display:flex;align-items:center;transform:translateY(-50%);font-size:clamp(14px,1.2vw,23px);white-space:nowrap;color:black}
-.pin b{font-weight:500;background:var(--hi);padding:.32em .55em}
-.pin:before{content:"";width:var(--lead,10vw);border-top:1px solid var(--hi)}
-.pin:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--hi);position:absolute;left:-4.5px}
-.pin.left{flex-direction:row-reverse;transform:translate(-100%,-50%)}
-.pin.left:after{left:auto;right:-4.5px}
-:root{--project-paper:#f9f9f8}
-#work{height:auto;min-height:0;background:var(--paper)}
-/* Contact shares the grid and occupies the last three rows, four on phones. */
-#work::before{content:"";position:absolute;inset:0;grid-row:1 / -4;background:var(--project-paper);pointer-events:none;z-index:0}
-@media(max-width:812px){#work::before{grid-row-end:-5}}
-#items,#page:has(figure){--paper:var(--project-paper)}
-#items .project .pic{background:var(--project-paper)}
-#work{scroll-margin-top:calc(24px + var(--sat,0px))}.ios #work{scroll-margin-top:calc(30px + var(--sat,0px))} /* Projects lands with its heading just under the lowered menu strip */
-#work>*:not(.grid){z-index:2}
-#work h2,.back{grid-row:1;align-self:start}
-#work h2{grid-column:1/3;font-size:clamp(36px,5.5vw,110px);letter-spacing:-.05em;line-height:.95;font-weight:500}
-.back{grid-column:6;justify-self:end;display:flex;gap:16px;min-height:42px;align-items:center;padding:0 10px}
-.project{display:block;position:relative;min-height:0}
-.project .pic{position:absolute;inset:0;overflow:hidden;background:#ddd}
-.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.project:hover .pic:not(.measured) img{transform:scale(1.055)}
-.project:hover .caption{background:var(--hi)}
-.caption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:baseline;padding:4px 6px 5px;background:var(--paper)}
-.pic img[src*="schematic"]{object-position:30% 45%}
+@font-face{font-family:G;src:url(type.woff2);font-weight:100 900}
+@font-face{font-family:M;src:url(PN_zRfy9qWD8fEagAPg9pTk.woff2)}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;color:#111;font:450 1rem/1.25 G,Arial,sans-serif;letter-spacing:-.022em;overflow:hidden}
+main{flex:1;min-height:0;position:relative;overflow:hidden;background:#f9f9f8;--side:40px;touch-action:pan-y pinch-zoom}
+article{position:absolute;inset:0 var(--side);overflow:hidden auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:white}
+article:not(.active){cursor:pointer}
+::-webkit-scrollbar{display:none}
+figure,section{margin:0;position:relative}
+figure{width:100%;aspect-ratio:1;overflow:hidden;user-select:none;-webkit-user-select:none}
+img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+figure.full figcaption{background:#fff;padding:2px 5px;max-width:calc(100% - 24px)}
+figcaption{position:absolute;left:var(--pad);bottom:16px;font-size:.875rem;display:flex;gap:16px;align-items:center}
+section{padding:16px var(--pad);background:white}section div{max-width:44rem}section h2{margin:0}p{font-size:1.25rem;line-height:1.18;margin:.85em 0}h2{font:normal .9rem M}
+:root{--pad:clamp(16px,2vw,38px)}
+@font-face{font-family:Archive;src:url(figtree-variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+footer,figcaption{font:430 .75rem/.9375rem Archive,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.005em;color:#202020}
+figcaption{left:12px;bottom:12px;gap:12px;max-width:calc(100% - 24px);align-items:baseline}figcaption span{white-space:nowrap}
+footer{flex:none;position:relative;display:grid;grid-template-columns:34% 1fr auto;grid-template-rows:30px 45px 22px;align-items:start;background:#fff;padding:0 12px 7px}
+.identity{grid-area:3 / 1 / 4 / -1;align-self:end;display:grid;grid-template-columns:34% 1fr auto;grid-template-columns:subgrid}
+.identity span:last-child{justify-self:end}
+#prev{grid-area:1 / 2}#next{grid-area:1 / 3}
+nav{display:contents}
+button{align-self:center;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;min-height:44px;min-width:48px;text-align:left;touch-action:manipulation}
+button:hover,button:focus-visible{text-decoration:underline;text-underline-offset:3px}
+#next{text-align:right}#count{text-align:right;font-variant-numeric:tabular-nums}
+#project{grid-column:1;grid-row:2}aside{grid-column:2;grid-row:2}
+#count{grid-column:3;grid-row:2}small{font:inherit;display:block}
+#progress{position:absolute;top:0;height:1px;background:#333;left:0}
+html{height:100%;overflow:hidden;background:#e3e3e3}
+body{position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;transform:scale(var(--fit,1));background:white;--pad:16px}
 
-#items{display:contents}
-#items .project{z-index:2}
-dialog{border:0;max-width:none;max-height:none;width:100%;height:100%;padding:var(--g);color:var(--black);background:var(--paper);overflow:auto;overscroll-behavior:contain}
-body:has(dialog[open]){overflow:hidden}
-dialog[open]{animation:rise .32s ease-out}
-@keyframes rise{from{transform:translateY(5%);opacity:0}}
-.dialogclose{display:flex;align-items:center;justify-content:space-between;gap:2em;border:0;padding:12px 16px;position:sticky;top:0;z-index:2;margin-left:auto;background:var(--paper)}
-article{margin-top:3rem;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--g)}
-article>*{border-block:1px dotted var(--dot);padding-block:10px}
-article h2{grid-column:1/-1;font-size:clamp(48px,8vw,164px);line-height:.94;letter-spacing:-.05em;font-weight:490;padding-bottom:.23em}
-article .small{grid-column:1/3}
-article p{grid-column:3/6;font-size:clamp(22px,2.5vw,54px);letter-spacing:-.043em;line-height:1.08;padding-bottom:1em}
-article figure{grid-column:3/-1}
-article img{width:100%;display:block;max-height:78svh;object-fit:contain;object-position:left}
-article figcaption{padding-top:10px}
-figure button{cursor:zoom-in;display:block;width:100%}
-#light{background:#121212;color:white}
-#light .dialogclose{background:black}
-#light img{display:block;margin:auto;max-width:100%;max-height:calc(100svh - 100px);cursor:zoom-in}
-#light img.zoomed{max-width:none;max-height:none;width:max(145vw,1280px);cursor:zoom-out}
-@media(max-width:812px){
- :root{--cols:3;--g:14px;font-size:15px}
- header>a,header>button{gap:5px;justify-content:space-between}
- h1{font-size:12.25vw;letter-spacing:-.05em}
- .toggle{grid-column:3;margin-bottom:56px;min-height:44px;gap:4px}
- .back{grid-column:3;gap:6px;padding:0 1px;align-items:flex-start}
- .caption{font-size:14px}
- article p,article figure,article .small{grid-column:1/-1}
- .pin{font-size:12px}
+</style>
+<main aria-label="Project gallery"></main>
+<footer><div id="progress"></div><div class="identity"><span>HOT</span> <span>COLD</span> <span>GROUND</span></div>
+<div id="project" aria-live="polite"><div id="title"></div><small id="kind"></small></div>
+<aside></aside><nav><button id="prev" aria-label="Previous project">Previous</button><span id="count"></span><button id="next" aria-label="Next project">Next</button></nav></footer>
+<script src="content.js"></script>
+<script>
+const q=s=>document.querySelector(s),rail=q('main'),num=n=>String(n).padStart(2,'0');
+const pages=projects.map((p,i)=>{
+const a=document.createElement('article');a.setAttribute('aria-label',p.title);
+const list=i===2?[p.photos[1],p.photos[0],p.photos[2]]:p.photos;
+a.innerHTML=list.map(([src,caption],j)=>{
+src=src.replace('mind-routing.webp','mind-routing-sq-small.webp').replace('descartes-portrait.webp','descartes-portrait-sq-small.webp');
+const label=caption.split(' / ')[1];
+return '<figure class="'+(i===2&&j>0?'full':'')+'"><img draggable="false" alt="'+p.title+' — '+label+'" src="'+src+'"><figcaption><span>'+num(j+1)+' / '+num(list.length)+'</span>'+label+'</figcaption></figure>'
+}).join('')+'<section><div><h2>'+p.title+'</h2>'+p.description.split(/(?<=light\.) |(?<=edges\.) |(?<=cell\.) |(?<=learns\.) /).map(t=>'<p>'+t+'</p>').join('')+'</div></section>';
+rail.append(a);a.onscroll=()=>{if(a===pages[current])updateBar()};return a
+});
+let current=1;
+function updateBar(){let a=pages[current];q('#progress').style.width=100*(a.scrollTop+a.clientHeight)/a.scrollHeight+'%'}
+function show(i){current=i;let p=projects[i];q('#title').textContent=p.title;q('#kind').textContent=p.type;q('aside').innerHTML=[['50 × 50 mm','2 layers, FR-4','2026'],['3U × 16HP, FR4','+12 V, 55 mA typ.','−12 V, 25 mA typ.'],['100 × 118 mm','2 layers, FR4, ENIG','Power via cogito-T']][i].join('<br>');q('#count').textContent=num(i+1)+' / '+num(pages.length);updateBar()}
+const offset=n=>'translateX('+n*100+'%)';
+let switching=false;
+function go(i,instant=false){
+ if(switching)return;
+ const dir=Math.sign(i-current),n=pages.length;
+ i=(i+n)%n;
+ const animate=!instant&&dir&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const running=[];
+ function slide(page,slot){
+  page.style.transform=offset(slot);
+  if(animate)running.push(page.animate([{transform:offset(slot+dir)},{transform:offset(slot)}],{duration:270,easing:'cubic-bezier(.22,.65,.3,1)'}).finished);
+ }
+ // Keep the outgoing edge visible while it wraps around to the opposite side.
+ let edge;
+ if(animate){
+  const outgoing=pages[(current-dir+n)%n];
+  edge=outgoing.cloneNode(true);edge.inert=true;edge.setAttribute('aria-hidden','true');
+  rail.append(edge);edge.scrollTop=outgoing.scrollTop;slide(edge,-2*dir);
+ }
+ pages.forEach((page,k)=>{
+  const slot=(k-i+1+n)%n-1;
+  page.classList.toggle('active',slot===0);
+  page.dataset.slot=slot;
+  slide(page,slot);
+ });
+ show(i);
+ if(edge){
+  switching=true;
+  Promise.allSettled(running).then(()=>{edge.remove();switching=false});
+ }
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.pin.left.up{flex-direction:column-reverse;transform:translate(-50%,-100%)}.pin.left.up:before{width:0;height:var(--lead);border-left:1px solid var(--hi)}.pin.left.up:after{left:calc(50% - 4.5px);bottom:-4px}.stage{cursor:crosshair}#pins:checked ~ h1{visibility:hidden}
-
-.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(241,241,239,.72),transparent 16%,transparent 84%,rgba(240,240,238,.32))}
-#pins:not(:checked) ~ .stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 43% 21% at 54% 50%,#0005,transparent)}
-h1{text-shadow:0 1px 3px #0002}
-@media(max-width:812px){#pins:not(:checked) ~ .stage:before{background:radial-gradient(ellipse 74% 16% at 55% 50%,#0006,transparent)}.stage:after{background:linear-gradient(0deg,#efefefe0,transparent 26%,transparent 86%,#efefef55)}}
-@media(max-width:360px){header{font-size:14px}.toggle{font-size:13px}}
-.pic img[src*="shot-pcb"]{transform:scale(1.12)}
-.project:hover .pic img[src*="shot-pcb"]{transform:scale(1.18)}
-#pins{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-/* cover: the field and the statement only; one click brings in the menu and the intro */
-.toggle{display:none}
-header,.hero .grid{transition:opacity .5s .15s,visibility 0s}
-.cover header,.cover .hero .grid{opacity:0;visibility:hidden;transition:none}
-.cover{overflow:hidden}.cover #work{display:none}
-.enter{position:absolute;inset:0;z-index:5;cursor:pointer;background:none}
-.enter:focus-visible{outline:2px solid var(--hi);outline-offset:-6px}
-body:not(.cover) .enter{display:none}
-body:not(.cover) .stage{cursor:default}
-.toggle{cursor:pointer;touch-action:manipulation}
-#pins:focus-visible ~ .toggle{outline:2px solid}
-#pins:checked ~ .toggle span:first-child,#pins:not(:checked) ~ .toggle span:nth-child(2){display:none}
-#pins:not(:checked) ~ .labels{visibility:hidden}
-.labels{container-type:size}
-.pin{--w:max(100cqw,152.174cqh);--h:max(100cqh,65.714cqw);--lead:clamp(55px,10.5cqw,150px);left:calc(50% - var(--x)*var(--w));top:calc(50% - var(--y)*var(--h))}
-.pin:first-child{--x:.198;--y:.105}
-.pin:nth-child(2){--x:.11;--y:.155}
-.pin:nth-child(3){--x:.153;--y:.033}
-@media(max-aspect-ratio:9/10){
-.pin{--w:max(100cqw,53.778cqh);--h:max(100cqh,185.95cqw)}
-.pin:first-child{--x:.298;--y:.154}
-.pin:nth-child(2){--x:.095;--y:.16}
-.pin:nth-child(3){--x:.233;--y:.084}
+q('#prev').onclick=()=>go(current-1);q('#next').onclick=()=>go(current+1);
+onkeydown=e=>{if(e.altKey||e.metaKey||e.ctrlKey)return;let k=e.key;
+if(['ArrowLeft','ArrowRight'].includes(k)){e.preventDefault();go(current+(k==='ArrowLeft'?-1:1))}
+if(['ArrowUp','ArrowDown','PageDown','PageUp'].includes(k)){e.preventDefault();let a=pages[current];a.scrollBy({top:a.clientHeight*.85*(k.endsWith('Up')?-1:1),behavior:'smooth'})}};
+// Each article owns vertical scrolling. Handle horizontal changes only after a clear swipe.
+let drag=null;
+rail.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0){drag=null;return}
+ const a=e.target.closest("article")||pages[current];
+ drag={slot:Number(a.dataset.slot),id:e.pointerId,x:e.clientX,y:e.clientY,top:a.scrollTop,a,mouse:e.pointerType==='mouse',axis:null,scale:rail.getBoundingClientRect().width/rail.clientWidth};
+ if(drag.mouse)rail.setPointerCapture(e.pointerId);
+});
+function motion(e){
+ const d=drag;if(!d||d.id!==e.pointerId)return;
+ const x=e.clientX-d.x,y=e.clientY-d.y;
+ if(!d.axis&&Math.max(Math.abs(x),Math.abs(y))>=7)d.axis=Math.abs(x)>1.3*Math.abs(y)?'x':'y';
+ if(d.mouse&&d.axis==='y')d.a.scrollTop=d.top-y/d.scale;
 }
-@container (max-width:850px){
-.pin.left{flex-direction:column-reverse;transform:translate(-50%,-100%);left:max(32px,calc(50% - var(--x)*var(--w)))}
-.pin.left:before{width:0;height:min(86px,12cqh);border-top:0;border-left:1px solid var(--hi)}
-.pin.left:after{left:calc(50% - 4.5px);bottom:-4px}
+rail.addEventListener('pointermove',motion);
+rail.addEventListener('pointercancel',()=>drag=null);
+rail.addEventListener('pointerup',e=>{
+ const d=drag;if(!d||d.id!==e.pointerId)return;
+ motion(e);drag=null;
+ const dx=e.clientX-d.x;
+ if(!d.axis&&d.slot){go(current+d.slot);return}
+ if(d.axis==='x'&&Math.abs(dx)>36*d.scale&&Math.abs(dx)>Math.abs(e.clientY-d.y))go(current-Math.sign(dx));
+});
+let sum=0,last=0,turned=false;
+rail.addEventListener('wheel',e=>{
+ if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.3)return;
+ e.preventDefault();
+ if(e.timeStamp-last>170){sum=0;turned=false}
+ last=e.timeStamp;sum+=e.deltaX;
+ if(!turned&&Math.abs(sum)>28){turned=true;go(current+Math.sign(sum))}
+},{passive:false});
+function fitPhone(){
+ const scale=Math.min(innerWidth/390,innerHeight/844);
+ document.documentElement.style.setProperty('--fit',scale);
 }
-
-.grid .extra{display:none}@media(max-width:812px){.grid .desktop{display:none}#work .grid .extra{display:block}}
-/* one square grid from the hero into the projects */
-.screen.hero{min-height:0}.cover .hero{height:100vh!important;height:100svh!important}
-#work,#work .grid{padding-top:0}
-/* the note beside a project: title, kind and description in one square column */
-.note{position:relative;z-index:2;display:flex;flex-direction:column;gap:.5em;padding:2px 2px 0;font-size:clamp(12px,.95vw,17px);line-height:1.18;overflow:hidden}
-/* hide the dotted line that runs between the note's two cells, keep its side lines */
-.note:before{content:"";position:absolute;z-index:-1;left:1px;right:1px;top:calc(50% - var(--g)/2 - 1px);height:calc(var(--g) + 2px);background:var(--paper)}
-.note b{font-weight:500}.note .small{opacity:.55}.note p{margin:0}
-.note p.next~dl{margin-top:auto} /* a note split across two squares keeps its specs at the foot of the second */
-.note dl{margin:calc(2.36em - .5em) 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:.6em;row-gap:.1em}.note dt{opacity:.55}.note dd{margin:0}
-@media(max-width:812px){.note{font-size:11.5px;letter-spacing:-.01em;line-height:1.14;gap:.4em}}
-/* the menu: Projects, About, Contact; two columns each on a wide screen, one each on the phone */
-header>*{grid-column:span 2}
-@media(max-width:812px){header>*{grid-column:span 1}}
-/* home: a blurred monochrome field, a short intro in white and one wide statement */
-.hero{background:#b4b4b4;color:#fff}
-.photo{filter:grayscale(1) blur(38px) brightness(1.28) contrast(.8)}
-/* the photo keeps one size and place on the cover and the main screen: a screen tall, never scaled */
-.hero .stage{bottom:auto;height:100vh;height:100svh}
-html{scrollbar-gutter:stable}
-.stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0002,transparent 45%)}
-.stage:after{display:none}
-.hero header{color:#fff}
-.intro{position:absolute;z-index:3;left:var(--g);top:calc(var(--g) + var(--cell,120px));width:calc((100% - 2*var(--g))/2 - var(--g)/2);font-size:clamp(13px,1.05vw,19px);line-height:1.24;font-weight:500;letter-spacing:-.01em}
-.intro p{margin:0 0 1.1em;max-width:46ch}
-h1{top:62%;transform:translateY(-50%);font-family:Michroma,'Arial Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(13px,1.6vw,30px);line-height:1.5;letter-spacing:.02em;color:#fff;text-shadow:none;padding:0 var(--g)}
-.cover .intro{opacity:0;visibility:hidden;transition:none}
-.intro{transition:opacity .5s .15s,visibility 0s}
-.intro{top:calc(var(--g) + 64px)}
-@media(max-width:812px){.intro{top:calc(var(--g) + var(--cell,120px));width:auto;right:var(--g);font-size:12.5px}.intro p{max-width:none}h1{font-size:3.65vw;top:66%}}
-/* cover: the connector shows through a light haze with its pins named; entering blurs it into the field */
-.photo{transition:filter .9s}
-.cover .photo{filter:grayscale(1) blur(2.5px) brightness(1.06)}
-.cover .labels{opacity:1}
-/* cover: pin labels in the same monochrome, wide type as the statement */
-.labels{--hi:#c2ff87}
-.pin b{font-family:Michroma,'Arial Black',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(9px,.78vw,14px);padding:.45em .7em;color:#111}
-.pin:after{width:7px;height:7px;left:-3.5px;box-shadow:0 0 0 3px #fff4}
-.pin.left:after{right:-3.5px}
-/* the statement sits low on the cover, under the connector, and moves up into place on entering */
-h1{transition:top .9s,opacity .25s}
-.cover h1{top:84%;opacity:0} /* unseen on the cover; the tap brings it up here before it rises */
-.cover .stage:before{background:linear-gradient(180deg,transparent 65%,#0003)}
-.cover .photo{filter:none}
-/* a quiet line that says how to go in */
-.enter:after{content:"Tap to enter";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:Grotesk,'Inter Tight',Arial,sans-serif;font-weight:300;letter-spacing:-.01em;font-size:13px;color:#c2ff87}
-@media(hover:hover){.enter:after{content:"Click to enter"}}
-@media(max-aspect-ratio:9/10){.enter:after{top:calc(50% + 4svh)}} /* the upright photo sits 4% lower, and the line keeps its place on the connector */
-/* inside Instagram the app's own bar reads as part of the photo, so there the connector keeps its first, higher place */
-@media(max-aspect-ratio:9/10){.insta .pin:first-child{--y:.194}.insta .pin:nth-child(2){--y:.2}.insta .pin:nth-child(3){--y:.124}.insta .enter:after{top:50%}}
-/* phone: the Projects heading sits inside its first cell, clear of the dotted lines */
-@media(max-width:812px){#work h2{grid-column:1;font-size:min(31px,8vw);padding:6px 0 0 4px;white-space:nowrap}.back{padding:6px 4px 0 0;justify-self:end}}
-/* the menu stays at the top while scrolling; past the field it sits on a paper band in black */
-header{position:fixed}
-.hero{z-index:2}
-header:before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--g));right:calc(-1*var(--g));top:calc(-1*var(--g));bottom:-6px;background:var(--paper);border-bottom:1px dotted var(--dot);opacity:0;transition:opacity .3s}
-.hero header{transition:opacity .5s .15s,visibility 0s,color .3s}
-/* past the field the menu keeps scrolling through the softest photo, looping back to its top after its foot; white type */
-/* the grid's column lines carry on through the menu strip */
-.hlines{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--g);padding:0!important;pointer-events:none;opacity:0;border-bottom:1px dotted var(--dot)}
-.hlines i{border-inline:1px dotted var(--dot)}
-@media(max-width:812px){.hlines .wide{display:none}}
-.past .hlines{opacity:1}
-.past header:before{opacity:1;top:0;bottom:0;clip-path:none;background-color:#b4b4b4;background-image:var(--shade,none),var(--fade,none),var(--b3,url(front-v3-b3.webp));background-size:100% var(--sh,100svh),100% var(--sh,100svh),var(--bw,100%) var(--bh,auto);background-position:0 var(--gy,0),0 var(--gy,0),var(--bx,0) var(--by,0);background-repeat:repeat-y;transition:none}
-/* smaller menu, close to the top edge */
-/* the menu sits in its own strip above the grid: one line under it, then whole squares */
-:root{--top:34px}
-.hero .grid{padding-top:calc(var(--top) + var(--sat))}
-/* on an iPhone the page can run up under the status bar: the strip grows by that much so the menu stays in sight */
-:root{--sat:env(safe-area-inset-top,0px)}
-header{top:0;height:calc(var(--top) + var(--sat));padding-top:var(--sat);align-items:end;padding-bottom:5px;box-sizing:border-box;font-size:clamp(12px,.82vw,15px)}
-header>a,header>button{min-height:0;align-items:flex-end}
-header:before{top:0;bottom:0}
-.intro{top:calc(var(--top) + var(--cell,120px))}
-@media(min-width:813px){.intro{top:calc(var(--top) + 64px)}}
-@media(max-width:360px){header{font-size:12px}}
-/* entering: the connector blurs and sinks back, the interface comes forward, the name rises */
-.photo{transform-origin:50% 45%;transition:filter 1.2s cubic-bezier(.4,0,.2,1),transform 1.4s cubic-bezier(.4,0,.2,1)}
-body:not(.cover) .photo{transform:scale(.9)}
-.labels{transform-origin:50% 45%;transition:opacity .45s,transform 1.4s cubic-bezier(.4,0,.2,1)}
-body:not(.cover) .labels{transform:scale(.9)}
-.cover .hero header,.cover .hero .grid,.cover .intro{transform:scale(.94)}
-.hero header,.hero .grid,.intro{transition:opacity .6s .35s,transform .8s cubic-bezier(.3,1.45,.6,1) .35s,visibility 0s,color .3s}
-h1{transition:top 1.2s cubic-bezier(.65,0,.35,1) .1s,opacity .25s}
-.cover .photo{filter:grayscale(1) blur(0px) brightness(1.04) contrast(1.05)}
-/* the way in as keyframes, from the cover look to whatever the main screen computes */
-/* the blur is three pre-blurred steps that fill the screen; on the way in they fade up one after another while the sharp photo sinks back under them */
-.photo,.cover .photo{filter:none;transform-origin:50% 45%}
-.blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;will-change:opacity}
-.cover .blur{opacity:0}
-/* at rest only the softest step shows */
-body:not(.cover) .photo,body:not(.cover) .b1,body:not(.cover) .b2{opacity:0}
-/* the end mark: a heavy arrow filling the last square cell, pointing off the bottom right of the page */
-.endmark{position:relative;z-index:2;width:100%;height:100%;padding:24% 0 0 24%;box-sizing:border-box;fill:var(--black);display:block}
-/* the foot: Contact set like Projects, then cells that all read the same way, a grey label over its text, all starting on one line */
-#work h2.contact-h{grid-row:auto;align-self:start;scroll-margin-top:calc(var(--top) + var(--sat) + var(--g))}
-.info{position:relative;z-index:2;align-self:start;padding:10px 6px;font-size:clamp(15px,1.25vw,22px);letter-spacing:-.02em;line-height:1.25;min-width:0}
-.info b{display:block;font-weight:inherit;opacity:.5;margin-bottom:.45em}
-.info p{margin:0}
-.info.who,.info.loc{align-self:start}
-.info a{overflow-wrap:anywhere}
-.info a:hover,.legal a:hover{background:var(--hi)}
-.legal .totop{grid-column:5}
-.legal{position:relative;z-index:2;align-self:end;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);padding:0 6px 8px;font-size:12px;letter-spacing:-.005em;color:#0d0e0b8c}
-@media(max-width:812px){.info{padding:8px 4px;font-size:13px}.legal{display:flex;flex-direction:column;gap:2px;padding:0 4px 1px;font-size:10.5px}.legal .index{display:none}.legal .totop{margin-top:6px}}
-.pb{display:none}@media(max-width:812px){.pb{display:inline}.legal{font-size:10px;line-height:1.3;gap:0}.legal .totop{margin-top:4px}}
-/* phone: the small print hugs the bottom right corner of the cell above the arrow */
-@media(max-width:812px){.legal{align-items:flex-end;text-align:right;padding:0 1px 1px 0}}
-/* the big headings, Projects and Contact, squashed to a lower height at the same width */
-#work h2{transform:scaleY(.8);transform-origin:0 0}
-/* the main screen's menu and intro are set in Geist; the logo keeps Michroma */
-.hero header,.intro{font-family:Geist,Grotesk,Arial,sans-serif;font-weight:200}
-body:not(.cover) h1{top:var(--name-top,66%)}
-.hero.fit .intro{top:var(--intro-top);font-size:var(--intro-size,12.5px)}
-/* specifications on their own: each label above its lines */
-.note.specs dl{margin:0;display:block}.note.specs dl>div+div{margin-top:0}.note.specs dl>div:first-child dt{margin-bottom:1lh}
-.note.specs:before,.note.wide:before,.note:has(p.next):before{display:none} /* a note split at the line leaves the line showing */
-/* the wide note keeps whole lines too: no flex gap, one blank line before the text */
-.note.wide{gap:0}.note.wide p{margin-top:1lh}
-/* Close: no focus box when a page opens and focuses it; keyboard focus shows as an underline */
-.dialogclose:focus{outline:0}.dialogclose:focus-visible{text-decoration:underline;text-underline-offset:3px}
-/* plus and minus are set in the grotesk, larger than the words, without changing the line's height */
-.sign{font-family:Grotesk,'Inter Tight',Arial,sans-serif;font-style:normal;font-weight:150;font-size:1.65em;line-height:0;letter-spacing:0;position:relative;top:.09em}
-.pin .sign{font-weight:200;font-size:2em;top:.13em}.nil{font-style:normal;display:inline-block;transform:scale(.85,1.12);transform-origin:0 50%;margin-right:-.12em}
-/* the end mark in Squada One: HOT, COLD and GROU fill the three rows of the square, each word stretched to its block; ND turns the corner and climbs the right edge */
-.endlogo{padding:0;overflow:visible}
-/* the old end arrow now points into the contact block from the corner of its heading cell */
-/* Feather only the photograph. Two intersecting masks leave the center untouched. */
-.measured{position:relative;background:var(--project-paper)}
-.measured img{
- --edge:transparent 2%,rgba(0,0,0,.12) 6%,rgba(0,0,0,.88) 12%,#000 14%,#000 86%,rgba(0,0,0,.88) 88%,rgba(0,0,0,.12) 94%,transparent 98%;
- -webkit-mask-image:linear-gradient(to right,var(--edge)),linear-gradient(to bottom,var(--edge));
- -webkit-mask-composite:source-in;
- mask-image:linear-gradient(to right,var(--edge)),linear-gradient(to bottom,var(--edge));
- mask-composite:intersect;
-}
-.measured .scale{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;color:var(--black);fill:currentColor;font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;letter-spacing:0}
-.project .pic.measured,.pic .scale{overflow:visible}
-.pic.measured img{width:var(--photo-size,100%);height:var(--photo-size,100%);margin-inline:auto}
-.pic.measured:before{content:"";position:absolute;inset:0;border-left:1px dotted var(--dot);border-bottom:1px dotted var(--dot);pointer-events:none}
-/* Only the grid rulers recede. Left-aligned plate captions retain full contrast. */
-.pic .scale :is(path,circle){opacity:.38}
-.pic .scale text:not([text-anchor="start"]){fill-opacity:.5}
-.pic .scale text{paint-order:stroke;stroke:var(--project-paper);stroke-width:2px;vector-effect:non-scaling-stroke}
-figure button.measured{max-width:78svh}
-#light .measured{display:block;margin:auto;width:min(100%,100svh - 100px,1000px)}
-#light .measured:has(.zoomed){width:max(145vw,1280px)}
-#light .measured img{width:100%;max-height:none}
-
-/* Match each XLR silhouette to the centered, cover-fitted photo. Keep
-   the lower shading on the cable and the white field clear of it. */
-.hero .stage{background:#fff;--xlr-mask:url("cover-wide.svg")}
-@media(max-aspect-ratio:9/10){
- .hero .stage{--xlr-mask:url("cover-tall.svg")}
- .insta .hero .stage{--xlr-mask:url("cover-insta.svg")}
-}
-.hero .stage .photo,.cover .stage:before{
- -webkit-mask:var(--xlr-mask) center / cover no-repeat;
- mask:var(--xlr-mask) center / cover no-repeat;
-}
-</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200&family=Michroma&family=Squada+One&display=swap"></head>
-<body class="cover">
-<main>
-<section class="screen hero" id="home">
-<div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-v6.webp"><img class="photo" src="front-color-clean.webp" alt=""></picture><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-v6-b1.webp"><img class="blur b1" src="front-v3-b1.webp" alt=""></picture><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-v6-b2.webp"><img class="blur b2" src="front-v3-b2.webp" alt=""></picture><picture><source media="(max-aspect-ratio: 9/10)" srcset="portrait-v6-b3.webp"><img class="blur b3" src="front-v3-b3.webp" alt=""></picture></div>
-<script>if(/Instagram/.test(navigator.userAgent)){document.documentElement.classList.add('insta');document.querySelectorAll('.stage source').forEach(e=>e.srcset=e.srcset==='portrait-v6.webp'?'portrait-color-clean.webp':e.srcset.replace('v6','v3'))}</script>
-<div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i></div>
-<header>
-<a href="#work">Projects <span><i class="sign">+</i></span></a>
-<button id="aboutBtn">About <span><i class="sign">−</i></span></button>
-<button id="contactBtn">Contact <span>0</span></button>
-<div class="hlines" aria-hidden="true"><i></i><i></i><i></i><i class="wide"></i><i class="wide"></i><i class="wide"></i></div>
-</header>
-<div class="intro">
-<p>Hot Cold Ground is an archive of drawings: circuit boards, connectors and the ideas between them. Each one starts as a line on a page and ends as something that can be held.</p>
-<p>Hot, cold and ground are the three pins of a balanced line. Two carry the same signal in opposite phase; the third holds everything to one reference.</p>
-<p>Every entry follows a single piece of that process, from the first sketch and the schematic to the finished board, kept as it was drawn.</p>
-</div>
-<h1>Hot cold ground<br>Drawings, boards and ideas</h1>
-<button class="enter" id="enter" aria-label="Enter Hot Cold Ground"></button>
-<div class="labels" aria-hidden="true"><span class="pin left"><b>Hot　<i class="sign">+</i></b></span><span class="pin"><b>Ground　<i class="nil">0</i></b></span><span class="pin"><b>Cold　<i class="sign">−</i></b></span></div>
-
-
-</section>
-<section id="work" class="screen"><div class="grid" aria-hidden="true"><i class="v" style="grid-column:1"></i><i class="v" style="grid-column:2"></i><i class="v" style="grid-column:3"></i><i class="v desktop" style="grid-column:4"></i><i class="v desktop" style="grid-column:5"></i><i class="v desktop" style="grid-column:6"></i><i class="h" style="grid-row:1"></i><i class="h" style="grid-row:2"></i><i class="h" style="grid-row:3"></i><i class="h extra" style="grid-row:4"></i><i class="h extra" style="grid-row:5"></i><i class="h extra" style="grid-row:6"></i></div><h2>Projects</h2><a class="back" href="#home">Back to top<svg class="arrow" viewBox="0 0 16 16"><path d="M8 16V1M1 8L8 1L15 8"/></svg></a><div id="items"></div><h2 class="contact-h" id="contact">Contact</h2><div class="info types"><b>Type of Work</b><p>Circuit design, PCB layout, Schematics, Connector drawings, Enclosures, Product sketches, Prototypes, Ideas.</p></div><div class="info sns"><b>SNS</b><a href="https://www.instagram.com/0pqrstp/" target="_blank" rel="noopener">@0pqrstp</a></div><div class="info mail"><b>Email</b><a href="mailto:oms7885@gmail.com">oms7885@gmail.com</a></div><div class="info who">MYEONG SUK OH</div><div class="info loc">SEOUL/KOREA</div><div class="legal"><span>© 2026 <br class="pb">Hot Cold Ground</span><span>All rights reserved</span><span class="index">Archive <span id="range">01</span></span><a class="totop" href="#home">Back to top ↑</a></div><svg class="endmark endlogo" viewBox="0 0 100 100" aria-label="Hot Cold Ground" role="img"><g font-family="'Squada One', sans-serif" font-size="100"><text transform="translate(-2.04 31.60) scale(0.5109 0.4789)">HOT</text><text transform="translate(-1.57 64.96) scale(0.3919 0.4602)">COLD</text><text transform="translate(-2.24 99.52) scale(0.5593 0.4789)">GROU</text><text transform="translate(100 68.44) rotate(-90) scale(0.7563 0.4672)">ND</text></g></svg></section>
-</main>
-<dialog id="page"><button class="dialogclose">Close <span>×</span></button><article></article></dialog>
-<dialog id="light"><button class="dialogclose">Close <span>×</span></button><span><img alt=""></span></dialog>
-<script src="content.js?v=48"></script>
-<script src="site.js?v=62"></script>
-</body></html>
+window.addEventListener('resize',fitPhone);
+fitPhone();go(current,true);
+</script></html>
