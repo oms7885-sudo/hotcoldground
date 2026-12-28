@@ -38,6 +38,10 @@ footer{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--home-gap,0px))}
 .eq sub{font-size:55%;font-style:italic;margin-right:2px}
 .plate{display:block;width:100%;height:auto;margin:30px auto;overflow:visible;color:#111;font:400 16px "Times New Roman",Times,serif;letter-spacing:0}
 .matrix-intro .plate:first-child{margin-top:12px}
+.diagram-layout{display:grid;grid-template-columns:minmax(0,1fr)}
+.diagram-layout>div{grid-area:1/1;width:100%;min-width:0;align-self:start}
+.diagram-position-reference{visibility:hidden;pointer-events:none}
+
 .plate text{font-family:"Times New Roman",Times,serif}
 h3,.lesson{font:400 12px/1.25 Arial;letter-spacing:0}
 h3{margin:38px 0 0;border-top:1px solid;padding-top:7px}
@@ -82,9 +86,22 @@ return '<figure><img draggable="false" alt="'+p.title+' — '+label+'" src="'+sr
 if(p.title==='cogito-D'){
  const story=p.story.replace(incidence,'');
  const split=story.indexOf(centerLines);
- const boardPhoto=p.photos.find(([src])=>src==='descartes-portrait.webp');
- const tailPhotos=p.photos.filter(item=>item!==boardPhoto);
- a.innerHTML='<section class="matrix-intro"><div>'+incidence+'<h2>'+p.title+'</h2><p>'+p.description+'</p>'+story.slice(0,split)+'</div></section>'+fig(boardPhoto)+'<section><div>'+story.slice(split)+'</div></section>'+tailPhotos.map(fig).join('');
+ const matrixText=story.slice(0,split);
+ const signalStory=story.slice(split+centerLines.length);
+ const signalEnd=signalStory.indexOf('</p>')+4;
+ const signalText=signalStory.slice(0,signalEnd);
+ const ending=signalStory.slice(signalEnd);
+ const portrait=p.photos.find(([src])=>src==='descartes-portrait.webp');
+ const tailPhotos=p.photos.filter(item=>item!==portrait);
+ const title='<h2>'+p.title+'</h2>';
+ // Hidden, inert reference blocks preserve the previous responsive section heights.
+ // The two photos therefore retain their original vertical placement.
+ const referenceTop=incidence+title+'<p>'+p.description+'</p>'+matrixText;
+ const referenceBottom=centerLines+signalStory;
+ const top=centerLines+title+'<p>A resistor links each signal. Four lines pass through the center.</p>'+signalText;
+ const bottom=incidence+'<p>Eight rows represent the winning lines. The first three run across the board, the next three run down, and the last two follow the diagonals. Each 1 is a resistor connection.</p>'+ending;
+ const block=(cls,reference,visible)=>'<section class="diagram-layout '+cls+'"><div class="diagram-position-reference" aria-hidden="true" inert>'+reference+'</div><div class="diagram-visible">'+visible+'</div></section>';
+ a.innerHTML=block('matrix-intro',referenceTop,top)+fig(portrait)+block('',referenceBottom,bottom)+tailPhotos.map(fig).join('');
 }else{
  const bottom=p.title==='White PCB v1'?p.photos:[];
  const top=p.photos.filter(item=>!bottom.includes(item));
