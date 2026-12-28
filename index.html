@@ -67,13 +67,14 @@ h3{margin:38px 0 0;border-top:1px solid;padding-top:7px}
 <script src="content.js?v=cogito-t-centered-4"></script>
 <script>
 const q=s=>document.querySelector(s),rail=q('main'),num=n=>String(n).padStart(2,'0');
+const drillCell=j=>({x:79+(j%3)*76,y:59+Math.floor(j/3)*76});
 const lesson=`<figure class="lesson">
 <svg viewBox="0 0 310 310" role="img" aria-label="Tic-tac-toe drill. Crosses on 1 and 2, ring on 7.">
-<path d="M41 28h-9v224h9 M269 28h9v224h-9" stroke="currentColor" stroke-width="1.3" fill="none"/>
-${Array.from({length:9},(_,j)=>`<g transform="translate(${79+j%3*76} ${64+Math.floor(j/3)*76})">
-<text x="-29" y="-21" font-size="9" fill="#777">${j+1}</text>
+<path d="M41 12h-9v246h9 M269 12h9v246h-9" stroke="currentColor" stroke-width="1.3" fill="none"/>
+${Array.from({length:9},(_,j)=>`<g transform="translate(${drillCell(j).x} ${drillCell(j).y})">
+<text x="-26" y="-22" text-anchor="middle" font-size="9" fill="#777">${j+1}</text>
 ${j<2?'<path d="M-17 -17L17 17M17 -17L-17 17" stroke="currentColor" stroke-width="4"/>':j===6?'<circle r="20" fill="none" stroke="currentColor" stroke-width="4"/>':'<circle r="1.6"/>'}</g>`).join('')}
-<circle id="choice" cx="155" cy="140" r="19" fill="#f43e1e"/>
+<circle id="choice" cx="${drillCell(4).x}" cy="${drillCell(4).y}" r="20" fill="#f43e1e"/>
 </svg>
 <div><span id="status" aria-live="polite"></span><button id="train">Train one step</button></div></figure>`;
 const pages=projects.map((p,i)=>{
@@ -127,8 +128,9 @@ function drawLesson(){
  // Illustrative scores in knob steps. Center wins ties.
  const block=8+2*step,center=14-step,won=block>center;
  [4+step,block,center].forEach((v,i)=>q('#value'+i).textContent=v);
- q('#choice').setAttribute('cx',won?231:155);
- q('#choice').setAttribute('cy',won?64:140);
+ const chosen=drillCell(won?2:4);
+ q('#choice').setAttribute('cx',chosen.x);
+ q('#choice').setAttribute('cy',chosen.y);
  q('#status').textContent='Trial '+num(step+1)+'   /   s₃ = '+block+'   /   s₅ = '+center;
  q('#train').textContent=won?'Reset example':'Train one step';
 }
