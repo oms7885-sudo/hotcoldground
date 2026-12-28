@@ -77,16 +77,6 @@ const update=plate(147,'One step changes WIN, BLOCK, CENTER, CORNER and EDGE by 
   return txt(11,y+5,italic(t),16)+wire(`M28 ${y}H125`)+(i===1||i===3?gate(58,y,'+'):i===2?gate(97,y,'−'):'')+txt(157,y+5,italic(['w','b + η','c − η','k + η','e'][i]),16)
  }).join('')+txt(220,91,italic('Δw = η'),17)+matrix(257,29,[[0],[1],['−1'],[1],[0]],35,23,16));
 const projects = [
- {title:'cogito-D',type:'Analog Neural Board',cover:'mind-routing-sq-small.webp',tag:false,upPhone:1,extra:['cogito-d-plate.webp','descartes-portrait-sq-small.webp'],note:'below',noteRows:2,specsCorner:true,
- specsSide:[['Size','100 × 118 mm'],['PCB','2-layer FR4, ENIG'],['Power','From cogito-T']],
- description:'Eight ways to win, each written as a row of nine digits. On cogito-D, a 1 is a connection made with a resistor.',
- story:`
- ${incidence}
- <p>The first three rows run across the board. The next three run down it. The last two follow the diagonals. Follow the fifth column. The center belongs to four lines.</p>
- ${centerLines}
- <p>Each dot picks up a signal. Each circle adds it to the others on that line. A single cross on 5 changes all four sums.</p>
- <p>The highest score lights a pad on cogito-T. The two boards share a ribbon called PINEAL, named for the gland where Descartes imagined mind and body met.</p>`,
- photos:[['cogito-d-plate.webp','01 / The finished board: black solder mask, white lines.'],['descartes-portrait.webp','02 / René Descartes, after Frans Hals.']]},
  {title:'cogito-T',type:'Eurorack module',cover:'cogito-t-front-plate.webp',tag:false,up:1,side:'cogito-t-side-plate.webp',note:'below',
  specsSide:[['Format','3U × 16HP, FR4'],['Current draw','+12 V: 55 mA typ.','−12 V: 25 mA typ.']],
  description:'Each switch on cogito-T has three positions. A cross is yours, a ring belongs to cogito, and the middle leaves the square empty.',
@@ -101,6 +91,16 @@ const projects = [
  <div class="eq"><i>s</i><sub>i</sub> = <i>w</i><sub>W</sub><i>W</i><sub>i</sub> + <i>w</i><sub>B</sub><i>B</i><sub>i</sub> + <i>b</i><sub>i</sub></div>
  <p>One pad lights up in reply. WIN and BLOCK send gates to the rack. MOVE sends the chosen square as a voltage.</p>`,
  photos:[['cogito-t-front-plate.webp','01 / Front panel.'],['cogito-t-side-plate.webp','02 / Side view, board behind the panel.']]},
+ {title:'cogito-D',type:'Analog Neural Board',cover:'mind-routing-sq-small.webp',tag:false,upPhone:1,extra:['cogito-d-plate.webp','descartes-portrait-sq-small.webp'],note:'below',noteRows:2,specsCorner:true,
+ specsSide:[['Size','100 × 118 mm'],['PCB','2-layer FR4, ENIG'],['Power','From cogito-T']],
+ description:'Eight ways to win, each written as a row of nine digits. On cogito-D, a 1 is a connection made with a resistor.',
+ story:`
+ ${incidence}
+ <p>The first three rows run across the board. The next three run down it. The last two follow the diagonals. Follow the fifth column. The center belongs to four lines.</p>
+ ${centerLines}
+ <p>Each dot picks up a signal. Each circle adds it to the others on that line. A single cross on 5 changes all four sums.</p>
+ <p>The highest score lights a pad on cogito-T. The two boards share a ribbon called PINEAL, named for the gland where Descartes imagined mind and body met.</p>`,
+ photos:[['cogito-d-plate.webp','01 / The finished board: black solder mask, white lines.'],['descartes-portrait.webp','02 / René Descartes, after Frans Hals.']]},
  {title:'cogito-How to play',type:'Training guide',photos:[],drill:true,
  description:'Set × on squares 1 and 2, and ○ on 7. Leave the other switches centered. The red dot shows where cogito would play.',
  story:`
