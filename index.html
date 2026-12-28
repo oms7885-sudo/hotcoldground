@@ -78,12 +78,17 @@ src=src.replace('descartes-portrait.webp','descartes-portrait-sq-small.webp');
 const label=caption.split(' / ')[1];
 return '<figure><img draggable="false" alt="'+p.title+' — '+label+'" src="'+src+'"></figure>'
 };
-const matrixFirst=p.title==='cogito-D';
-const bottom=(p.title==='White PCB v1'||matrixFirst)?p.photos:[];
-const top=p.photos.filter(item=>!bottom.includes(item));
-const lead=matrixFirst?incidence:'';
-const story=matrixFirst?(p.story||'').replace(incidence,''):(p.story||'');
-a.innerHTML=(p.drill?lesson:'')+top.map(fig).join('')+'<section><div>'+lead+'<h2>'+p.title+'</h2><p>'+p.description+'</p>'+story+'</div></section>'+bottom.map(fig).join('');
+if(p.title==='cogito-D'){
+ const story=p.story.replace(incidence,'');
+ const split=story.indexOf(centerLines);
+ const boardPhoto=p.photos.find(([src])=>src==='cogito-d-plate.webp');
+ const tailPhotos=p.photos.filter(item=>item!==boardPhoto);
+ a.innerHTML='<section><div>'+incidence+'<h2>'+p.title+'</h2><p>'+p.description+'</p>'+story.slice(0,split)+'</div></section>'+fig(boardPhoto)+'<section><div>'+story.slice(split)+'</div></section>'+tailPhotos.map(fig).join('');
+}else{
+ const bottom=p.title==='White PCB v1'?p.photos:[];
+ const top=p.photos.filter(item=>!bottom.includes(item));
+ a.innerHTML=(p.drill?lesson:'')+top.map(fig).join('')+'<section><div><h2>'+p.title+'</h2><p>'+p.description+'</p>'+(p.story||'')+'</div></section>'+bottom.map(fig).join('');
+}
 rail.append(a);a.onscroll=()=>{if(a===pages[current])updateBar()};return a
 });
 const cover=document.createElement('article');
