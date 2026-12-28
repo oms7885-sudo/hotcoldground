@@ -87,7 +87,6 @@ return '<figure><img draggable="false" alt="'+p.title+' — '+label+'" src="'+sr
 if(p.title==='cogito-D'){
  const story=p.story.replace(incidence,'');
  const split=story.indexOf(centerLines);
- const matrixText=story.slice(0,split);
  const signalStory=story.slice(split+centerLines.length);
  const signalEnd=signalStory.indexOf('</p>')+4;
  const signalText=signalStory.slice(0,signalEnd);
@@ -95,14 +94,12 @@ if(p.title==='cogito-D'){
  const portrait=p.photos.find(([src])=>src==='descartes-portrait.webp');
  const tailPhotos=p.photos.filter(item=>item!==portrait);
  const title='<h2>'+p.title+'</h2>';
- // Hidden, inert reference blocks preserve the previous responsive section heights.
- // The two photos therefore retain their original vertical placement.
- const referenceTop=incidence+title+'<p>'+p.description+'</p>'+matrixText;
+ // Preserve the lower block's previous responsive height; the portrait follows the visible intro.
  const referenceBottom=centerLines+signalStory;
  const top=centerLines+title+'<p>A resistor links each signal. Four lines pass through the center.</p>'+signalText;
  const bottom=incidence+'<p>Eight rows represent the winning lines. The first three run across the board, the next three run down, and the last two follow the diagonals. Each 1 is a resistor connection.</p>'+ending;
  const block=(cls,reference,visible)=>'<section class="diagram-layout '+cls+'"><div class="diagram-position-reference" aria-hidden="true" inert>'+reference+'</div><div class="diagram-visible">'+visible+'</div></section>';
- a.innerHTML=block('matrix-intro',referenceTop,top)+fig(portrait)+block('',referenceBottom,bottom)+tailPhotos.map(fig).join('');
+ a.innerHTML='<section class="matrix-intro"><div>'+top+'</div></section>'+fig(portrait)+block('',referenceBottom,bottom)+tailPhotos.map(fig).join('');
 }else{
  const bottom=p.title==='White PCB v1'?p.photos:[];
  const top=p.photos.filter(item=>!bottom.includes(item));
