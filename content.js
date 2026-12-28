@@ -88,7 +88,6 @@ const projects = [
  ${operators()}
  <p>On each line, cogito counts rings and crosses. Two of one kind and an empty square open a chance to win or a need to block.</p>
  <p>Five knobs weigh those two signals and the pull of the center, corners and edges.</p>
- <div class="eq"><i>s</i><sub>i</sub> = <i>w</i><sub>W</sub><i>W</i><sub>i</sub> + <i>w</i><sub>B</sub><i>B</i><sub>i</sub> + <i>b</i><sub>i</sub></div>
  <p>One pad lights up in reply. WIN and BLOCK send gates to the rack. MOVE sends the chosen square as a voltage.</p>`,
  photos:[['cogito-t-front-centered.webp','01 / Front panel.'],['cogito-t-side-centered.webp','02 / Side view, board behind the panel.']]},
  {title:'cogito-D',type:'Analog Neural Board',cover:'mind-routing-sq-small.webp',tag:false,upPhone:1,extra:['cogito-d-plate.webp','descartes-portrait-sq-small.webp'],note:'below',noteRows:2,specsCorner:true,
