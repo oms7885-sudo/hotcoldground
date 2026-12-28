@@ -37,6 +37,7 @@ footer{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--home-gap,0px))}
 .eq{font:italic 26px/1.25 'Times New Roman',serif;letter-spacing:0;text-align:center;margin:38px auto;white-space:nowrap;font-style:normal}
 .eq sub{font-size:55%;font-style:italic;margin-right:2px}
 .plate{display:block;width:100%;height:auto;margin:30px auto;overflow:visible;color:#111;font:400 16px "Times New Roman",Times,serif;letter-spacing:0}
+.matrix-intro .plate:first-child{margin-top:12px}
 .plate text{font-family:"Times New Roman",Times,serif}
 h3,.lesson{font:400 12px/1.25 Arial;letter-spacing:0}
 h3{margin:38px 0 0;border-top:1px solid;padding-top:7px}
@@ -81,9 +82,9 @@ return '<figure><img draggable="false" alt="'+p.title+' — '+label+'" src="'+sr
 if(p.title==='cogito-D'){
  const story=p.story.replace(incidence,'');
  const split=story.indexOf(centerLines);
- const boardPhoto=p.photos.find(([src])=>src==='cogito-d-plate.webp');
+ const boardPhoto=p.photos.find(([src])=>src==='descartes-portrait.webp');
  const tailPhotos=p.photos.filter(item=>item!==boardPhoto);
- a.innerHTML='<section><div>'+incidence+'<h2>'+p.title+'</h2><p>'+p.description+'</p>'+story.slice(0,split)+'</div></section>'+fig(boardPhoto)+'<section><div>'+story.slice(split)+'</div></section>'+tailPhotos.map(fig).join('');
+ a.innerHTML='<section class="matrix-intro"><div>'+incidence+'<h2>'+p.title+'</h2><p>'+p.description+'</p>'+story.slice(0,split)+'</div></section>'+fig(boardPhoto)+'<section><div>'+story.slice(split)+'</div></section>'+tailPhotos.map(fig).join('');
 }else{
  const bottom=p.title==='White PCB v1'?p.photos:[];
  const top=p.photos.filter(item=>!bottom.includes(item));
