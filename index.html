@@ -60,7 +60,7 @@ h3{margin:38px 0 0;border-top:1px solid;padding-top:7px}
 <footer><div id="progress"></div><div class="identity"><span>HOT</span> <span>COLD</span> <span>GROUND</span></div>
 <div id="project" aria-live="polite"><div id="title"></div><small id="kind"></small></div>
 <aside></aside><nav><button id="prev" aria-label="Previous project">Previous</button><span id="count"></span><button id="next" aria-label="Next project">Next</button></nav></footer>
-<script src="content.js?v=cogito-t-first-3"></script>
+<script src="content.js?v=cogito-t-centered-4"></script>
 <script>
 const q=s=>document.querySelector(s),rail=q('main'),num=n=>String(n).padStart(2,'0');
 const lesson=`<figure class="lesson">
@@ -216,7 +216,7 @@ function alignEntryHeading(){
  if(!h||!a.clientHeight)return;
  const ar=a.getBoundingClientRect(),hr=h.getBoundingClientRect(),scale=ar.height/a.clientHeight;
  if(!scale)return;
- const desired=Math.max(0,Math.ceil(a.scrollTop+(hr.bottom-ar.bottom)/scale+8));
+ const desired=Math.max(0,Math.ceil(a.scrollTop+(hr.bottom-ar.bottom)/scale));
  if(Math.abs(a.scrollTop-desired)>1)a.scrollTop=desired;
 }
 for(const type of ['pointerdown','touchstart','wheel','keydown'])window.addEventListener(type,finishEntryAlign,{once:true,capture:true,passive:true});
