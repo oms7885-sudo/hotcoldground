@@ -29,8 +29,15 @@ button:hover,button:focus-visible{text-decoration:underline;text-underline-offse
 #project{grid-column:1;grid-row:2}aside{grid-column:2;grid-row:2}
 #count{grid-column:3;grid-row:2}small{font:inherit;display:block}
 #progress{position:absolute;top:0;height:1px;background:#333;left:0}
-html{height:100%;overflow:hidden;background:#e3e3e3}
-body{position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;transform:scale(var(--fit,1));background:white;--pad:16px}
+html{height:100%;overflow:hidden;background:white;-webkit-text-size-adjust:100%}
+body{width:100%;height:var(--visible-height,100dvh);background:white;--pad:16px}
+footer{padding-bottom:calc(7px + max(env(safe-area-inset-bottom,0px),var(--home-gap,0px)))}
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+ html{background:#e3e3e3}
+ body{position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;transform:scale(var(--fit,1))}
+ footer{padding-bottom:7px}
+}
+@media (max-width:359px){main{--side:9vw}footer{grid-template-columns:36% 1fr auto;padding-inline:8px}footer,figcaption{font-size:11px}}
 
 </style>
 <main aria-label="Project gallery"></main>
@@ -119,10 +126,21 @@ rail.addEventListener('wheel',e=>{
  last=e.timeStamp;sum+=e.deltaX;
  if(!turned&&Math.abs(sum)>28){turned=true;go(current+Math.sign(sum))}
 },{passive:false});
-function fitPhone(){
- const scale=Math.min(innerWidth/390,innerHeight/844);
- document.documentElement.style.setProperty('--fit',scale);
+const root=document.documentElement,vv=window.visualViewport;
+// Some iOS in-app browsers report zero safe inset even with the home indicator visible.
+if(/iPhone/.test(navigator.userAgent)&&/Instagram/i.test(navigator.userAgent)){
+ root.style.setProperty('--home-gap','34px');
 }
-window.addEventListener('resize',fitPhone);
-fitPhone();go(current,true);
+function fitViewport(){
+ if(vv&&vv.scale>1.01)return;
+ const height=Math.min(innerHeight,vv?.height||innerHeight);
+ if(!height)return;
+ root.style.setProperty('--visible-height',height+'px');
+ root.style.setProperty('--fit',Math.min(innerWidth/390,height/844));
+ updateBar();
+}
+window.addEventListener('resize',fitViewport);
+window.addEventListener('pageshow',fitViewport);
+vv?.addEventListener('resize',fitViewport);
+fitViewport();go(current,true);
 </script></html>
