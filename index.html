@@ -78,7 +78,7 @@ src=src.replace('descartes-portrait.webp','descartes-portrait-sq-small.webp');
 const label=caption.split(' / ')[1];
 return '<figure><img draggable="false" alt="'+p.title+' — '+label+'" src="'+src+'"></figure>'
 };
-const bottom=p.title==='cogito-D'?p.photos.filter(([src])=>src==='descartes-portrait.webp'):[];
+const bottom=p.title==='White PCB v1'?p.photos:p.title==='cogito-D'?p.photos.filter(([src])=>src==='descartes-portrait.webp'):[];
 const top=p.photos.filter(item=>!bottom.includes(item));
 a.innerHTML=(p.drill?lesson:'')+top.map(fig).join('')+'<section><div><h2>'+p.title+'</h2><p>'+p.description+'</p>'+(p.story||'')+'</div></section>'+bottom.map(fig).join('');
 rail.append(a);a.onscroll=()=>{if(a===pages[current])updateBar()};return a
