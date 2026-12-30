@@ -100,9 +100,6 @@ const projects = [
  <p>Each dot picks up a signal. Each circle adds it to the others on that line. A single cross on 5 changes all four sums.</p>
  <p>The highest score lights a pad on cogito-T. The two boards share a ribbon called PINEAL, named for the gland where Descartes imagined mind and body met.</p>`,
  photos:[['cogito-d-plate.webp','01 / The finished board: black solder mask, white lines.'],['descartes-portrait.webp','02 / René Descartes, after Frans Hals.']]},
- {title:'cogito-play sheet',type:'Training record',portrait:true,
- description:'A paper interface for cogito-T and cogito-D. Record a game, trace the active lines, compare the scores and adjust the weights by hand. Replay the same position to see how the machine’s choice changes.',
- photos:[['cogito-play-sheet.jpg?v=2','01 / Play sheet, session 03.'],['cogito-play-sheet-blank.png','02 / Original blank play sheet.']]},
  {title:'cogito-How to play',type:'Training guide',photos:[],drill:true,
  description:'Set × on squares 1 and 2, and ○ on 7. Leave the other switches centered. The red dot shows where cogito would play.',
  story:`
@@ -115,6 +112,9 @@ const projects = [
  <p>Each step rewards what square 3 offers and takes a little weight away from 5. Repeat until the light moves to 3.</p>
  <h3>03 &nbsp; Play it back</h3>
  <p>Move the whole position a quarter turn. Does cogito still block? A correct move needs no adjustment. The knobs stay where you leave them. That’s the memory.</p>`},
+ {title:'cogito-play sheet',type:'Training record',portrait:true,
+ description:'A paper interface for cogito-T and cogito-D. Record a game, trace the active lines, compare the scores and adjust the weights by hand. Replay the same position to see how the machine’s choice changes.',
+ photos:[['cogito-play-sheet.jpg?v=2','01 / Play sheet, session 03.'],['cogito-play-sheet-blank.png','02 / Original blank play sheet.']]},
  {title:'White PCB v1',type:'Board design',cover:'white-pcb-plate.webp',tag:false,note:true,specs:[['Year','2026'],['Size','50 × 50 mm'],['Layers','2, FR-4']],
  noteText:['A white board with the hot cold ground mark set in the silkscreen. Pin headers run along','every edge, with two push buttons for 5V and reset between them.'],
  description:'A white board with the hot cold ground mark set in the silkscreen. Pin headers run along every edge, with two push buttons for 5V and reset between them.',
