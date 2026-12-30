@@ -9,7 +9,7 @@ article:not(.active){cursor:pointer}
 ::-webkit-scrollbar{display:none}
 figure,section{margin:0;position:relative}
 figure{width:100%;aspect-ratio:1;overflow:hidden;user-select:none;-webkit-user-select:none}
-figure.portrait{aspect-ratio:830/1285}figure.portrait.sheet-blank{aspect-ratio:9/16}figure.portrait img{object-fit:contain}
+figure.portrait{aspect-ratio:3/4}figure.portrait.sheet-blank{aspect-ratio:9/16}figure.portrait img{object-fit:contain}
 img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 section{padding:16px var(--pad);background:white}section div{max-width:44rem}section h2{margin:0;font:inherit;font-size:.9rem}p{font-size:.875rem;line-height:1.18;margin:.85em 0}
 :root{--pad:clamp(16px,2vw,38px)}
@@ -61,7 +61,7 @@ h3{margin:38px 0 0;border-top:1px solid;padding-top:7px}
 <footer><div id="progress"></div><div class="identity"><span>HOT</span> <span>COLD</span> <span>GROUND</span></div>
 <div id="project" aria-live="polite"><div id="title"></div><small id="kind"></small></div>
 <aside></aside><nav><button id="prev" aria-label="Previous project">Previous</button><span id="count"></span><button id="next" aria-label="Next project">Next</button></nav></footer>
-<script src="content.js?v=cogito-t-no-matrix"></script>
+<script src="content.js?v=cogito-play-sheet-3x4"></script>
 <script>
 const q=s=>document.querySelector(s),rail=q('main'),num=n=>String(n).padStart(2,'0');
 const drillCell=j=>({x:79+(j%3)*76,y:59+Math.floor(j/3)*76});
