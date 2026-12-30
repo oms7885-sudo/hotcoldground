@@ -81,7 +81,6 @@ const projects = [
  specsSide:[['Format','3U × 16HP, FR4'],['Current draw','+12 V: 55 mA typ.','−12 V: 25 mA typ.']],
  description:'Each switch on cogito-T has three positions. A cross is yours, a ring belongs to cogito, and the middle leaves the square empty.',
  story:`
- ${board}
  <p>Two sets of nine signals travel along the PINEAL ribbon. One carries your crosses, the other carries cogito’s rings.</p>
  ${threat}
  <p>Read the three lower lines from the bottom up. Only the third square is empty. Its line meets two crosses, so BLOCK goes high.</p>
