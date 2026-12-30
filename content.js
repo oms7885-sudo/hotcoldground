@@ -112,6 +112,9 @@ const projects = [
  <p>Each step rewards what square 3 offers and takes a little weight away from 5. Repeat until the light moves to 3.</p>
  <h3>03 &nbsp; Play it back</h3>
  <p>Move the whole position a quarter turn. Does cogito still block? A correct move needs no adjustment. The knobs stay where you leave them. That’s the memory.</p>`},
+ {title:'cogito-play sheet',type:'Training record',portrait:true,
+ description:'A paper interface for cogito-T and cogito-D. Record a game, trace the active lines, compare the scores and adjust the weights by hand. Replay the same position to see how the machine’s choice changes.',
+ photos:[['cogito-play-sheet.jpg','01 / Play sheet, session 03.']]},
  {title:'White PCB v1',type:'Board design',cover:'white-pcb-plate.webp',tag:false,note:true,specs:[['Year','2026'],['Size','50 × 50 mm'],['Layers','2, FR-4']],
  noteText:['A white board with the hot cold ground mark set in the silkscreen. Pin headers run along','every edge, with two push buttons for 5V and reset between them.'],
  description:'A white board with the hot cold ground mark set in the silkscreen. Pin headers run along every edge, with two push buttons for 5V and reset between them.',
